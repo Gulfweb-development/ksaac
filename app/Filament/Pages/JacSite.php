@@ -65,6 +65,7 @@ class JacSite extends SettingsPage
                     TextInput::make('android_app_url')->label('Google Play link')->url()->maxLength(255),
                 ]),
                 Section::make(__('Bank accounts'))
+                    ->visible(fn () => config('app.jac_subscriptions'))
                     ->description(__('Shown on the subscription form so subscribers can pay by bank transfer.'))
                     ->schema([
                         Fields::translatable(TextInput::make('bank_name')->label('Bank')->maxLength(160)),

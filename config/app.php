@@ -15,6 +15,9 @@ return [
 
     'name' => env('APP_NAME', 'Laravel'),
 
+    // JAC subscriptions (requests, price grid, bank accounts) hidden from the admin until the client wants them back.
+    'jac_subscriptions' => (bool) env('JAC_SUBSCRIPTIONS', false),
+
     /*
     |--------------------------------------------------------------------------
     | Application Environment

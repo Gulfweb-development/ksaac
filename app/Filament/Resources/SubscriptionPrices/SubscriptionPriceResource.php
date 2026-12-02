@@ -29,6 +29,11 @@ class SubscriptionPriceResource extends BaseResource
 
     protected static string|UnitEnum|null $navigationGroup = NavigationGroup::Jac;
 
+    public static function shouldRegisterNavigation(): bool
+    {
+        return config('app.jac_subscriptions');
+    }
+
     protected static ?int $navigationSort = 8;
 
     public static function canCreate(): bool

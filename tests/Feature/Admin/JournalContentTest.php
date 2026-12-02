@@ -218,6 +218,8 @@ test('awards save with an image and a sensible year', function () {
 });
 
 test('journal settings save bank accounts', function () {
+    config(['app.jac_subscriptions' => true]);
+
     Livewire::test(JacSite::class)
         ->fillForm(['bank_accounts' => [['currency' => 'KWD', 'account_number' => '123', 'swift' => 'COMBKWKW', 'iban' => 'KW00']]])
         ->call('save')

@@ -2,6 +2,7 @@
 
 namespace App\Filament\Support;
 
+use App\Support\Seo\SeoAnalyzer;
 use Filament\Tables\Columns\SpatieMediaLibraryImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ToggleColumn;
@@ -24,6 +25,18 @@ class Columns
             ->label($label ?? __('Image'))
             ->collection($collection)
             ->square()
+            ->toggleable();
+    }
+
+    /** SEO checklist score (0–100) saved with the record's SEO section; green ≥ 80, orange ≥ 50, red below. */
+    public static function seoScore(): TextColumn
+    {
+        return TextColumn::make('seo.score')
+            ->label(__('SEO'))
+            ->badge()
+            ->color(fn (?int $state) => SeoAnalyzer::color($state))
+            ->placeholder('—')
+            ->sortable()
             ->toggleable();
     }
 

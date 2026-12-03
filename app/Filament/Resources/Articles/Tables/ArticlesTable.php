@@ -33,6 +33,7 @@ class ArticlesTable
                 TextColumn::make('language')->formatStateUsing(fn (string $state) => config("app.locale_labels.$state", $state))->toggleable(),
                 TextColumn::make('pages')->state(fn (Article $record) => $record->pages())->label('Pages')->toggleable(),
                 Columns::toggle('is_published', 'Published'),
+                Columns::seoScore(),
             ])
             ->filters([
                 SelectFilter::make('issue_id')->label('Issue')->relationship('issue', 'number')->getOptionLabelFromRecordUsing(fn (Issue $record) => __('Issue').' '.$record->number.' — '.$record->volume?->title)->searchable()->preload(),

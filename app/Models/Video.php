@@ -2,13 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasSeo;
 use App\Models\Concerns\HasTranslatableFields;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Video extends Model
 {
-    use HasFactory, HasTranslatableFields;
+    use HasFactory, HasSeo, HasTranslatableFields;
 
     public array $translatable = ['title'];
 

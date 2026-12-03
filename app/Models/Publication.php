@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasSeo;
 use App\Models\Concerns\HasTranslatableFields;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -11,7 +12,7 @@ use Spatie\MediaLibrary\InteractsWithMedia;
 
 class Publication extends Model implements HasMedia
 {
-    use HasFactory, HasTranslatableFields, InteractsWithMedia;
+    use HasFactory, HasSeo, HasTranslatableFields, InteractsWithMedia;
 
     public array $translatable = ['title', 'author', 'description'];
 

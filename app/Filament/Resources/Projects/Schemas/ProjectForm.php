@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Projects\Schemas;
 
 use App\Filament\Support\Fields;
+use App\Models\Project;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\Toggle;
@@ -32,6 +33,7 @@ class ProjectForm
                         Fields::image(),
                     ]),
                 ]),
+                Fields::seo(Project::class),
             ]);
     }
 }

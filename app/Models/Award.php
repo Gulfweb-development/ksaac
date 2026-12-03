@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasSeo;
 use App\Models\Concerns\HasTranslatableFields;
 use Illuminate\Database\Eloquent\Model;
 use Spatie\MediaLibrary\HasMedia;
@@ -10,7 +11,7 @@ use Spatie\MediaLibrary\InteractsWithMedia;
 /** Awards and recognitions shown in the journal homepage carousel. */
 class Award extends Model implements HasMedia
 {
-    use HasTranslatableFields, InteractsWithMedia;
+    use HasSeo, HasTranslatableFields, InteractsWithMedia;
 
     public array $translatable = ['title', 'description'];
 

@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Articles\Schemas;
 
 use App\Enums\ArticleType;
 use App\Filament\Support\Fields;
+use App\Models\Article;
 use App\Models\Issue;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
@@ -53,6 +54,7 @@ class ArticleForm
                         Fields::pdf(private: true),
                     ]),
                 ]),
+                Fields::seo(Article::class),
             ]);
     }
 }

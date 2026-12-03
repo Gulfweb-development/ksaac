@@ -25,6 +25,7 @@ class AwardsTable
                 Columns::translatable('title'),
                 TextColumn::make('year')->sortable(),
                 Columns::toggle(),
+                Columns::seoScore(),
             ])
             ->filters([
                 TernaryFilter::make('is_active')->label('Visible'),

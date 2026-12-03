@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Publications\Schemas;
 
 use App\Filament\Support\Fields;
+use App\Models\Publication;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -35,6 +36,7 @@ class PublicationForm
                         Fields::pdf(),
                     ]),
                 ]),
+                Fields::seo(Publication::class),
             ]);
     }
 }

@@ -23,6 +23,7 @@ class KidsStoriesTable
                 Columns::image('cover', __('Cover')),
                 Columns::translatable('title'),
                 Columns::toggle('is_published', 'Published'),
+                Columns::seoScore(),
             ])
             ->filters([
                 TernaryFilter::make('is_published')->label('Published'),

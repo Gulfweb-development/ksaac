@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Pages\Tables;
 
 use App\Enums\Site;
 use App\Filament\Exports\PageExporter;
+use App\Filament\Support\Columns;
 use App\Filament\Support\Filters;
 use App\Filament\Support\TableExports;
 use Filament\Actions\BulkActionGroup;
@@ -33,6 +34,7 @@ class PagesTable
                 TextColumn::make('site')->badge()->sortable(),
                 ToggleColumn::make('is_published')->label('Published'),
                 TextColumn::make('updated_at')->dateTime()->sortable(),
+                Columns::seoScore(),
             ])
             ->filters([
                 SelectFilter::make('site')->options(Site::class),

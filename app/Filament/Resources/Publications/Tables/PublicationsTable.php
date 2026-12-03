@@ -28,6 +28,7 @@ class PublicationsTable
                 TextColumn::make('year')->sortable(),
                 Columns::toggle('is_featured', 'Featured'),
                 Columns::toggle('is_published', 'Published'),
+                Columns::seoScore(),
             ])
             ->filters([
                 SelectFilter::make('publication_category_id')->label('Category')->relationship('category', 'slug')->getOptionLabelFromRecordUsing(fn ($record) => $record->name)->preload(),

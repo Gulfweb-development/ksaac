@@ -21,6 +21,9 @@ return [
     // Requests on this host count as JAC traffic in analytics; every other host counts as KSAAC.
     'jac_host' => env('JAC_HOST', 'jac-kw.org'),
 
+    // Public address of the JAC site (sitemaps, canonical links). KSAAC uses APP_URL.
+    'jac_url' => env('JAC_URL', 'https://'.env('JAC_HOST', 'jac-kw.org')),
+
     /*
     |--------------------------------------------------------------------------
     | Application Environment

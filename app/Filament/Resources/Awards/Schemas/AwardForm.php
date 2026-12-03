@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Awards\Schemas;
 
 use App\Filament\Support\Fields;
+use App\Models\Award;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -23,6 +24,7 @@ class AwardForm
                     TextInput::make('url')->label('Link')->url()->maxLength(255),
                     Toggle::make('is_active')->label('Visible on website')->default(true),
                 ]),
+                Fields::seo(Award::class),
             ]);
     }
 }

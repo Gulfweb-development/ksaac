@@ -25,6 +25,7 @@ class JournalNewsTable
                 Columns::translatable('title')->description(fn ($record) => '/'.$record->slug),
                 TextColumn::make('published_at')->label('Publish date')->date()->sortable(),
                 Columns::toggle('is_published', 'Published'),
+                Columns::seoScore(),
             ])
             ->filters([
                 TernaryFilter::make('is_published')->label('Published'),

@@ -4,6 +4,8 @@ namespace App\Filament\Resources\Pages\Schemas;
 
 use Amzad\FilamentTranslatableGroup\TranslatableGroup;
 use App\Enums\Site;
+use App\Filament\Support\Fields;
+use App\Models\Page;
 use Filament\Forms\Components\Field;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
@@ -79,6 +81,7 @@ class PageForm
                             ]),
                     ]),
                 ]),
+                Fields::seo(Page::class),
             ]);
     }
 }

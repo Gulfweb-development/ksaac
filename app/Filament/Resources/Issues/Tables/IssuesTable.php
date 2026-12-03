@@ -33,6 +33,7 @@ class IssuesTable
                 TextColumn::make('articles_count')->counts('articles')->label('Articles')->badge(),
                 IconColumn::make('is_current')->label('Current')->boolean()->trueIcon('heroicon-s-star')->falseIcon(''),
                 Columns::toggle('is_published', 'Published'),
+                Columns::seoScore(),
             ])
             ->filters([
                 SelectFilter::make('volume_id')->label('Volume')->relationship('volume', 'number')->getOptionLabelFromRecordUsing(fn ($record) => $record->number.' — '.$record->title)->searchable()->preload(),

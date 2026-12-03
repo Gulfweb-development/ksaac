@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Conferences\Schemas;
 
 use App\Filament\Support\Fields;
+use App\Models\Conference;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
 use Filament\Forms\Components\Textarea;
@@ -37,6 +38,7 @@ class ConferenceForm
                         SpatieMediaLibraryFileUpload::make('files')->label('Documents')->collection('files')->multiple()->downloadable()->maxSize(51200),
                     ]),
                 ]),
+                Fields::seo(Conference::class),
             ]);
     }
 }

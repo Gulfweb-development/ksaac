@@ -2,6 +2,8 @@
 
 namespace App\Filament\Resources\Videos\Schemas;
 
+use App\Filament\Support\Fields;
+use App\Models\Video;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Section;
@@ -18,6 +20,7 @@ class VideoForm
                     TextInput::make('youtube_url')->label('YouTube link')->url()->required()->maxLength(255)->regex('~(youtu\.be/|youtube\.com/)~')->validationMessages(['regex' => __('Use a YouTube link.')])->columnSpanFull(),
                     Toggle::make('is_active')->label('Visible on website')->default(true),
                 ]),
+                Fields::seo(Video::class),
             ]);
     }
 }

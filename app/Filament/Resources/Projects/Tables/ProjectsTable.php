@@ -25,6 +25,7 @@ class ProjectsTable
                 TextColumn::make('started_on')->label('Start date')->date()->sortable(),
                 Columns::toggle('is_featured', 'Featured'),
                 Columns::toggle('is_published', 'Published'),
+                Columns::seoScore(),
             ])
             ->filters([
                 TernaryFilter::make('is_published')->label('Published'),

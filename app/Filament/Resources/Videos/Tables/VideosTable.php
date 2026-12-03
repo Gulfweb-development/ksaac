@@ -27,6 +27,7 @@ class VideosTable
                 Columns::translatable('title'),
                 TextColumn::make('youtube_url')->label('YouTube link')->limit(40)->url(fn (Video $record) => $record->youtube_url, shouldOpenInNewTab: true)->toggleable(),
                 Columns::toggle(),
+                Columns::seoScore(),
             ])
             ->filters([
                 TernaryFilter::make('is_active')->label('Visible'),

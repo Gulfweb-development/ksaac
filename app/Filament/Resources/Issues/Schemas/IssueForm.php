@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Issues\Schemas;
 
 use App\Filament\Support\Fields;
+use App\Models\Issue;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
@@ -35,6 +36,7 @@ class IssueForm
                         Fields::pdf('file', __('Full issue PDF'), private: true),
                     ]),
                 ]),
+                Fields::seo(Issue::class),
             ]);
     }
 }

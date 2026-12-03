@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\News\Schemas;
 
 use App\Filament\Support\Fields;
+use App\Models\News;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\Toggle;
@@ -33,6 +34,7 @@ class NewsForm
                         Fields::image('gallery', __('Gallery'))->multiple()->reorderable(),
                     ]),
                 ]),
+                Fields::seo(News::class),
             ]);
     }
 }

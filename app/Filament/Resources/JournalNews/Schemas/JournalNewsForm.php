@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\JournalNews\Schemas;
 
 use App\Filament\Support\Fields;
+use App\Models\JournalNews;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\Toggle;
@@ -32,6 +33,7 @@ class JournalNewsForm
                         Fields::image('gallery', __('Gallery'))->multiple()->reorderable(),
                     ]),
                 ]),
+                Fields::seo(JournalNews::class),
             ]);
     }
 }

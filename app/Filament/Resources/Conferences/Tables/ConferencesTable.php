@@ -25,6 +25,7 @@ class ConferencesTable
                 Columns::translatable('title')->description(fn ($record) => $record->venue),
                 TextColumn::make('starts_on')->label('Start date')->date()->sortable(),
                 Columns::toggle('is_published', 'Published'),
+                Columns::seoScore(),
             ])
             ->filters([
                 TernaryFilter::make('is_published')->label('Published'),

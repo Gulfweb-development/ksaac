@@ -89,18 +89,34 @@ class TableExports
 
         $model = $exporter::getModel();
         $title = __(Str::plural(Str::headline(class_basename($model))));
+
+        $pdf = self::pdfDocument($title, [
+            'headings' => array_values($columnMap),
+            'rows' => $records->values()->map(fn ($record) => $row($record)),
+            'scope' => $scope ?? __('All records'),
+        ], landscape: count($columnMap) > 5);
+
+        $filename = Str::slug(class_basename($model)).'-'.now()->format('Y-m-d-His').'.pdf';
+
+        return response()->streamDownload(fn () => print ($pdf), $filename, ['Content-Type' => 'application/pdf']);
+    }
+
+    /**
+     * Branded letterhead PDF (Arabic-safe). $data feeds exports/pdf.blade.php: either headings + rows,
+     * or sections = [[title, headings, rows], ...]; plus scope and optional summaryLabel/summaryValue.
+     */
+    public static function pdfDocument(string $title, array $data, bool $landscape = false): string
+    {
         $rtl = app()->getLocale() === 'ar';
 
         $logo = setting('general.logo');
         $font = $rtl ? 'dejavusans' : 'readexpro';
 
         $html = view('exports.pdf', [
+            ...$data,
             'title' => $title,
-            'headings' => array_values($columnMap),
-            'rows' => $records->values()->map(fn ($record) => $row($record)),
             'rtl' => $rtl,
             'font' => $font,
-            'scope' => $scope ?? __('All records'),
             'generatedBy' => auth('admin')->user()?->name ?? config('app.name'),
             'generatedAt' => now()->translatedFormat('j F Y  H:i'),
             'logo' => $logo && is_file(storage_path('app/public/'.$logo)) ? storage_path('app/public/'.$logo) : public_path('images/ksaac-logo.png'),
@@ -111,7 +127,7 @@ class TableExports
 
         $mpdf = new Mpdf([
             'mode' => 'utf-8',
-            'format' => count($columnMap) > 5 ? 'A4-L' : 'A4',
+            'format' => $landscape ? 'A4-L' : 'A4',
             'tempDir' => storage_path('app/mpdf'),
             // Readex Pro (the website's typeface) for Latin text. mPDF cannot shape Readex's Arabic
             // (its OpenType tables crash mPDF's shaper), so Arabic runs use DejaVu Sans instead.
@@ -138,8 +154,6 @@ class TableExports
         $mpdf->SetDirectionality($rtl ? 'rtl' : 'ltr');
         $mpdf->WriteHTML($html);
 
-        $filename = Str::slug(class_basename($model)).'-'.now()->format('Y-m-d-His').'.pdf';
-
-        return response()->streamDownload(fn () => print ($mpdf->Output('', 'S')), $filename, ['Content-Type' => 'application/pdf']);
+        return $mpdf->Output('', 'S');
     }
 }

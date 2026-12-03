@@ -10,6 +10,7 @@ enum NavigationGroup implements HasLabel
     case Ksaac;
     case Jac;
     case Shared;
+    case Reports;
     case Settings;
 
     public function getLabel(): string
@@ -18,6 +19,7 @@ enum NavigationGroup implements HasLabel
             self::Ksaac => __('KSAAC'),
             self::Jac => __('Journal of Arab Children'),
             self::Shared => __('Shared'),
+            self::Reports => __('Reports'),
             self::Settings => __('Settings'),
         };
     }

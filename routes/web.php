@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\DownloadController;
 use App\Http\Controllers\ImageController;
 use Illuminate\Support\Facades\Route;
 
@@ -19,3 +20,5 @@ Route::get('/{locale}', function ($locale) {
 Route::get('storage/.cache/{imgPath}', [ImageController::class, 'manipulation'])
     ->where('imgPath', '.*')
     ->name('image.manipulation');
+
+Route::get('download/{media:uuid}', DownloadController::class)->name('download');

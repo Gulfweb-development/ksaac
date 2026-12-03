@@ -2,6 +2,8 @@
 
 namespace App\Filament\Widgets;
 
+use App\Filament\Resources\Downloads\DownloadResource;
+use App\Filament\Resources\PageViews\PageViewResource;
 use BezhanSalleh\FilamentShield\Traits\HasWidgetShield;
 use Filament\Widgets\StatsOverviewWidget as BaseWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
@@ -10,6 +12,16 @@ use Illuminate\Support\Str;
 class StatsOverview extends BaseWidget
 {
     use HasWidgetShield;
+
+    // Record counts sit under the analytics widgets.
+    protected static ?int $sort = 20;
+
+    protected ?string $pollingInterval = null;
+
+    protected function getHeading(): ?string
+    {
+        return __('Content');
+    }
 
     protected function getStats(): array
     {
@@ -25,7 +37,8 @@ class StatsOverview extends BaseWidget
                 $label = Str::headline($rawName);
             }
 
-            if (in_array($label, $exclude)) {
+            // Tracking logs are counted by the analytics widgets above.
+            if (in_array($label, $exclude) || in_array($path, [PageViewResource::class, DownloadResource::class])) {
                 continue;
             }
 

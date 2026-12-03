@@ -18,6 +18,9 @@ return [
     // JAC subscriptions (requests, price grid, bank accounts) hidden from the admin until the client wants them back.
     'jac_subscriptions' => (bool) env('JAC_SUBSCRIPTIONS', false),
 
+    // Requests on this host count as JAC traffic in analytics; every other host counts as KSAAC.
+    'jac_host' => env('JAC_HOST', 'jac-kw.org'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Environment

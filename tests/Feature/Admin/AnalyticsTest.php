@@ -19,6 +19,8 @@ use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
 
@@ -171,6 +173,75 @@ test('analytics settings save the ga4 tag, which renders on public pages', funct
 
     expect(app(AnalyticsSettings::class)->refresh()->demo_mode)->toBeFalse()
         ->and(Blade::render('<x-ga4 />'))->toContain('G-ABC123XYZ');
+});
+
+test('ga4 data api key is validated, stored encrypted and never sent back to the form', function () {
+    $this->actingAs(superAdmin(), 'admin');
+    $key = json_encode(['type' => 'service_account', 'client_email' => 'ga@demo.iam.gserviceaccount.com', 'private_key' => '-----BEGIN PRIVATE KEY-----x']);
+
+    Livewire::test(Analytics::class)
+        ->fillForm(['ga4_property_id' => 'abc', 'ga4_credentials' => '{"type":"user"}'])
+        ->call('save')
+        ->assertHasFormErrors(['ga4_property_id', 'ga4_credentials']);
+
+    Livewire::test(Analytics::class)
+        ->fillForm(['ga4_stream_id' => '16478510574', 'ga4_property_id' => '567361691', 'ga4_credentials' => $key])
+        ->call('save')
+        ->assertHasNoFormErrors();
+
+    $settings = app(AnalyticsSettings::class)->refresh();
+    expect($settings->ga4_credentials)->toBe($key)
+        ->and($settings->ga4_property_id)->toBe('567361691')
+        ->and(DB::table('settings')->where('name', 'ga4_credentials')->value('payload'))->not->toContain('client_email');
+
+    // Saving again with the key field left empty keeps the stored key.
+    Livewire::test(Analytics::class)
+        ->assertFormSet(['ga4_credentials' => null])
+        ->call('save')
+        ->assertHasNoFormErrors();
+
+    expect(app(AnalyticsSettings::class)->refresh()->ga4_credentials)->toBe($key);
+});
+
+test('google analytics widget reads ga4 totals with a signed service-account token', function () {
+    $this->actingAs(superAdmin(), 'admin');
+    expect(Widgets\GoogleAnalyticsOverview::canView())->toBeFalse();
+
+    $privateKey = file_get_contents(base_path('tests/Fixtures/ga4-test-key.pem')); // throwaway key, test only
+    $settings = app(AnalyticsSettings::class);
+    $settings->ga4_property_id = '567361691';
+    $settings->ga4_credentials = json_encode(['type' => 'service_account', 'client_email' => 'ga@demo.iam.gserviceaccount.com', 'private_key' => $privateKey]);
+    $settings->save();
+
+    $metrics = fn (...$v) => array_map(fn ($x) => ['value' => (string) $x], $v);
+    Http::fake([
+        'oauth2.googleapis.com/*' => Http::response(['access_token' => 'tok', 'expires_in' => 3600]),
+        'analyticsdata.googleapis.com/*' => Http::response(['rows' => [
+            ['dimensionValues' => [['value' => 'current']], 'metricValues' => $metrics(1200, 1500, 4321, 95)],
+            ['dimensionValues' => [['value' => 'previous']], 'metricValues' => $metrics(1000, 1400, 4000, 80)],
+        ]]),
+    ]);
+
+    expect(Widgets\GoogleAnalyticsOverview::canView())->toBeTrue();
+    Livewire::test(Widgets\GoogleAnalyticsOverview::class, ['pageFilters' => ['days' => 30, 'site' => 'jac']])
+        ->assertSee('4,321')->assertSee('1:35')->assertSee('+18.8%');
+
+    Http::assertSent(fn ($r) => str_contains($r->url(), 'properties/567361691:runReport')
+        && $r->hasHeader('Authorization', 'Bearer tok')
+        && $r['dimensionFilter']['filter']['fieldName'] === 'fullPageUrl');
+    Http::assertSent(fn ($r) => str_contains($r->url(), 'oauth2') && count(explode('.', $r['assertion'])) === 3);
+});
+
+test('google analytics widget shows a notice instead of failing when the api errors', function () {
+    $this->actingAs(superAdmin(), 'admin');
+    $privateKey = file_get_contents(base_path('tests/Fixtures/ga4-test-key.pem')); // throwaway key, test only
+    $settings = app(AnalyticsSettings::class);
+    $settings->ga4_property_id = '1';
+    $settings->ga4_credentials = json_encode(['type' => 'service_account', 'client_email' => 'x@y.z', 'private_key' => $privateKey]);
+    $settings->save();
+    Http::fake(['*' => Http::response(['error' => 'invalid_grant'], 400)]);
+
+    Livewire::test(Widgets\GoogleAnalyticsOverview::class, ['pageFilters' => ['days' => 7]])->assertSee('Unavailable');
 });
 
 test('visit and download logs list rows', function () {

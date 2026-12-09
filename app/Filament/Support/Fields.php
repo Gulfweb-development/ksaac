@@ -17,6 +17,8 @@ use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Fieldset;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Tabs;
+use Filament\Schemas\Components\Tabs\Tab;
 use Filament\Schemas\Components\Text;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
@@ -91,18 +93,24 @@ class Fields
         return $private ? self::private($field) : $field;
     }
 
+    /** Splits a resource form into a "Content" tab (the given components) and an "SEO" tab. */
+    public static function withSeo(string $model, array $content, int $columns = 2): Tabs
+    {
+        return Tabs::make()->columnSpanFull()->persistTabInQueryString()->tabs([
+            Tab::make(__('Content'))->key('content')->icon(Heroicon::OutlinedDocumentText)->columns($columns)->schema($content),
+            Tab::make(__('SEO'))->key('seo')->icon(Heroicon::OutlinedMagnifyingGlass)->schema([self::seo($model)]),
+        ]);
+    }
+
     /**
-     * Collapsible SEO section stored in the record's `seo` relation (seo_meta row): Google preview with length bars,
+     * SEO section stored in the record's `seo` relation (seo_meta row): Google preview with length bars,
      * bilingual title / description / focus keyword, share image, advanced flags and the live checklist score.
      */
     public static function seo(string $model): Section
     {
-        return Section::make(__('SEO'))
-            ->icon(Heroicon::OutlinedMagnifyingGlass)
-            ->description(__('How this page appears in Google and when shared. Empty fields fall back to the content above.'))
+        return Section::make(__('Search appearance'))
+            ->description(__('How this page appears in Google and when shared. Empty fields fall back to the Content tab.'))
             ->relationship('seo')
-            ->collapsible()
-            ->collapsed()
             ->columnSpanFull()
             ->afterHeader([
                 Text::make(fn (Get $get) => __('SEO score: :score', ['score' => SeoAnalyzer::forForm($get, $model)->score()]))

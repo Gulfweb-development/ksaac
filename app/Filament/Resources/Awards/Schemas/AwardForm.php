@@ -16,15 +16,16 @@ class AwardForm
     {
         return $schema
             ->components([
-                Section::make()->columnSpanFull()->columns(2)->schema([
-                    Fields::image(label: __('Image or logo'))->required()->columnSpanFull(),
-                    TextInput::make('title')->required()->maxLength(160)->translatableGroup(),
-                    Textarea::make('description')->rows(2)->maxLength(500)->translatableGroup(),
-                    TextInput::make('year')->numeric()->minValue(1900)->maxValue(2100),
-                    TextInput::make('url')->label('Link')->url()->maxLength(255),
-                    Toggle::make('is_active')->label('Visible on website')->default(true),
+                Fields::withSeo(Award::class, [
+                    Section::make()->columnSpanFull()->columns(2)->schema([
+                        Fields::image(label: __('Image or logo'))->required()->columnSpanFull(),
+                        TextInput::make('title')->required()->maxLength(160)->translatableGroup(),
+                        Textarea::make('description')->rows(2)->maxLength(500)->translatableGroup(),
+                        TextInput::make('year')->numeric()->minValue(1900)->maxValue(2100),
+                        TextInput::make('url')->label('Link')->url()->maxLength(255),
+                        Toggle::make('is_active')->label('Visible on website')->default(true),
+                    ]),
                 ]),
-                Fields::seo(Award::class),
             ]);
     }
 }

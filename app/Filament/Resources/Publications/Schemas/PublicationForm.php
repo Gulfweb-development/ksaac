@@ -16,27 +16,27 @@ class PublicationForm
     public static function configure(Schema $schema): Schema
     {
         return $schema
-            ->columns(3)
             ->components([
-                Group::make()->columnSpan(2)->schema([
-                    Section::make(__('Content'))->schema([
-                        ...Fields::titleAndSlug(),
-                        TextInput::make('author')->label('Author or editor')->maxLength(255)->translatableGroup(),
-                        Fields::richText('description', 'publications'),
+                Fields::withSeo(Publication::class, columns: 3, content: [
+                    Group::make()->columnSpan(2)->schema([
+                        Section::make(__('Content'))->schema([
+                            ...Fields::titleAndSlug(),
+                            TextInput::make('author')->label('Author or editor')->maxLength(255)->translatableGroup(),
+                            Fields::richText('description', 'publications'),
+                        ]),
+                    ]),
+                    Group::make()->columnSpan(1)->schema([
+                        Section::make(__('Publishing'))->schema([
+                            Select::make('publication_category_id')->label('Category')->relationship('category', 'slug')->getOptionLabelFromRecordUsing(fn ($record) => $record->name)->preload(),
+                            TextInput::make('year')->numeric()->minValue(1980)->maxValue(now()->year + 1),
+                            TextInput::make('purchase_url')->label('Purchase link')->url()->maxLength(255),
+                            Toggle::make('is_published')->label('Published'),
+                            Toggle::make('is_featured')->label('Feature on homepage'),
+                            Fields::image('cover', __('Cover')),
+                            Fields::pdf(),
+                        ]),
                     ]),
                 ]),
-                Group::make()->columnSpan(1)->schema([
-                    Section::make(__('Publishing'))->schema([
-                        Select::make('publication_category_id')->label('Category')->relationship('category', 'slug')->getOptionLabelFromRecordUsing(fn ($record) => $record->name)->preload(),
-                        TextInput::make('year')->numeric()->minValue(1980)->maxValue(now()->year + 1),
-                        TextInput::make('purchase_url')->label('Purchase link')->url()->maxLength(255),
-                        Toggle::make('is_published')->label('Published'),
-                        Toggle::make('is_featured')->label('Feature on homepage'),
-                        Fields::image('cover', __('Cover')),
-                        Fields::pdf(),
-                    ]),
-                ]),
-                Fields::seo(Publication::class),
             ]);
     }
 }

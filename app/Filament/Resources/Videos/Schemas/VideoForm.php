@@ -15,12 +15,13 @@ class VideoForm
     {
         return $schema
             ->components([
-                Section::make()->columnSpanFull()->columns(2)->schema([
-                    TextInput::make('title')->required()->maxLength(160)->translatableGroup(),
-                    TextInput::make('youtube_url')->label('YouTube link')->url()->required()->maxLength(255)->regex('~(youtu\.be/|youtube\.com/)~')->validationMessages(['regex' => __('Use a YouTube link.')])->columnSpanFull(),
-                    Toggle::make('is_active')->label('Visible on website')->default(true),
+                Fields::withSeo(Video::class, [
+                    Section::make()->columnSpanFull()->columns(2)->schema([
+                        TextInput::make('title')->required()->maxLength(160)->translatableGroup(),
+                        TextInput::make('youtube_url')->label('YouTube link')->url()->required()->maxLength(255)->regex('~(youtu\.be/|youtube\.com/)~')->validationMessages(['regex' => __('Use a YouTube link.')])->columnSpanFull(),
+                        Toggle::make('is_active')->label('Visible on website')->default(true),
+                    ]),
                 ]),
-                Fields::seo(Video::class),
             ]);
     }
 }

@@ -16,25 +16,25 @@ class NewsForm
     public static function configure(Schema $schema): Schema
     {
         return $schema
-            ->columns(3)
             ->components([
-                Group::make()->columnSpan(2)->schema([
-                    Section::make(__('Content'))->schema([
-                        ...Fields::titleAndSlug(),
-                        Textarea::make('excerpt')->label('Summary')->rows(3)->maxLength(400)->translatableGroup(),
-                        Fields::richText('body', 'news'),
+                Fields::withSeo(News::class, columns: 3, content: [
+                    Group::make()->columnSpan(2)->schema([
+                        Section::make(__('Content'))->schema([
+                            ...Fields::titleAndSlug(),
+                            Textarea::make('excerpt')->label('Summary')->rows(3)->maxLength(400)->translatableGroup(),
+                            Fields::richText('body', 'news'),
+                        ]),
+                    ]),
+                    Group::make()->columnSpan(1)->schema([
+                        Section::make(__('Publishing'))->schema([
+                            DateTimePicker::make('published_at')->label('Publish date')->default(now())->required(),
+                            Toggle::make('is_published')->label('Published'),
+                            Toggle::make('is_featured')->label('Feature on homepage'),
+                            Fields::image(),
+                            Fields::image('gallery', __('Gallery'))->multiple()->reorderable(),
+                        ]),
                     ]),
                 ]),
-                Group::make()->columnSpan(1)->schema([
-                    Section::make(__('Publishing'))->schema([
-                        DateTimePicker::make('published_at')->label('Publish date')->default(now())->required(),
-                        Toggle::make('is_published')->label('Published'),
-                        Toggle::make('is_featured')->label('Feature on homepage'),
-                        Fields::image(),
-                        Fields::image('gallery', __('Gallery'))->multiple()->reorderable(),
-                    ]),
-                ]),
-                Fields::seo(News::class),
             ]);
     }
 }

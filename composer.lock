@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ae0d0ac7b1866015f549e1899bac59bc",
+    "content-hash": "d443ac51fab839e9ddeb641d926a719e",
     "packages": [
         {
             "name": "achyutn/filament-log-viewer",
@@ -7939,6 +7939,62 @@
             "time": "2026-11-09T10:58:35+00:00"
         },
         {
+            "name": "shoaib06/filament-version-footer",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "../packages/filament-version-footer",
+                "reference": "9994e9d78cb377869d53134dc908cd92bcf19cca"
+            },
+            "require": {
+                "filament/filament": "^4.0|^5.0",
+                "php": "^8.2",
+                "spatie/laravel-package-tools": "^1.15"
+            },
+            "require-dev": {
+                "orchestra/testbench": "^10.0|^11.0",
+                "pestphp/pest": "^3.0|^4.0"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Shoaib06\\FilamentVersionFooter\\VersionFooterServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Shoaib06\\FilamentVersionFooter\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "Shoaib06\\FilamentVersionFooter\\Tests\\": "tests/"
+                }
+            },
+            "scripts": {
+                "test": [
+                    "pest"
+                ]
+            },
+            "license": [
+                "MIT"
+            ],
+            "description": "Collapsible Laravel / Filament / PHP version footer for Filament panels.",
+            "keywords": [
+                "filament",
+                "filament-plugin",
+                "footer",
+                "laravel",
+                "version"
+            ],
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
             "name": "spatie/image",
             "version": "3.9.7",
             "source": {
@@ -15059,7 +15115,9 @@
     ],
     "aliases": [],
     "minimum-stability": "dev",
-    "stability-flags": {},
+    "stability-flags": {
+        "shoaib06/filament-version-footer": 20
+    },
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {

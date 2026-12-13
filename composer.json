@@ -30,6 +30,7 @@
         "mpdf/mpdf": "^8.3",
         "myfatoorah/library": "^2.2.10",
         "nnjeim/world": "^2.0",
+        "shoaib06/filament-version-footer": "@dev",
         "spatie/laravel-glide": "^3.8.2",
         "spatie/laravel-login-link": "^1.6.7"
     },
@@ -99,5 +100,13 @@
         }
     },
     "minimum-stability": "dev",
-    "prefer-stable": true
+    "prefer-stable": true,
+    "repositories": [{
+        "name": "filament-version-footer",
+        "type": "path",
+        "url": "../packages/filament-version-footer",
+        "options": {
+            "symlink": true
+        }
+    }]
 }

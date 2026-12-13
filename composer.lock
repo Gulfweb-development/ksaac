@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d443ac51fab839e9ddeb641d926a719e",
+    "content-hash": "05f5d88b7fcecdab7efa109161059175",
     "packages": [
         {
             "name": "achyutn/filament-log-viewer",
@@ -7940,11 +7940,17 @@
         },
         {
             "name": "shoaib06/filament-version-footer",
-            "version": "dev-main",
+            "version": "v1.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/shoaib06/filament-version-footer.git",
+                "reference": "91237fe64ccbf022b0bc46d21bbc9dab6050298f"
+            },
             "dist": {
-                "type": "path",
-                "url": "../packages/filament-version-footer",
-                "reference": "9994e9d78cb377869d53134dc908cd92bcf19cca"
+                "type": "zip",
+                "url": "https://api.github.com/repos/shoaib06/filament-version-footer/zipball/91237fe64ccbf022b0bc46d21bbc9dab6050298f",
+                "reference": "91237fe64ccbf022b0bc46d21bbc9dab6050298f",
+                "shasum": ""
             },
             "require": {
                 "filament/filament": "^4.0|^5.0",
@@ -7982,6 +7988,7 @@
                 "MIT"
             ],
             "description": "Collapsible Laravel / Filament / PHP version footer for Filament panels.",
+            "homepage": "https://github.com/shoaib06/filament-version-footer",
             "keywords": [
                 "filament",
                 "filament-plugin",
@@ -7989,10 +7996,11 @@
                 "laravel",
                 "version"
             ],
-            "transport-options": {
-                "symlink": true,
-                "relative": true
-            }
+            "support": {
+                "issues": "https://github.com/shoaib06/filament-version-footer/issues",
+                "source": "https://github.com/shoaib06/filament-version-footer"
+            },
+            "time": "2026-12-13T13:55:45+00:00"
         },
         {
             "name": "spatie/image",
@@ -15115,9 +15123,7 @@
     ],
     "aliases": [],
     "minimum-stability": "dev",
-    "stability-flags": {
-        "shoaib06/filament-version-footer": 20
-    },
+    "stability-flags": {},
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {

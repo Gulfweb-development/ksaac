@@ -18,7 +18,7 @@ class DemoData
     /** label => weight, per site. */
     private const LISTS = [
         'pages' => [
-            'ksaac' => ['/' => 30, '/about' => 9, '/projects' => 8, '/publications' => 8, '/news' => 7, '/kids-stories' => 6, '/conferences' => 4, '/contact' => 3],
+            'ksaac' => ['/' => 30, '/about' => 9, '/projects' => 8, '/publications' => 8, '/news' => 7, '/kids' => 6, '/events' => 4, '/contact' => 3],
             'jac' => ['/jac' => 22, '/jac/issues/current' => 14, '/jac/archive' => 9, '/jac/articles/early-literacy-in-kuwait' => 6, '/jac/submit' => 5, '/jac/editorial-board' => 4, '/jac/guidelines' => 4, '/jac/awards' => 2],
         ],
         'downloads' => [

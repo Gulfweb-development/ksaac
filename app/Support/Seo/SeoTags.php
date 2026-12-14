@@ -148,7 +148,7 @@ class SeoTags
         if ($crumbs) {
             $graph[] = [
                 '@type' => 'BreadcrumbList',
-                'itemListElement' => collect([$this->siteName() => Seo::baseUrl($this->site).'/'] + $crumbs)
+                'itemListElement' => collect([$this->siteName() => Seo::localeUrl($this->site, '', $this->locale)] + $crumbs)
                     ->map(fn ($url, $name) => ['name' => $name, 'item' => $url])
                     ->values()
                     ->map(fn ($crumb, $i) => ['@type' => 'ListItem', 'position' => $i + 1] + $crumb)

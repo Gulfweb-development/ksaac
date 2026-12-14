@@ -30,8 +30,8 @@ class Seo
         News::class => ['site' => 'ksaac', 'path' => 'news', 'description' => 'excerpt', 'body' => 'body', 'image' => 'image', 'schema' => 'NewsArticle'],
         Publication::class => ['site' => 'ksaac', 'path' => 'publications', 'description' => 'description', 'body' => 'description', 'image' => 'cover', 'schema' => 'Book'],
         Project::class => ['site' => 'ksaac', 'path' => 'projects', 'description' => 'summary', 'body' => 'body', 'image' => 'image', 'schema' => 'Article'],
-        Conference::class => ['site' => 'ksaac', 'path' => 'conferences', 'description' => 'summary', 'body' => 'body', 'image' => 'image', 'schema' => 'Event'],
-        KidsStory::class => ['site' => 'ksaac', 'path' => 'kids-stories', 'description' => 'description', 'body' => 'description', 'image' => 'cover', 'schema' => 'Book'],
+        Conference::class => ['site' => 'ksaac', 'path' => 'events', 'description' => 'summary', 'body' => 'body', 'image' => 'image', 'schema' => 'Event'],
+        KidsStory::class => ['site' => 'ksaac', 'path' => 'kids', 'description' => 'description', 'body' => 'description', 'image' => 'cover', 'schema' => 'Book'],
         Page::class => ['site' => null, 'path' => '', 'description' => 'meta_description', 'body' => 'content', 'image' => 'featured', 'schema' => 'WebPage'],
         Article::class => ['site' => 'jac', 'path' => 'articles', 'description' => 'abstract', 'body' => 'abstract', 'image' => null, 'schema' => 'ScholarlyArticle'],
         Issue::class => ['site' => 'jac', 'path' => 'issues', 'description' => 'theme', 'body' => null, 'image' => 'cover', 'schema' => 'PublicationIssue'],
@@ -70,12 +70,27 @@ class Seo
         return in_array('slug', (new $model)->getFillable(), true);
     }
 
-    /** Public address; ?lang=xx selects the language (SetLocale honours it) so hreflang has distinct URLs. */
+    /** Public address of a record in one language (see localeUrl()). */
     public static function url(Model $record, ?string $locale = null): string
     {
-        $url = self::baseUrl(self::site($record)).'/'.ltrim(self::config($record)['path'].'/'.self::slug($record), '/');
+        return self::localeUrl(self::site($record), ltrim(self::config($record)['path'].'/'.self::slug($record), '/'), $locale);
+    }
 
-        return $locale ? $url.'?lang='.$locale : $url;
+    /**
+     * {site url}/{path} in one language, so hreflang has distinct URLs.
+     * KSAAC carries the language in the path (Arabic at /, English under /en; null = Arabic).
+     * JAC: ?lang=xx, which SetLocale honours.
+     */
+    public static function localeUrl(Site $site, string $path, ?string $locale = null): string
+    {
+        $base = self::baseUrl($site);
+        $path = trim($path, '/');
+
+        if ($site === Site::Ksaac) {
+            return $locale === 'en' ? $base.'/en'.($path === '' ? '' : '/'.$path) : $base.'/'.$path;
+        }
+
+        return $base.'/'.$path.($locale ? '?lang='.$locale : '');
     }
 
     /** <title> text: a custom SEO title is used as is; otherwise the record title goes through the site's template. */

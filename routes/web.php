@@ -1,7 +1,6 @@
 <?php
 
 use App\Http\Controllers\DownloadController;
-use App\Http\Controllers\ImageController;
 use App\Http\Controllers\SeoController;
 use App\Http\Middleware\SetSiteLocale;
 use Illuminate\Support\Facades\Route;
@@ -13,10 +12,6 @@ foreach (['ar' => '', 'en' => 'en'] as $locale => $prefix) {
         ->name($locale === 'en' ? 'en.' : '')
         ->group(base_path('routes/site.php'));
 }
-
-Route::get('storage/.cache/{imgPath}', [ImageController::class, 'manipulation'])
-    ->where('imgPath', '.*')
-    ->name('image.manipulation');
 
 Route::get('download/{media:uuid}', DownloadController::class)->name('download');
 

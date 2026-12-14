@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Site\ConferenceController;
 use App\Http\Controllers\Site\HomeController;
+use App\Http\Controllers\Site\KidsStoryController;
 use App\Http\Controllers\Site\NewsController;
 use App\Http\Controllers\Site\ProjectController;
 use App\Http\Controllers\Site\PublicationController;
@@ -18,3 +19,5 @@ Route::get('events', [ConferenceController::class, 'index'])->name('events.index
 Route::get('events/{slug}', [ConferenceController::class, 'show'])->name('events.show');
 Route::get('projects', [ProjectController::class, 'index'])->name('projects.index');
 Route::get('projects/{slug}', [ProjectController::class, 'show'])->name('projects.show');
+Route::get('kids', [KidsStoryController::class, 'index'])->name('kids.index');
+Route::get('kids/{slug}', [KidsStoryController::class, 'show'])->name('kids.show');

@@ -204,14 +204,15 @@
     var prev = reader.querySelector('[data-r="prev"]'), next = reader.querySelector('[data-r="next"]');
     var title = reader.getAttribute('aria-label');
     var cur = 0, n = srcs.length;
+    var fwd = getComputedStyle(reader).direction === 'rtl' ? 1 : -1;
     function go(i) {
       if (i < 0 || i >= n) return;
       cur = i;
       img.classList.add('loading');
       img.onload = function () { img.classList.remove('loading'); };
       img.src = srcs[i];
-      img.alt = 'الصفحة ' + (i + 1) + ' من قصة ' + title;
-      count.textContent = 'الصفحة ' + (i + 1) + ' من ' + n;
+      img.alt = (reader.getAttribute('data-alt') || 'الصفحة :page من قصة :title').replace(':page', i + 1).replace(':title', title);
+      count.textContent = (reader.getAttribute('data-count') || 'الصفحة :page من :total').replace(':page', i + 1).replace(':total', n);
       bar.style.width = ((i + 1) / n * 100) + '%';
       prev.disabled = i === 0; next.disabled = i === n - 1;
       thumbs.forEach(function (t, k) { t.classList.toggle('on', k === i); if (k === i) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current'); });
@@ -223,14 +224,14 @@
     thumbs.forEach(function (t, k) { t.addEventListener('click', function () { go(k); }); });
     document.addEventListener('keydown', function (e) {
       if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
-      if (e.key === 'ArrowLeft') { go(cur + 1); e.preventDefault(); }   /* Arabic: left = forward */
-      if (e.key === 'ArrowRight') { go(cur - 1); e.preventDefault(); }
+      if (e.key === 'ArrowLeft') { go(cur + fwd); e.preventDefault(); }   /* RTL: left = forward */
+      if (e.key === 'ArrowRight') { go(cur - fwd); e.preventDefault(); }
     });
     var sx = null;
     reader.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
     reader.addEventListener('touchend', function (e) {
       if (sx === null) return; var dx = e.changedTouches[0].clientX - sx;
-      if (Math.abs(dx) > 50) go(dx > 0 ? cur + 1 : cur - 1); sx = null;
+      if (Math.abs(dx) > 50) go(dx > 0 ? cur + fwd : cur - fwd); sx = null;
     });
     var full = reader.querySelector('[data-r="full"]');
     if (full) full.addEventListener('click', function () {

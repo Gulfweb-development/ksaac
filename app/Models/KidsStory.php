@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Models\Concerns\HasSeo;
 use App\Models\Concerns\HasTranslatableFields;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Spatie\MediaLibrary\HasMedia;
@@ -25,6 +26,17 @@ class KidsStory extends Model implements HasMedia
         return [
             'is_published' => 'boolean',
         ];
+    }
+
+    public function scopePublished(Builder $query): void
+    {
+        $query->where('is_published', true);
+    }
+
+    /** Admin order (sort), then oldest first. */
+    public function scopeOrdered(Builder $query): void
+    {
+        $query->orderBy('sort')->oldest('id');
     }
 
     /** Web-sized copy for the public site (see media_url()). */

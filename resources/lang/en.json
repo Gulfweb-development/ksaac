@@ -6,5 +6,6 @@
     "Society Board of Directors": "Board of Directors",
     "stat.publications": "Publications",
     "stat.conferences": "Conferences",
-    "stat.projects": "Projects"
+    "stat.projects": "Projects",
+    ":count pages": ":count page|:count pages"
 }

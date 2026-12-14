@@ -9,7 +9,7 @@
 .sctr{padding-left:0;padding-right:12px}
 
 /* Arrows point the reading direction */
-.btn svg,.more svg,.news-cta-ic svg,.pagi svg,.conf-item > svg,.story-go svg,.sbtn:not([data-action="pause"]) svg{transform:scaleX(-1)}
+.btn svg,.more svg,.news-cta-ic svg,.pagi svg,.conf-item > svg,.story-go svg,.rnav svg,.sbtn:not([data-action="pause"]) svg{transform:scaleX(-1)}
 .more:hover svg{transform:scaleX(-1) translateX(-4px)}
 .news-cta:hover .news-cta-ic{transform:translateX(4px)}
 .crumbs li + li::before{transform:rotate(-135deg)}

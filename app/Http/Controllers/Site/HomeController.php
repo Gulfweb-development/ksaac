@@ -114,7 +114,7 @@ class HomeController extends Controller
 
     private function kids(): ?array
     {
-        $stories = KidsStory::query()->where('is_published', true)->orderBy('sort')->with('media')->take(6)->get();
+        $stories = KidsStory::query()->published()->ordered()->with('media')->take(6)->get();
 
         return $stories->isEmpty() ? null : ['stories' => $stories, 'app_url' => app(KsaacSettings::class)->android_app_url];
     }

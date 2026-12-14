@@ -68,7 +68,7 @@ class HomeController extends Controller
     private function publications(): ?Collection
     {
         return $this->orNull(Publication::query()
-            ->where('is_published', true)
+            ->published()
             ->orderByDesc('is_featured')
             ->latest('id')
             ->with('media')

@@ -88,6 +88,8 @@
 .field input:focus,.field select:focus,.field textarea:focus{border-color:#1B5FAA;box-shadow:0 0 0 3px #DCEBF8}
 .form-note{font-size:13px;color:#4A6178}
 .form-ok{margin-top:16px !important;padding:12px 16px;border-radius:14px;background:#E9F7EF;color:#1C6B3E;font-size:15px}
+.field-err{font-size:13px;color:#B42318}
+.field:has(.field-err) :is(input,select,textarea),.field:has(.field-err) .upload{border-color:#B4232F}
 .map{margin-top:28px;border-radius:24px;overflow:hidden;border:1px solid #E1ECF5;height:360px;background:#EAF3FA}
 .map iframe{width:100%;height:100%;border:0;display:block}
 
@@ -279,6 +281,15 @@
 .fsort{display:flex;align-items:center;gap:10px;flex:none;height:48px;padding:0 6px 0 14px;background:#fff;border:1px solid #DCE8F2;border-radius:14px;font-size:14px;color:#4A6178}
 .fsort:focus-within{border-color:#1B5FAA;box-shadow:0 0 0 3px #DCEBF8}
 .fsort select{border:0;outline:0;background:transparent;font:inherit;font-size:15px;font-weight:500;color:#0F2A4A;height:46px;padding:0 4px;cursor:pointer}
+.fsort-btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 8px;border:0;background:transparent;font:inherit;font-size:15px;font-weight:500;color:#0F2A4A;cursor:pointer}
+.fsort-btn:focus-visible{outline:0} /* the .fsort box shows the focus ring */
+.fsort-btn svg{transition:transform .25s ease}
+.fsort:hover .fsort-btn svg,.fsort:focus-within .fsort-btn svg{transform:rotate(180deg)}
+/* Sort menu reuses the header dropdown (.dd-menu), opening toward the page edge in both directions */
+.fsort .dd-menu{left:auto;right:auto;inset-inline-end:0;min-width:200px}
+.fsort .dd-menu a{padding:10px 12px;border-radius:12px;font-size:15px;color:#2A4560}
+.fsort .dd-menu a:hover{background:#F0F7FC;color:#1B5FAA}
+.fsort .dd-menu a.on{background:#EAF4FB;color:#1B5FAA;font-weight:600}
 .pmeta-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 2px 18px}
 .pmeta-row .result-line{margin:0 !important}
 .clear-filters{border:0;background:transparent;color:#1B5FAA;font:inherit;font-size:14px;font-weight:500;cursor:pointer;padding:6px 10px;border-radius:10px}
@@ -325,6 +336,7 @@
 .toc b{color:#1B5FAA;font-weight:600}
 .muted-note{margin-top:20px !important;padding:14px 18px;border-radius:14px;background:#F7FAFD;color:#4A6178;font-size:15px}
 .pd-related{margin-top:64px;padding-top:40px;border-top:1px solid #E6EFF7}
+.pd-related .h2{font-size:28px}
 .rbooks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .rbook{padding:12px;display:flex;flex-direction:column;gap:6px;color:inherit}
 .rcover{position:relative;aspect-ratio:3 / 4;border-radius:10px;overflow:hidden;background:#EEF3F8;margin-bottom:6px}

@@ -5,6 +5,7 @@ use App\Settings\GeneralSettings;
 use App\Settings\HomepageSettings;
 use App\Settings\JacSettings;
 use App\Settings\KsaacSettings;
+use Filament\Forms\Components\RichEditor\RichContentRenderer;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
 /** setting('group.key') or a nested path such as setting('ksaac.org_name.ar'). */
@@ -55,6 +56,17 @@ function localized_value(?array $values, ?string $locale = null): string
     $locale ??= app()->getLocale();
 
     return (string) (($values[$locale] ?? null) ?: collect($values)->first(fn ($value) => filled($value), ''));
+}
+
+/**
+ * Admin rich-editor HTML (translations array) in the current language, sanitised by Filament's renderer; '' when empty.
+ * An emptied editor saves "<p></p>": that counts as empty, so the other language shows.
+ */
+function rich_text(?array $translations): string
+{
+    $html = localized_value(array_map(fn ($html) => filled(strip_tags((string) $html, '<img>')) ? $html : '', $translations ?? []));
+
+    return $html === '' ? '' : RichContentRenderer::make($html)->fileAttachmentsDisk('public')->toHtml();
 }
 
 /** URL of a media conversion, or of the original file until that conversion exists. */

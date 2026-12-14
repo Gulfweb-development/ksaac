@@ -108,43 +108,7 @@
     });
   });
 
-  /* ---------- Purchase form ---------- */
-  var pform = document.querySelector('.pform');
-  if (pform) {
-    var sel = pform.querySelector('#p-book');
-    var box = document.querySelector('[data-order]');
-    var showBook = function () {
-      var o = sel.options[sel.selectedIndex];
-      var img = box.querySelector('img');
-      if (!o || !o.value) { img.hidden = true; return; }
-      img.src = o.getAttribute('data-img'); img.alt = ''; img.hidden = false;
-      box.querySelector('[data-o-title]').textContent = o.textContent;
-      box.querySelector('[data-o-author]').textContent = o.getAttribute('data-author');
-      var price = o.getAttribute('data-price');
-      box.querySelector('[data-o-price]').textContent = price ? 'السعر: ' + price : 'يُحدَّد السعر عند تأكيد الطلب';
-    };
-    var want = new URLSearchParams(location.search).get('book');
-    if (want) sel.value = want;
-    sel.addEventListener('change', showBook);
-    showBook();
-    var file = pform.querySelector('#p-file');
-    file.addEventListener('change', function () {
-      var t = pform.querySelector('.up-text b');
-      t.textContent = file.files.length ? file.files[0].name : 'اختر صورة أو ملف PDF';
-    });
-    pform.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var bad = null;
-      pform.querySelectorAll('[required]').forEach(function (f) {
-        var ok = f.value.trim() !== '' && (f.type !== 'email' || /\S+@\S+\.\S+/.test(f.value));
-        f.setAttribute('aria-invalid', ok ? 'false' : 'true');
-        f.style.borderColor = ok ? '' : '#B4232F';
-        if (!ok && !bad) bad = f;
-      });
-      if (bad) { bad.focus(); return; }
-      pform.querySelector('.form-ok').hidden = false;
-    });
-  }
+  /* Purchase form: Livewire component site.purchase-form (book summary, upload name, validation). */
   document.querySelectorAll('.copy[data-copy]').forEach(function (b) {
     b.addEventListener('click', function () {
       var done = function () { var m = b.closest('.bank-card').querySelector('.copied'); if (m) { m.hidden = false; setTimeout(function () { m.hidden = true; }, 2000); } };
@@ -292,14 +256,12 @@ document.querySelectorAll('[data-print]').forEach(function (b) {
   });
 })();
 
-/* ---------- Server-side list search (news): results update while typing ----------
-   <form data-live-search> is a normal GET form (Enter works without JS). While typing, the page for the
-   new query is fetched and its [data-live-part] blocks replace the current ones; the URL follows. */
+/* ---------- Server-side list search (news, publications): results update while typing ----------
+   <form data-live-search> is a normal GET form (Enter works without JS). While typing in q (or changing a
+   <select>, e.g. sort), the page for the new query is fetched and its [data-live-part] blocks replace the current ones; the URL follows. */
 document.querySelectorAll('form[data-live-search]').forEach(function (form) {
-  var input = form.querySelector('input[name="q"]');
   var timer, ctrl;
-  if (!input) return;
-  input.addEventListener('input', function () {
+  function update(delay) {
     clearTimeout(timer);
     timer = setTimeout(function () {
       var params = new URLSearchParams(new FormData(form));
@@ -318,6 +280,8 @@ document.querySelectorAll('form[data-live-search]').forEach(function (form) {
           history.replaceState(null, '', url);
         })
         .catch(function () {});
-    }, 350);
-  });
+    }, delay);
+  }
+  form.addEventListener('input', function (e) { if (e.target.name === 'q') update(350); });
+  form.addEventListener('change', function (e) { if (e.target.tagName === 'SELECT') update(0); });
 });

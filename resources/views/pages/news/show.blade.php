@@ -2,9 +2,7 @@
 @php
     $image = media_url($news->getFirstMedia('image'));
     $gallery = $news->getMedia('gallery');
-    // Rich-editor HTML from admin, sanitised by Filament's renderer. An emptied editor saves "<p></p>": count it as empty so the other language shows.
-    $body = localized_value(array_map(fn ($html) => filled(strip_tags((string) $html, '<img>')) ? $html : '', $news->getTranslations('body')));
-    $body = $body !== '' ? \Filament\Forms\Components\RichEditor\RichContentRenderer::make($body)->fileAttachmentsDisk('public')->toHtml() : '';
+    $body = rich_text($news->getTranslations('body'));
 @endphp
 <x-layouts.site :model="$news">
     <x-site.page-hero :crumbs="[__('News') => localized_url('news'), Str::limit($news->title, 45) => null]">
@@ -32,16 +30,7 @@
                     </div>
                 @endif
 
-                <div class="share">
-                    <b><x-site.icon name="share" /> {{ __('Share:') }}</b>
-                    <a href="#" data-share="x" aria-label="{{ __('Share on X') }}">X</a>
-                    <a href="#" data-share="facebook" aria-label="{{ __('Share on Facebook') }}">f</a>
-                    <a href="#" data-share="whatsapp" aria-label="{{ __('Share on WhatsApp') }}">W</a>
-                    <a href="#" data-share="linkedin" aria-label="{{ __('Share on LinkedIn') }}">in</a>
-                    <button type="button" data-share="copy" aria-label="{{ __('Copy page link') }}"><x-site.icon name="link" /></button>
-                    <span class="copied" role="status" hidden>{{ __('Link copied') }}</span>
-                    <button type="button" class="print-btn" data-print aria-label="{{ __('Print page') }}"><x-site.icon name="print" /> {{ __('Print') }}</button>
-                </div>
+                <x-site.share />
 
                 @if ($newer || $older)
                     <nav class="pager" aria-label="{{ __('News navigation') }}">

@@ -2,9 +2,13 @@
 
 use App\Http\Controllers\Site\HomeController;
 use App\Http\Controllers\Site\NewsController;
+use App\Http\Controllers\Site\PublicationController;
 use Illuminate\Support\Facades\Route;
 
 // Registered twice by routes/web.php: once at / (ar) and once under /en (en.*).
 Route::get('/', HomeController::class)->name('home');
 Route::get('news', [NewsController::class, 'index'])->name('news.index');
 Route::get('news/{slug}', [NewsController::class, 'show'])->name('news.show');
+Route::get('publications', [PublicationController::class, 'index'])->name('publications.index');
+Route::get('publications/{slug}', [PublicationController::class, 'show'])->name('publications.show');
+Route::view('purchase', 'pages.purchase')->name('purchase');

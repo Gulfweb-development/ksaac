@@ -18,7 +18,7 @@ Smoke tests: chrome-devtools only; ask the user before anything needing a login.
 | Phase | State |
 |---|---|
 | 1. Layout + static home (AR/EN) | ✅ Done — branch `feat/frontend-layout-home`, commit `797f1b6` (not pushed). Smoke-tested; `tests/Feature/ExampleTest.php` passes. |
-| 2. Home dynamic (admin-managed) | ✅ Done (2026-12-14, uncommitted) — tests `tests/Feature/Site/HomePageTest.php`; smoke-tested `/` + `/en` + newsletter. Admin-edit smoke test not done (needs login). |
+| 2. Home dynamic (admin-managed) | ✅ Done (2026-12-14, uncommitted) — tests `tests/Feature/Site/HomePageTest.php`; smoke-tested `/` + `/en` + newsletter. Admin-edit smoke test passed: homepage sections (heading, hide/show), hero slide (title, image focus, rejects CSS injection), news place + date, menu label + badge. |
 | 3. Inner pages (about, board, assembly, news, events, projects, publications, library, kids, stories, contact, purchase + details) | Not started |
 | SEO follow-up: model URLs + sitemap still use `?lang=` (`Seo::url`, `SeoController::alternates`) → switch to `/en` prefix | Not started |
 
@@ -84,7 +84,33 @@ Admin already has most resources (Filament): HeroSlide, Stat, Publication, News,
 5. Newsletter Livewire SFC; JS stub removed.
 6. Seeder + settings migration for design content. Tests. Smoke test.
 
-Deploy steps: `php artisan migrate`, `php artisan db:seed --class=KsaacContentSeeder`, `php artisan media-library:regenerate --only-missing`.
-Known data gaps (not code): imported news have no date/excerpt, conferences no venue, most imported records Arabic-only (English pages fall back to Arabic). Stat "years of service" is a fixed number in admin.
+## Data review (after all pages are built)
 
-Deploy note: existing DBs keep their old menu/social rows (seeder skips non-empty tables). To adopt the design nav: delete `menu_items`/`social_links` where `site=ksaac`, then `php artisan db:seed --class=KsaacContentSeeder`.
+Content gaps, not code; review with the client once inner pages exist:
+- Imported news have no publish date or summary (cards show no date/excerpt). The admin form requires a publish date, so editors must set one before they can save an imported news item.
+- Conferences have no venue.
+- Most imported records are Arabic only; English pages fall back to the Arabic text.
+- Stat "years of service" is a fixed number in admin → update yearly, or make it computed.
+
+## Deploy (after all pages are done and tested)
+
+Server: clone from git, then `bash scripts/deploy.sh` (git pull → composer install → migrate → shield:generate → optimize).
+Already covered by `deploy.sh`: `composer install` (drops spatie/laravel-glide), `php artisan migrate --force` (new columns + homepage settings migration), cache clear/optimize.
+
+**Missing from `deploy.sh`:**
+
+1. Front-end build — every deploy. `public/build` and `resources/images/` are gitignored, so the server has neither.
+   ```bash
+   # one-time: copy design images (not in git) to the server
+   rsync -a design/kac-selected/assets/images/ user@server:/path/to/ksaac/resources/images/site/
+   # every deploy (add to scripts/install_deps.sh after composer install)
+   npm ci && npm run build
+   ```
+   Alternative: build locally and upload `public/build/`, or un-ignore `resources/images/site` so the server can build from git. Decide before deploy.
+2. One-time, first deploy of Phase 2 (design menu/social links replace the old seeded rows; skip if the admin already edited them):
+   ```bash
+   php artisan tinker --execute "App\Models\MenuItem::where('site','ksaac')->whereNull('parent_id')->get()->each->delete(); App\Models\SocialLink::where('site','ksaac')->delete();"
+   php artisan db:seed --class=KsaacContentSeeder --force
+   php artisan media-library:regenerate --only-missing --force
+   ```
+3. If a queue worker runs (`QUEUE_CONNECTION=database`): `php artisan queue:restart` after deploy, so workers load new code.

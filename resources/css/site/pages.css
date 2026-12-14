@@ -124,6 +124,15 @@
 .nmeta span{display:inline-flex;align-items:center;gap:6px}
 .nimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
 .card:hover .nimg img{transform:scale(1.04)}
+.ngallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin:8px 0 12px}
+.ngallery a{display:block;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#EAF3FA}
+.ngallery img{width:100%;height:100%;object-fit:cover;display:block}
+/* Pagination (site addition, not in the design): pills reuse .fchip */
+.pagi{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:40px}
+.pagi .fchip{min-width:40px;justify-content:center}
+.pagi .fchip,.toolbar a.fchip{text-decoration:none}
+.toolbar a.fchip.on{color:#fff}
+.pagi span.fchip[aria-disabled]{opacity:.45;cursor:default}
 
 /* ---------- Article (news + event details) ---------- */
 .article-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:start}

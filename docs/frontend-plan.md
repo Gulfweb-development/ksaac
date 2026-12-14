@@ -1,6 +1,6 @@
 # KSAAC public frontend — plan & status
 
-Design source: `design/kac-selected/` (gitignored, static HTML). Stack: Laravel 13, Livewire 4 (Volt), Filament 5.
+Design source: `design/kac-selected/` (gitignored, static HTML). Stack: Laravel 13, Livewire 4 (single-file components, no Volt), Filament 5.
 Smoke tests: chrome-devtools only; ask the user before anything needing a login.
 
 ## Decisions (agreed)
@@ -10,19 +10,36 @@ Smoke tests: chrome-devtools only; ask the user before anything needing a login.
 - Assets: design CSS/JS/images through Vite (`resources/css/site-{ar,en}.css`, `resources/js/site.js`, images via `Vite::asset('resources/images/site/...')`). Separate from Filament's `app.css`.
 - `resources/images/` is gitignored (user's choice): copy `design/kac-selected/assets/images/*` → `resources/images/site/` before `npm run build`.
 - Strings: JSON lang files, English text as key, Arabic in `ar.json`; `en.json` only where English display differs from the key (e.g. `stat.*`, `Society Publications`).
-- Reusable Blade: `components/layouts/site.blade.php`, `components/site/*` (header, footer, util-bar, social, icon, section-head, marquee, book-card, news-row, story-card, conf-item).
-- Order: layout + home static ✅ → **home dynamic from admin (next)** → inner pages.
+- Reusable Blade: `components/layouts/site.blade.php`, `components/site/*` (header, footer, util-bar, social, icon, section-head, marquee, book-card, news-row, story-card, conf-item, page-hero, news-card, news-meta, pagination, ⚡newsletter).
+- Order: layout + home static ✅ → home dynamic from admin ✅ → **inner pages (in progress, see Phase 3 plan)** → data review → deploy.
 
 ## Status
 
 | Phase | State |
 |---|---|
 | 1. Layout + static home (AR/EN) | ✅ Done — branch `feat/frontend-layout-home`, commit `797f1b6` (not pushed). Smoke-tested; `tests/Feature/ExampleTest.php` passes. |
-| 2. Home dynamic (admin-managed) | ✅ Done (2026-12-14, uncommitted) — tests `tests/Feature/Site/HomePageTest.php`; smoke-tested `/` + `/en` + newsletter. Admin-edit smoke test passed: homepage sections (heading, hide/show), hero slide (title, image focus, rejects CSS injection), news place + date, menu label + badge. |
-| 3. Inner pages (about, board, assembly, news, events, projects, publications, library, kids, stories, contact, purchase + details) | Not started |
-| SEO follow-up: model URLs + sitemap still use `?lang=` (`Seo::url`, `SeoController::alternates`) → switch to `/en` prefix | Not started |
+| 2. Home dynamic (admin-managed) | ✅ Done — commits `9340a4b` (Glide removal), `80c82b5`, `9856983` (not pushed) — tests `tests/Feature/Site/HomePageTest.php`; smoke-tested `/` + `/en` + newsletter. Admin-edit smoke test passed: homepage sections (heading, hide/show), hero slide (title, image focus, rejects CSS injection), news place + date, menu label + badge. |
+| 3. Inner pages (about, board, assembly, news, events, projects, publications, library, kids, stories, contact, purchase + details) | In progress |
+| 3a. News list + detail (`/news`, `/news/{slug}`, `/en/...`) | ✅ Built (2026-12-14, committing) — `Site\NewsController`, `pages/news/{index,show}`, components `site/page-hero`, `site/news-card`, `site/news-meta`, `site/pagination` (reuse for other inner pages). `News::published()` / `newestFirst()` scopes shared with home. Body rendered via Filament `RichContentRenderer::toHtml()` (sanitised). Header marks a menu item active on its child paths. List toolbar works server-side so it combines with pagination: `?q=` (`News::search()`: every word must appear in title/summary/place in either language, case-insensitive; punctuation, tashkeel and «اً» ignored, alef/hamza, ة/ه, ى/ي interchangeable) and `?year=` chips (years of dated news; undated news only under "All"), 9 per page, filters kept in page links. Typing updates results live (debounced fetch swaps `[data-live-part]` blocks, `form[data-live-search]` in `js/site/pages.js`); Enter still submits without JS. Tests `tests/Feature/Site/NewsPageTest.php`. Not done: category chip (no field). Locally all published news are undated, so no year chips show until editors set dates (see Data review). |
+| 3b. Publications list (category filter, search) + detail (purchase link, PDF) | ⏳ Next |
+| 3c. Conferences `/events` list + detail | Not started |
+| 3d. Projects list + detail | Not started |
+| 3e. Kids corner list + story page (illustrated pages, PDF) | Not started |
+| 3f. About, board, general assembly (Pages, Board members) | Not started |
+| 3g. Information center, contact form (→ ContactMessage), purchase page | Not started |
+| 3h. Site search (top-bar search + advanced panel → results page) | Not started |
+| 3i. SEO follow-up: model URLs + sitemap still use `?lang=` (`Seo::url`, `SeoController::alternates`) → switch to `/en` prefix | Not started |
+| 4. Data review with client (see below) | After Phase 3 |
+| 5. Deploy (see below; decide front-end build first) | After data review |
 
-Static home content currently lives in `app/Http/Controllers/Site/HomeController.php` (arrays) and `resources/views/pages/home.blade.php` (hero, stats, about, journal, conferences, project, section headings).
+## Phase 3 plan — inner pages
+
+One page group per step, in the order above. Each step:
+- Route in `routes/site.php` (design paths: `news`, `publications`, `events`, `projects`, `kids`, `about`, `board`, `assembly`, `library`, `contact`, `purchase`), thin controller in `app/Http/Controllers/Site`, views in `pages/{section}/{index,show}.blade.php`.
+- Reuse `site/page-hero`, card components, `site/pagination`, the live search pattern (`form[data-live-search]` + `[data-live-part]`) and the News query style (`published()`/`newestFirst()`/`search()` scopes on the model).
+- Detail pages: 404 for unpublished/unknown slug, `x-seo` with the model, rich text via `RichContentRenderer::toHtml()`.
+- Strings in `ar.json`; feature tests in `tests/Feature/Site/{Section}PageTest.php` (both locales, hidden/404 cases); `npm run build` + chrome-devtools smoke test (desktop + mobile).
+- Commit per page group; update this table.
 
 ## Phase 2 plan — make home dynamic
 

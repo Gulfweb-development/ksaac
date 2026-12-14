@@ -291,3 +291,33 @@ document.querySelectorAll('[data-print]').forEach(function (b) {
     new MutationObserver(function () { sync(s); }).observe(s, { attributes: true, attributeFilter: ['aria-hidden'] });
   });
 })();
+
+/* ---------- Server-side list search (news): results update while typing ----------
+   <form data-live-search> is a normal GET form (Enter works without JS). While typing, the page for the
+   new query is fetched and its [data-live-part] blocks replace the current ones; the URL follows. */
+document.querySelectorAll('form[data-live-search]').forEach(function (form) {
+  var input = form.querySelector('input[name="q"]');
+  var timer, ctrl;
+  if (!input) return;
+  input.addEventListener('input', function () {
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      var params = new URLSearchParams(new FormData(form));
+      if (!params.get('q')) params.delete('q');
+      var url = form.action + (params.toString() ? '?' + params : '');
+      if (ctrl) ctrl.abort();
+      ctrl = new AbortController();
+      fetch(url, { signal: ctrl.signal })
+        .then(function (r) { return r.text(); })
+        .then(function (html) {
+          var next = new DOMParser().parseFromString(html, 'text/html');
+          document.querySelectorAll('[data-live-part]').forEach(function (part) {
+            var fresh = next.querySelector('[data-live-part="' + part.getAttribute('data-live-part') + '"]');
+            if (fresh) part.replaceWith(fresh);
+          });
+          history.replaceState(null, '', url);
+        })
+        .catch(function () {});
+    }, 350);
+  });
+});

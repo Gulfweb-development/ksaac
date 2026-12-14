@@ -79,11 +79,8 @@ class HomeController extends Controller
     private function news(): ?Collection
     {
         return $this->orNull(News::query()
-            ->where('is_published', true)
-            // Imported news may have no date; they count as published.
-            ->where(fn ($query) => $query->whereNull('published_at')->orWhere('published_at', '<=', now()))
-            ->latest('published_at')
-            ->latest('id')
+            ->published()
+            ->newestFirst()
             ->with('media')
             ->take(4)
             ->get());

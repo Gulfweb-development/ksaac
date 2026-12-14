@@ -2,7 +2,9 @@
 @php
     // Current page path without the /en prefix, to mark the active nav item.
     $current = preg_replace('#^en(/|$)#', '', trim(request()->path(), '/'));
-    $isActive = fn ($item) => $item->url && str_starts_with($item->url, '/') && trim($item->url, '/') === $current;
+    // A section stays active on its detail pages (news → news/{slug}); the home link only on home.
+    $isActive = fn ($item) => $item->url && str_starts_with($item->url, '/')
+        && (($path = trim($item->url, '/')) === $current || ($path !== '' && str_starts_with($current, $path.'/')));
     $target = fn ($item) => $item->open_in_new_tab ? 'target="_blank" rel="noopener"' : '';
 @endphp
 <header class="hdr">

@@ -36,6 +36,9 @@ class MenuItemForm
                     TextInput::make('label')->required()->maxLength(100)->translatableGroup(),
                     TextInput::make('url')->label('Link')->maxLength(255)->helperText(__('Leave empty for a dropdown column heading. Use /about for pages on this site.'))->columnSpanFull(),
                     TextInput::make('badge')->maxLength(30)->helperText(__('Optional small tag shown next to the item, e.g. "Stories".'))->translatableGroup(),
+                    Select::make('icon')
+                        ->helperText(__('Optional icon for links inside a KSAAC dropdown.'))
+                        ->options(['info' => __('Info'), 'users' => __('People'), 'assembly' => __('Assembly'), 'target' => __('Target'), 'building' => __('Building'), 'school' => __('School'), 'calendar' => __('Calendar'), 'mail' => __('Mail')]),
                     Toggle::make('open_in_new_tab'),
                     Toggle::make('is_active')->label('Visible on website')->default(true),
                 ]),

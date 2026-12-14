@@ -77,7 +77,7 @@ a{color:#1B5FAA;text-decoration:none}a:hover{color:#0F2A4A}
 .hs .slide > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .shade{position:absolute;inset:0;background:linear-gradient(to left,rgba(255,255,255,.86) 0%,rgba(255,255,255,.8) 28%,rgba(255,255,255,.5) 46%,rgba(255,255,255,0) 64%),linear-gradient(to top,#fff 0%,rgba(255,255,255,0) 18%)}
 .stxt .h1,.stxt .slead{text-shadow:0 1px 18px rgba(255,255,255,.9)}
-.stxt-wrap{position:relative;height:100%;display:flex;align-items:center;padding-bottom:70px}
+.stxt-wrap{position:relative;height:100%;display:flex;align-items:center;padding-bottom:170px}/* keeps text clear of .hs-ui-wrap (bottom 96px + ~52px controls) */
 .stxt{max-width:560px}
 .stxt .h1{margin-top:18px !important}
 .slead{font-size:19px;color:#3E5670;margin-top:18px !important;max-width:500px}
@@ -308,7 +308,7 @@ a{color:#1B5FAA;text-decoration:none}a:hover{color:#0F2A4A}
   .news-grid{grid-template-columns:1fr}
   .hs{height:620px}
   .shade{background:linear-gradient(to top,#fff 0%,#fff 46%,rgba(255,255,255,.75) 62%,rgba(255,255,255,0) 82%)}
-  .stxt-wrap{align-items:flex-end;padding-bottom:150px}
+  .stxt-wrap{align-items:flex-end;padding-bottom:164px}
   .slead{font-size:16px;margin-top:12px !important}
   .sbtns{margin-top:20px}
   .hs-ui-wrap{bottom:84px}

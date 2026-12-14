@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
+use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
 class Publication extends Model implements HasMedia
 {
@@ -16,7 +17,7 @@ class Publication extends Model implements HasMedia
 
     public array $translatable = ['title', 'author', 'description'];
 
-    protected $fillable = ['publication_category_id', 'title', 'slug', 'author', 'year', 'description', 'purchase_url', 'is_featured', 'is_published'];
+    protected $fillable = ['publication_category_id', 'title', 'slug', 'author', 'year', 'description', 'purchase_url', 'cover_color', 'is_featured', 'is_published'];
 
     protected function casts(): array
     {
@@ -25,6 +26,12 @@ class Publication extends Model implements HasMedia
             'is_featured' => 'boolean',
             'is_published' => 'boolean',
         ];
+    }
+
+    /** Web-sized copy for the public site (see media_url()). */
+    public function registerMediaConversions(?Media $media = null): void
+    {
+        $this->addMediaConversion('web')->performOnCollections('cover')->width(480)->format('webp')->nonQueued();
     }
 
     public function registerMediaCollections(): void

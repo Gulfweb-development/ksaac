@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Publications\Schemas;
 
 use App\Filament\Support\Fields;
 use App\Models\Publication;
+use Filament\Forms\Components\ColorPicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -33,6 +34,7 @@ class PublicationForm
                             Toggle::make('is_published')->label('Published'),
                             Toggle::make('is_featured')->label('Feature on homepage'),
                             Fields::image('cover', __('Cover')),
+                            ColorPicker::make('cover_color')->label('Cover background')->helperText(__('Shown behind the cover. Empty = automatic.')),
                             Fields::pdf(),
                         ]),
                     ]),

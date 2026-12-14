@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
+use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
 class KidsStory extends Model implements HasMedia
 {
@@ -17,13 +18,19 @@ class KidsStory extends Model implements HasMedia
 
     public array $translatable = ['title', 'description'];
 
-    protected $fillable = ['title', 'description', 'is_published', 'sort'];
+    protected $fillable = ['title', 'slug', 'description', 'cover_color', 'is_published', 'sort'];
 
     protected function casts(): array
     {
         return [
             'is_published' => 'boolean',
         ];
+    }
+
+    /** Web-sized copy for the public site (see media_url()). */
+    public function registerMediaConversions(?Media $media = null): void
+    {
+        $this->addMediaConversion('web')->performOnCollections('cover')->width(800)->format('webp')->nonQueued();
     }
 
     public function registerMediaCollections(): void

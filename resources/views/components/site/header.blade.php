@@ -1,46 +1,30 @@
-{{-- Site header: logo + main navigation (dropdown and mobile toggle are driven by js/site/main.js). --}}
+{{-- Site header: logo + main navigation from admin → Menu items (site KSAAC, two levels). Dropdown and mobile toggle: js/site/main.js. $menu, $ksaac come from the view composer in AppServiceProvider. --}}
 @php
     // Current page path without the /en prefix, to mark the active nav item.
     $current = preg_replace('#^en(/|$)#', '', trim(request()->path(), '/'));
-    $nav = [
-        ['path' => '', 'label' => __('Home')],
-        ['path' => 'about', 'label' => __('About Us'), 'children' => [
-            ['path' => 'about', 'label' => __('About Us'), 'icon' => 'info'],
-            ['path' => 'board', 'label' => __('Board of Directors'), 'icon' => 'users'],
-            ['path' => 'assembly', 'label' => __('General Assembly'), 'icon' => 'assembly'],
-        ]],
-        ['path' => 'publications', 'label' => __('Society Publications')],
-        ['path' => 'projects', 'label' => __('Society Projects')],
-        ['path' => 'events', 'label' => __('Conferences')],
-        ['path' => 'library', 'label' => __('Information Center')],
-        ['path' => 'kids', 'label' => __('Kids Corner'), 'tag' => __('Stories')],
-        ['url' => 'https://www.jac-kw.org/', 'label' => __('Journal of Arab Children')],
-        ['path' => 'contact', 'label' => __('Contact Us')],
-    ];
+    $isActive = fn ($item) => $item->url && str_starts_with($item->url, '/') && trim($item->url, '/') === $current;
+    $target = fn ($item) => $item->open_in_new_tab ? 'target="_blank" rel="noopener"' : '';
 @endphp
 <header class="hdr">
     <div class="wrap hdr-in">
         <a href="{{ localized_url() }}" aria-label="{{ __('Kuwait Society for the Advancement of Arab Children — Home') }}" style="display:flex;align-items:center;flex:none">
-            <img src="{{ Vite::asset('resources/images/site/logo/ksaac-logo.png') }}" alt="{{ __('KSAAC logo') }}" style="height:60px;width:auto;display:block" width="243" height="120">
+            <img src="{{ $ksaac->logo ? Storage::url($ksaac->logo) : Vite::asset('resources/images/site/logo/ksaac-logo.png') }}" alt="{{ __('KSAAC logo') }}" style="height:60px;width:auto;display:block" width="243" height="120">
         </a>
         <nav class="nav" aria-label="{{ __('Main menu') }}">
-            @foreach ($nav as $item)
-                @php
-                    $href = $item['url'] ?? localized_url($item['path']);
-                    $active = isset($item['path']) && $item['path'] === $current;
-                @endphp
-                @isset($item['children'])
+            @foreach ($menu as $item)
+                @php($children = $item->children->filter(fn ($child) => $child->is_active && $child->url))
+                @if ($children->isNotEmpty())
                     <div class="dd">
-                        <a href="{{ $href }}" aria-haspopup="true" @class(['on' => $active])>{{ $item['label'] }} <x-site.icon name="chevron-down" size="14" /></a>
+                        <a href="{{ site_link($item->url) ?? '#' }}" aria-haspopup="true" @class(['on' => $isActive($item)]) {!! $target($item) !!}>{{ $item->label }} <x-site.icon name="chevron-down" size="14" /></a>
                         <div class="dd-menu">
-                            @foreach ($item['children'] as $child)
-                                <a href="{{ localized_url($child['path']) }}"><span class="dd-ic" aria-hidden="true"><x-site.icon :name="$child['icon']" /></span>{{ $child['label'] }}</a>
+                            @foreach ($children as $child)
+                                <a href="{{ site_link($child->url) }}" {!! $target($child) !!}>@if ($child->icon)<span class="dd-ic" aria-hidden="true"><x-site.icon :name="$child->icon" /></span>@endif{{ $child->label }}</a>
                             @endforeach
                         </div>
                     </div>
                 @else
-                    <a href="{{ $href }}" @class(['on' => $active]) @if ($active) aria-current="page" @endif>{{ $item['label'] }}@isset($item['tag']) <span class="tag">{{ $item['tag'] }}</span>@endisset</a>
-                @endisset
+                    <a href="{{ site_link($item->url) }}" @class(['on' => $isActive($item)]) @if ($isActive($item)) aria-current="page" @endif {!! $target($item) !!}>{{ $item->label }}@if ($item->badge) <span class="tag">{{ $item->badge }}</span>@endif</a>
+                @endif
             @endforeach
         </nav>
         <button class="menu-btn" type="button" aria-label="{{ __('Open menu') }}">

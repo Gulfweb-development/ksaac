@@ -31,7 +31,7 @@
           dots[k].setAttribute('aria-current', on ? 'true' : 'false');
         }
       }
-      if (counter) counter.textContent = '0' + (current + 1) + ' / 0' + total;
+      if (counter) counter.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
     }
 
     function start() {
@@ -93,17 +93,6 @@
   document.querySelectorAll('form[data-action="nosubmit"]').forEach(function (f) {
     f.addEventListener('submit', function (e) { e.preventDefault(); });
   });
-
-  /* ---------- Newsletter ---------- */
-  var nlForm = document.querySelector('form[data-action="subscribe"]');
-  if (nlForm) {
-    nlForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var ok = document.querySelector('.nl-ok');
-      if (ok) ok.hidden = false;
-      nlForm.reset();
-    });
-  }
 
   /* ---------- Mobile menu ---------- */
   var menuBtn = document.querySelector('.menu-btn');

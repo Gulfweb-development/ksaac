@@ -109,6 +109,16 @@ test('publications save with a category and filter by year', function () {
         ->assertCanNotSeeTableRecords([$old]);
 });
 
+test('homepage settings show only the heading fields each section uses', function () {
+    $this->get('/admin/ksaac/homepage')->assertOk()
+        ->assertSee(['Manage hero slides', 'Manage statistics', 'Manage projects']);
+
+    expect(HomepageSettings::usesField('hero', 'title'))->toBeFalse()
+        ->and(HomepageSettings::usesField('project', 'kicker'))->toBeTrue()
+        ->and(HomepageSettings::usesField('project', 'title'))->toBeFalse()
+        ->and(array_keys(HomepageSettings::SECTION_FIELDS))->toBe(HomepageSettings::SECTIONS);
+});
+
 test('homepage settings save section visibility and order', function () {
     $component = Livewire::test(Homepage::class);
     $sections = $component->get('data.sections');
@@ -123,7 +133,7 @@ test('homepage settings save section visibility and order', function () {
 
     $saved = app(HomepageSettings::class)->refresh()->sections;
 
-    expect($saved[0]['key'])->toBe('newsletter')
+    expect($saved[0]['key'])->toBe('partners')
         ->and(collect($saved)->firstWhere('key', 'hero')['visible'])->toBeFalse()
         ->and($saved)->toHaveCount(count(HomepageSettings::SECTIONS));
 });

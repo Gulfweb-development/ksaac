@@ -30,9 +30,18 @@ class HeroSlideForm
                         ->helperText(__('MP4 or WebM, up to 50 MB. Plays muted on a loop.')),
                     TextInput::make('kicker')->label('Small heading')->maxLength(120)->translatableGroup(),
                     TextInput::make('title')->required()->maxLength(160)->translatableGroup(),
+                    TextInput::make('highlight')->label('Highlighted line')->helperText(__('Optional second title line, shown in the accent colour.'))->maxLength(160)->translatableGroup(),
                     Textarea::make('subtitle')->rows(2)->maxLength(300)->translatableGroup(),
                     TextInput::make('button_label')->maxLength(40)->translatableGroup(),
                     TextInput::make('button_url')->label('Button link')->maxLength(255),
+                    TextInput::make('secondary_button_label')->label('Second button label')->maxLength(40)->translatableGroup(),
+                    TextInput::make('secondary_button_url')->label('Second button link')->maxLength(255),
+                    TextInput::make('image_position')
+                        ->label('Image focus')
+                        ->helperText(__('Which part of the photo stays visible when it is cropped, e.g. center, left center, 30% center.'))
+                        ->datalist(['center', 'top', 'bottom', 'left center', 'right center', '30% center', '70% center'])
+                        ->regex('/^[a-z0-9%. ]+$/')
+                        ->maxLength(40),
                     Toggle::make('is_active')->label('Visible on website')->default(true),
                 ]),
             ]);

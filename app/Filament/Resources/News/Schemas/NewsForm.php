@@ -6,6 +6,7 @@ use App\Filament\Support\Fields;
 use App\Models\News;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Group;
 use Filament\Schemas\Components\Section;
@@ -28,6 +29,7 @@ class NewsForm
                     Group::make()->columnSpan(1)->schema([
                         Section::make(__('Publishing'))->schema([
                             DateTimePicker::make('published_at')->label('Publish date')->default(now())->required(),
+                            TextInput::make('location')->label('Place')->helperText(__('City or venue, e.g. Kuwait.'))->maxLength(80)->translatableGroup(),
                             Toggle::make('is_published')->label('Published'),
                             Toggle::make('is_featured')->label('Feature on homepage'),
                             Fields::image(),

@@ -31,7 +31,6 @@
         "myfatoorah/library": "^2.2.10",
         "nnjeim/world": "^2.0",
         "shoaib06/filament-version-footer": "^1.0",
-        "spatie/laravel-glide": "^3.8.2",
         "spatie/laravel-login-link": "^1.6.7"
     },
     "require-dev": {

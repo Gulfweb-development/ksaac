@@ -22,6 +22,7 @@ use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 use Jacobtims\FilamentLogger\FilamentLoggerPlugin;
 use LaraZeus\SpatieTranslatable\SpatieTranslatablePlugin;
+use Shoaib06\FilamentVersionFooter\VersionFooterPlugin;
 
 class AdminPanelProvider extends PanelProvider
 {
@@ -69,6 +70,7 @@ class AdminPanelProvider extends PanelProvider
                 FilamentLoggerPlugin::make(),
                 FilamentLogViewer::make()->navigationGroup(NavigationGroup::Settings),
                 SpatieTranslatablePlugin::make()->persist(),
+                VersionFooterPlugin::make(),
             ])
             ->renderHook(PanelsRenderHook::AUTH_LOGIN_FORM_BEFORE, fn (): string => view('components/developer-login')->render())
             ->authMiddleware([

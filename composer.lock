@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ae0d0ac7b1866015f549e1899bac59bc",
+    "content-hash": "05f5d88b7fcecdab7efa109161059175",
     "packages": [
         {
             "name": "achyutn/filament-log-viewer",
@@ -7937,6 +7937,70 @@
                 }
             ],
             "time": "2026-11-09T10:58:35+00:00"
+        },
+        {
+            "name": "shoaib06/filament-version-footer",
+            "version": "v1.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/shoaib06/filament-version-footer.git",
+                "reference": "91237fe64ccbf022b0bc46d21bbc9dab6050298f"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/shoaib06/filament-version-footer/zipball/91237fe64ccbf022b0bc46d21bbc9dab6050298f",
+                "reference": "91237fe64ccbf022b0bc46d21bbc9dab6050298f",
+                "shasum": ""
+            },
+            "require": {
+                "filament/filament": "^4.0|^5.0",
+                "php": "^8.2",
+                "spatie/laravel-package-tools": "^1.15"
+            },
+            "require-dev": {
+                "orchestra/testbench": "^10.0|^11.0",
+                "pestphp/pest": "^3.0|^4.0"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Shoaib06\\FilamentVersionFooter\\VersionFooterServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Shoaib06\\FilamentVersionFooter\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "Shoaib06\\FilamentVersionFooter\\Tests\\": "tests/"
+                }
+            },
+            "scripts": {
+                "test": [
+                    "pest"
+                ]
+            },
+            "license": [
+                "MIT"
+            ],
+            "description": "Collapsible Laravel / Filament / PHP version footer for Filament panels.",
+            "homepage": "https://github.com/shoaib06/filament-version-footer",
+            "keywords": [
+                "filament",
+                "filament-plugin",
+                "footer",
+                "laravel",
+                "version"
+            ],
+            "support": {
+                "issues": "https://github.com/shoaib06/filament-version-footer/issues",
+                "source": "https://github.com/shoaib06/filament-version-footer"
+            },
+            "time": "2026-12-13T13:55:45+00:00"
         },
         {
             "name": "spatie/image",

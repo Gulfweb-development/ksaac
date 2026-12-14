@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Site\ConferenceController;
 use App\Http\Controllers\Site\HomeController;
 use App\Http\Controllers\Site\NewsController;
 use App\Http\Controllers\Site\PublicationController;
@@ -12,3 +13,5 @@ Route::get('news/{slug}', [NewsController::class, 'show'])->name('news.show');
 Route::get('publications', [PublicationController::class, 'index'])->name('publications.index');
 Route::get('publications/{slug}', [PublicationController::class, 'show'])->name('publications.show');
 Route::view('purchase', 'pages.purchase')->name('purchase');
+Route::get('events', [ConferenceController::class, 'index'])->name('events.index');
+Route::get('events/{slug}', [ConferenceController::class, 'show'])->name('events.show');

@@ -100,8 +100,8 @@ class HomeController extends Controller
     private function conferences(): ?Collection
     {
         return $this->orNull(Conference::query()
-            ->where('is_published', true)
-            ->latest('starts_on')
+            ->published()
+            ->newestFirst()
             ->with('media')
             ->take(5)
             ->get());

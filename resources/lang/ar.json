@@ -882,5 +882,22 @@
     "e.g. Kuwaiti dinar account": "مثال: الحساب بالدينار الكويتي",
     "Your name": "الاسم",
     "Email address": "البريد الإلكتروني",
-    "Delivery address": "العنوان"
+    "Delivery address": "العنوان",
+    "Conferences & Events": "المؤتمرات والفعاليات",
+    "Conferences and events list": "قائمة المؤتمرات والفعاليات",
+    "Forums, conferences and workshops bringing together researchers, educators and everyone who cares about Arab childhood.": "ملتقيات ومؤتمرات وورش عمل تجمع الباحثين والمربين والمهتمين بالطفولة العربية.",
+    "Search the events": "ابحث في الفعاليات",
+    "Search by event name or place…": "ابحث باسم الفعالية أو المكان…",
+    "Name (A–Z)": "الاسم (أ – ي)",
+    "Showing :count events": "عرض :count فعاليات",
+    "Clear search": "مسح البحث",
+    "From the Society's archive": "من أرشيف الجمعية",
+    "Event details": "تفاصيل الفعالية",
+    "No matching events": "لا توجد فعاليات مطابقة",
+    "Try another search word.": "جرّب كلمة بحث أخرى.",
+    "Show all events": "عرض كل الفعاليات",
+    "No events yet": "لا توجد فعاليات بعد",
+    "Organizer": "المنظّم",
+    "Other events": "فعاليات أخرى",
+    "All events": "كل الفعاليات"
 }

@@ -1,8 +1,5 @@
 {{-- Conferences: most recent as a main card, the rest as a list. $data: Conference collection. --}}
-@php
-    $main = $data->first();
-    $when = fn ($conference) => $conference->starts_on?->translatedFormat('j F Y');
-@endphp
+@php($main = $data->first())
 <section class="sec" style="padding-top:0">
     <div class="wrap">
         <x-site.section-head :eyebrow="$kicker" :title="$title" :lead="$subtitle" :link="localized_url('events')" :link-label="__('All conferences')" />
@@ -19,7 +16,7 @@
                     @endif
                     <div style="display:flex;gap:20px;flex-wrap:wrap;margin-top:14px;font-size:15px;color:#4A6178">
                         @if ($main->starts_on)
-                            <span style="display:inline-flex;align-items:center;gap:8px"><x-site.icon name="calendar" size="16" stroke="#1B5FAA" /> {{ $when($main) }}</span>
+                            <span style="display:inline-flex;align-items:center;gap:8px"><x-site.icon name="calendar" size="16" stroke="#1B5FAA" /> {{ $main->dateText() }}</span>
                         @endif
                         @if ($main->venue)
                             <span style="display:inline-flex;align-items:center;gap:8px"><x-site.icon name="pin" size="16" stroke="#1B5FAA" /> {{ $main->venue }}</span>
@@ -32,7 +29,7 @@
                 <div class="conf-list">
                     @foreach ($data->skip(1) as $conference)
                         <x-site.conf-item :url="localized_url('events/'.$conference->slug)" :title="$conference->title"
-                            :meta="collect([$conference->venue, $when($conference)])->filter()->join(' · ') ?: null" />
+                            :meta="collect([$conference->venue, $conference->dateText()])->filter()->join(' · ') ?: null" />
                     @endforeach
                 </div>
             @endif

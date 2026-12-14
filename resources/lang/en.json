@@ -8,5 +8,20 @@
     "stat.conferences": "Conferences",
     "stat.projects": "Projects",
     ":count pages": ":count page|:count pages",
-    ":count members of the General Assembly of the Kuwait Society for the Advancement of Arab Childhood.": ":count member of the General Assembly of the Kuwait Society for the Advancement of Arab Childhood.|:count members of the General Assembly of the Kuwait Society for the Advancement of Arab Childhood."
+    ":count members of the General Assembly of the Kuwait Society for the Advancement of Arab Childhood.": ":count member of the General Assembly of the Kuwait Society for the Advancement of Arab Childhood.|:count members of the General Assembly of the Kuwait Society for the Advancement of Arab Childhood.",
+    "kind.book": "Book",
+    "kind.event": "Event",
+    "kind.news": "News",
+    "kind.project": "Project",
+    "kind.story": "Kids story",
+    "social.x": "X (Twitter)",
+    "social.facebook": "Facebook",
+    "social.instagram": "Instagram",
+    "social.linkedin": "LinkedIn",
+    "social.youtube": "YouTube",
+    "social.pinterest": "Pinterest",
+    "social.whatsapp": "WhatsApp",
+    "social.telegram": "Telegram",
+    "social.tiktok": "TikTok",
+    "Our address": "Address"
 }

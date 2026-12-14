@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Concerns\HasSeo;
+use App\Models\Concerns\HasSiteSearch;
 use App\Models\Concerns\HasTranslatableFields;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -13,11 +14,13 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
 class KidsStory extends Model implements HasMedia
 {
-    use HasFactory, HasSeo, HasTranslatableFields, InteractsWithMedia;
+    use HasFactory, HasSeo, HasSiteSearch, HasTranslatableFields, InteractsWithMedia;
 
     protected $table = 'kids_stories';
 
     public array $translatable = ['title', 'description'];
+
+    protected array $searchable = ['title', 'description'];
 
     protected $fillable = ['title', 'slug', 'description', 'cover_color', 'is_published', 'sort'];
 

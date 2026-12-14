@@ -13,11 +13,12 @@ trait HasSiteSearch
     /**
      * Every word of $term must appear in one of the searchable columns (either language), case-insensitively.
      * Punctuation and Arabic tashkeel are ignored; alef/hamza, ة/ه and ى/ي variants match each other.
+     * $columns narrows the search to some of the model's columns (information center advanced search).
      */
-    public function scopeSearch(Builder $query, string $term): void
+    public function scopeSearch(Builder $query, string $term, ?array $columns = null): void
     {
         $words = collect(explode(' ', self::searchText($term)))->filter()->unique()->take(10);
-        $columns = collect($this->searchable)->crossJoin(['ar', 'en'])
+        $columns = collect($columns ?? $this->searchable)->crossJoin(['ar', 'en'])
             // MySQL compares JSON values case-sensitively; wrap() gives the driver's JSON path expression.
             ->map(fn (array $path) => 'lower('.$query->getQuery()->getGrammar()->wrap(implode('->', $path)).')');
 

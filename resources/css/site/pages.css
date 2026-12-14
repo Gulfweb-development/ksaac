@@ -657,3 +657,6 @@ a.eimg:hover{filter:brightness(1.05)}
   a{color:inherit !important;text-decoration:none !important}
   main::after{content:"المصدر: الجمعية الكويتية لتقدم الطفولة العربية — www.ksaac.org";display:block;margin-top:14px;padding-top:8px;border-top:1px solid #ccc;font-size:9pt;color:#555}
 }
+
+/* Information center: the quick/advanced tabs are links */
+.lib-tab{display:inline-flex;align-items:center;text-decoration:none}

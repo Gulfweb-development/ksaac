@@ -126,12 +126,12 @@ class AppServiceProvider extends ServiceProvider
             ->orderBy('sort')
             ->get())));
 
-        View::composer('components.site.social', fn ($view) => $view->with('socialLinks', once(fn () => SocialLink::query()
+        View::composer(['components.site.social', 'pages.contact'], fn ($view) => $view->with('socialLinks', once(fn () => SocialLink::query()
             ->where('site', Site::Ksaac)
             ->where('is_active', true)
             ->orderBy('sort')
             ->get())));
 
-        View::composer(['components.site.header', 'components.site.footer', 'components.site.social'], fn ($view) => $view->with('ksaac', app(KsaacSettings::class)));
+        View::composer(['components.site.header', 'components.site.footer', 'components.site.social', 'pages.contact'], fn ($view) => $view->with('ksaac', app(KsaacSettings::class)));
     }
 }

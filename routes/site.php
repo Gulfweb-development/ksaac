@@ -4,6 +4,7 @@ use App\Http\Controllers\Site\AboutController;
 use App\Http\Controllers\Site\ConferenceController;
 use App\Http\Controllers\Site\HomeController;
 use App\Http\Controllers\Site\KidsStoryController;
+use App\Http\Controllers\Site\LibraryController;
 use App\Http\Controllers\Site\NewsController;
 use App\Http\Controllers\Site\ProjectController;
 use App\Http\Controllers\Site\PublicationController;
@@ -25,3 +26,5 @@ Route::get('kids/{slug}', [KidsStoryController::class, 'show'])->name('kids.show
 Route::get('about', [AboutController::class, 'about'])->name('about');
 Route::get('board', [AboutController::class, 'board'])->name('board');
 Route::get('assembly', [AboutController::class, 'assembly'])->name('assembly');
+Route::get('library', [LibraryController::class, 'index'])->name('library');
+Route::view('contact', 'pages.contact')->name('contact');

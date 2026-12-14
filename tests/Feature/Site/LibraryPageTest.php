@@ -59,3 +59,26 @@ it('advanced search combines fields; author and subject only match publications'
     // Empty advanced form: no search yet.
     $this->get('/library?mode=adv')->assertOk()->assertSee(['l-subject', 'يضم الفهرس'], false);
 });
+
+it('narrows any search by section and year range, as the header advanced panel sends', function () {
+    // Header panel: keyword + section + years + author, with empty fields left in the URL.
+    $this->get('/library?q=قصة&section=news&from=2019&to=2021&author=')->assertOk()
+        ->assertSee(['عدد النتائج ( <b>1</b> )', 'مصفّاة حسب: الأخبار · السنوات من 2019 إلى 2021'], false)
+        ->assertSeeText('خبر عن القصة')
+        ->assertDontSeeText('قصة جدتي')
+        // Filters stay in the quick form while typing, and can be removed.
+        ->assertSee(['name="section" value="news"', 'name="from" value="2019"', 'href="'.url('library').'?q='.urlencode('قصة').'"'], false);
+
+    // Years drop undated items; section alone is a search.
+    $this->get('/library?from=1990&to=2000')->assertSee('عدد النتائج ( <b>1</b> )', false)->assertSeeText('القصة والطفل');
+    $this->get('/library?section=kids')->assertSee('عدد النتائج ( <b>1</b> )', false)->assertSeeText('قصة جدتي');
+    // Author with a non-publication section matches nothing; bad values are ignored.
+    $this->get('/library?author=الشلبي&section=news')->assertSee('عدد النتائج ( <b>0</b> )', false);
+    $this->get('/library?section=journal&from=abc')->assertSee('يضم الفهرس', false);
+});
+
+it('points the header advanced search panel at the information center', function () {
+    $this->get('/en/news')->assertOk()
+        ->assertSee(['class="adv-panel" hidden role="search"', 'method="get" action="'.url('en/library').'"'], false)
+        ->assertDontSee('value="journal"', false);
+});

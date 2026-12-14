@@ -6,6 +6,13 @@
     // Escaped text with the searched words highlighted.
     $mark = fn (?string $text) => $words->isEmpty() ? e($text) : preg_replace('/('.$words->map(fn ($word) => preg_quote(e($word), '/'))->implode('|').')/iu', '<mark>$1</mark>', e($text));
     $url = localized_url('library');
+    $sectionNames = ['publications' => __('Society Publications'), 'projects' => __('Society Projects'), 'news' => __('News'), 'events' => __('Conferences'), 'kids' => __('Kids Corner')];
+    // Params a form does not show stay as hidden inputs, so a header-panel search keeps its filters.
+    $hidden = fn (array $shown) => collect(request()->only(['q', 'subject', 'author', 'title', 'publisher', 'section', 'from', 'to']))->except($shown)->filter(fn ($value) => is_string($value) && $value !== '');
+    $filterText = collect([
+        $filters->has('section') ? $sectionNames[$filters['section']] : null,
+        $filters->has('from') || $filters->has('to') ? __('Years :from–:to', ['from' => $filters->get('from', '…'), 'to' => $filters->get('to', '…')]) : null,
+    ])->filter()->implode(' · ');
 @endphp
 <x-layouts.site :title="__('Information Center')" :description="__('Search the catalogue of the Society\'s publications and studies by keyword, subject, author, book title or publisher.')">
     <x-site.page-hero :crumbs="[__('Information Center') => null]" ring>
@@ -23,6 +30,7 @@
                 @if ($advanced)
                     <form class="lib-form" method="get" action="{{ $url }}" role="search">
                         <input type="hidden" name="mode" value="adv">
+                        @foreach ($hidden(['subject', 'author', 'title', 'publisher']) as $name => $value)<input type="hidden" name="{{ $name }}" value="{{ $value }}">@endforeach
                         <div class="form-grid">
                             @foreach (['subject' => [__('Subject'), 'الطفولة والإبداع'], 'author' => [__('Author name'), 'فريال الشلبي'], 'title' => [__('Book title'), 'السنوات الثلاث الأولى'], 'publisher' => [__('Publisher name'), 'الجمعية الكويتية']] as $name => [$label, $example])
                                 <div class="field"><label for="l-{{ $name }}">{{ $label }}</label><input id="l-{{ $name }}" name="{{ $name }}" type="text" value="{{ request($name) }}" placeholder="{{ __('e.g. :example', ['example' => $example]) }}"></div>
@@ -35,6 +43,7 @@
                     </form>
                 @else
                     <form class="lib-form" method="get" action="{{ $url }}" role="search" data-live-search>
+                        @foreach ($hidden(['q']) as $name => $value)<input type="hidden" name="{{ $name }}" value="{{ $value }}">@endforeach
                         <div class="lib-quick">
                             <label class="fsearch lib-q"><span class="sr">{{ __('Keywords') }}</span><x-site.icon name="search" size="18" />
                                 <input type="search" name="q" value="{{ request('q') }}" placeholder="{{ __('Keywords, e.g. :example', ['example' => 'أدب الأطفال']) }}" autocomplete="off"></label>
@@ -54,7 +63,10 @@
             <div data-live-part="results">
                 <div class="lib-status" role="status" aria-live="polite">
                     @if ($results)
-                        <p>{!! __('Search term ( :term ) — results ( :count )', ['term' => '<b>'.e($fields->implode('، ')).'</b>', 'count' => '<b>'.$results->total().'</b>']) !!}</p>
+                        <p>{!! __('Search term ( :term ) — results ( :count )', ['term' => '<b>'.e($fields->implode('، ') ?: $filterText).'</b>', 'count' => '<b>'.$results->total().'</b>']) !!}</p>
+                        @if ($filterText && $fields->isNotEmpty())
+                            <p style="margin-top:6px">{{ __('Filtered by: :filters', ['filters' => $filterText]) }} · <a href="{{ $url }}?{{ http_build_query(array_filter(request()->only(['mode', 'q', 'subject', 'author', 'title', 'publisher']))) }}">{{ __('Remove filters') }}</a></p>
+                        @endif
                     @else
                         <p>{!! __('The catalogue holds :count items from the Society\'s publications, projects, news and events. Start a search to see the results.', ['count' => '<b>'.$total.'</b>']) !!}</p>
                     @endif

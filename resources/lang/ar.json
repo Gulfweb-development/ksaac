@@ -999,5 +999,8 @@
     "social.whatsapp": "واتساب",
     "social.telegram": "تيليغرام",
     "social.tiktok": "تيك توك",
-    "Our address": "العنوان"
+    "Our address": "العنوان",
+    "Years :from–:to": "السنوات من :from إلى :to",
+    "Filtered by: :filters": "مصفّاة حسب: :filters",
+    "Remove filters": "إزالة التصفية"
 }

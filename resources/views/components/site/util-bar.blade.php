@@ -12,8 +12,8 @@
                 <button type="button" class="adv-btn" aria-label="{{ __('Advanced search') }}" aria-expanded="false" title="{{ __('Advanced search') }}" data-action="adv">
                     <x-site.icon name="sliders" size="16" />
                 </button>
-                {{-- shortcut: no search backend yet (data-action="nosubmit" blocks submit); wire to a search page in the dynamic pass. --}}
-                <form class="adv-panel" hidden role="search" aria-label="{{ __('Advanced search') }}" data-action="nosubmit">
+                {{-- Searches the information center (LibraryController): q, section, year range, author. --}}
+                <form class="adv-panel" hidden role="search" aria-label="{{ __('Advanced search') }}" method="get" action="{{ localized_url('library') }}">
                     <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
                         <strong style="font-size:16px;font-weight:600">{{ __('Advanced search') }}</strong>
                         <button type="button" class="adv-x" aria-label="{{ __('Close') }}" data-action="adv">
@@ -32,8 +32,8 @@
                             <option value="publications">{{ __('Society Publications') }}</option>
                             <option value="events">{{ __('Conferences') }}</option>
                             <option value="projects">{{ __('Society Projects') }}</option>
-                            <option value="journal">{{ __('Journal of Arab Children') }}</option>
                             <option value="kids">{{ __('Kids Corner') }}</option>
+                            {{-- No journal option: the journal's articles live on its own site, not in this catalogue. --}}
                         </select>
                     </div>
                     <div class="arow">

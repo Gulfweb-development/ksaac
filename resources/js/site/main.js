@@ -90,9 +90,6 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && advPanel && !advPanel.hidden) { setAdv(false); advBtn.focus(); }
   });
-  document.querySelectorAll('form[data-action="nosubmit"]').forEach(function (f) {
-    f.addEventListener('submit', function (e) { e.preventDefault(); });
-  });
 
   /* ---------- Mobile menu ---------- */
   var menuBtn = document.querySelector('.menu-btn');

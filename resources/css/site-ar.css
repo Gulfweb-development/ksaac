@@ -1,0 +1,4 @@
+/* Public site (Arabic, RTL). Design CSS kept as-is in ./site; order matters. */
+@import './site/style.css';
+@import './site/pages.css';
+@import './site/a11y.css';

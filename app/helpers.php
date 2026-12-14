@@ -29,3 +29,21 @@ function setting($key, $default = null)
         return $default;
     }
 }
+
+/** Public site URL in a language: localized_url('news') → /news (ar) or /en/news (en). */
+function localized_url(string $path = '/', ?string $locale = null): string
+{
+    $locale ??= app()->getLocale();
+    $path = trim($path, '/');
+
+    return url($locale === 'en' ? 'en/'.$path : $path);
+}
+
+/** The current public page in the other language (for the language switch and hreflang). */
+function alternate_locale_url(?string $locale = null): string
+{
+    $locale ??= app()->getLocale() === 'en' ? 'ar' : 'en';
+    $path = preg_replace('#^en(/|$)#', '', trim(request()->path(), '/'));
+
+    return localized_url($path, $locale);
+}

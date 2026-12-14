@@ -1,0 +1,43 @@
+/* =========================================================
+   KSAAC — left-to-right (English) adjustments.
+   Loaded after style.css on English pages only.
+   ========================================================= */
+
+/* Hero slideshow: the white fade sits behind the text, now on the left */
+.shade{background:linear-gradient(to right,rgba(255,255,255,.86) 0%,rgba(255,255,255,.8) 28%,rgba(255,255,255,.5) 46%,rgba(255,255,255,0) 64%),linear-gradient(to top,#fff 0%,rgba(255,255,255,0) 18%)}
+.slider-cap{right:auto;left:22px}
+.sctr{padding-left:0;padding-right:12px}
+
+/* Arrows point the reading direction */
+.btn svg,.more svg,.news-cta-ic svg,.conf-item > svg,.story-go svg,.sbtn:not([data-action="pause"]) svg{transform:scaleX(-1)}
+.more:hover svg{transform:scaleX(-1) translateX(-4px)}
+.news-cta:hover .news-cta-ic{transform:translateX(4px)}
+
+/* Dropdowns and panels open from the start edge */
+.dd-menu{right:auto;left:0}
+.adv-panel{left:auto;right:0}
+.news-big-img .ph-cap{right:auto !important;left:0}
+.cover::before{right:auto;left:0}
+
+/* Scrolling strips move right-to-left in English */
+.motion .track{animation-direction:reverse}
+
+/* Latin text sits a little tighter than Arabic */
+.h1{line-height:1.15;letter-spacing:-.01em}
+.h2{line-height:1.25}
+.lead,.slead{line-height:1.65}
+
+@container site (max-width: 1020px){
+  .shade{background:linear-gradient(to right,rgba(255,255,255,.88) 0%,rgba(255,255,255,.78) 45%,rgba(255,255,255,.45) 70%,rgba(255,255,255,.15) 100%),linear-gradient(to top,#fff 0%,rgba(255,255,255,0) 18%)}
+}
+@container site (max-width: 760px){
+  .shade{background:linear-gradient(to top,#fff 0%,#fff 46%,rgba(255,255,255,.75) 62%,rgba(255,255,255,0) 82%)}
+  .slider-cap{left:12px}
+  .adv-panel{right:-60px;left:auto}
+}
+
+/* Items inside the scrolling strips read left-to-right */
+.track > *{direction:ltr}
+/* "100+" rather than "+100" */
+.count.plus::before{content:none}
+.count.plus::after{content:counter(n) "+"}

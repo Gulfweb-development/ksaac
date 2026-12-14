@@ -6,18 +6,34 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
 
-it('returns a successful response', function () {
-    $this->get('/')->assertOk();
+it('serves the public home in Arabic at / and English at /en', function () {
+    $this->withoutVite();
+
+    $this->get('/')->assertOk()
+        ->assertSee('<html lang="ar" dir="rtl">', false)
+        ->assertSee('href="'.url('/en').'" hreflang="en"', false);
+
+    $this->get('/en')->assertOk()
+        ->assertSee('<html lang="en" dir="ltr">', false)
+        ->assertSee('href="'.url('/').'" hreflang="ar"', false);
 });
 
-it('stores a supported locale in the session and redirects back', function () {
-    $this->from('/')
-        ->get('/ar')
-        ->assertRedirect('/')
-        ->assertSessionHas('locale', 'ar');
+it('ignores the session locale on the public site', function () {
+    $this->withoutVite();
+
+    $this->withSession(['locale' => 'en'])->get('/')->assertSee('dir="rtl"', false);
 });
 
-it('does not treat unsupported locales as locale switches', function () {
+it('builds localized and alternate urls', function () {
+    expect(localized_url('news', 'ar'))->toBe(url('news'))
+        ->and(localized_url('news', 'en'))->toBe(url('en/news'))
+        ->and(localized_url('/', 'en'))->toBe(url('en'));
+
+    $this->get('/en');
+    expect(alternate_locale_url())->toBe(url('/'));
+});
+
+it('returns 404 for unknown addresses', function () {
     $this->get('/xx')->assertNotFound();
 });
 

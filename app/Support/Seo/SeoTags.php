@@ -241,9 +241,8 @@ class SeoTags
             return Seo::url($this->model, $locale);
         }
 
-        $url = url()->current();
-
-        return $locale ? $url.'?lang='.$locale : $url;
+        // Public site pages carry the language in the path (/ = ar, /en/... = en); x-default is Arabic.
+        return alternate_locale_url($locale ?? 'ar');
     }
 
     private function seo(string $field): ?string

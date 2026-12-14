@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Site\AboutController;
 use App\Http\Controllers\Site\ConferenceController;
 use App\Http\Controllers\Site\HomeController;
 use App\Http\Controllers\Site\KidsStoryController;
@@ -21,3 +22,6 @@ Route::get('projects', [ProjectController::class, 'index'])->name('projects.inde
 Route::get('projects/{slug}', [ProjectController::class, 'show'])->name('projects.show');
 Route::get('kids', [KidsStoryController::class, 'index'])->name('kids.index');
 Route::get('kids/{slug}', [KidsStoryController::class, 'show'])->name('kids.show');
+Route::get('about', [AboutController::class, 'about'])->name('about');
+Route::get('board', [AboutController::class, 'board'])->name('board');
+Route::get('assembly', [AboutController::class, 'assembly'])->name('assembly');

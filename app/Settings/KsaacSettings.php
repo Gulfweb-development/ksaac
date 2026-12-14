@@ -39,6 +39,11 @@ class KsaacSettings extends Settings
     // List of ['currency' => ['ar' => …, 'en' => …], 'account_number' => …, 'iban' => …]. Plain comment: the settings package parses @var tags.
     public array $bank_accounts;
 
+    // General Assembly page. Members: ['title' => [ar, en], 'name' => [ar, en]]; deceased: ['name' => [ar, en], 'year' => …].
+    public array $assembly_members;
+
+    public array $assembly_deceased;
+
     public static function group(): string
     {
         return 'ksaac';

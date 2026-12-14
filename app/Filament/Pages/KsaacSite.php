@@ -76,6 +76,22 @@ class KsaacSite extends SettingsPage
                                 TextInput::make('iban')->label('IBAN')->required()->maxLength(50),
                             ]),
                     ]),
+                    Tab::make(__('General Assembly'))->key('assembly')->icon(Heroicon::OutlinedUserGroup)->schema([
+                        Repeater::make('assembly_members')->label('Members')->helperText(__('Shown on the General Assembly page, in this order.'))
+                            ->columns(2)->reorderable()->collapsible()->defaultItems(0)
+                            ->itemLabel(fn (array $state): ?string => localized_value($state['name'] ?? null) ?: null)
+                            ->schema([
+                                Fields::translatable(TextInput::make('title')->placeholder(__('e.g. Dr.'))->maxLength(40))->columnSpanFull(),
+                                Fields::translatable(TextInput::make('name')->required()->maxLength(160))->columnSpanFull(),
+                            ]),
+                        Repeater::make('assembly_deceased')->label('Deceased members')
+                            ->columns(3)->reorderable()->collapsible()->defaultItems(0)
+                            ->itemLabel(fn (array $state): ?string => localized_value($state['name'] ?? null) ?: null)
+                            ->schema([
+                                Fields::translatable(TextInput::make('name')->required()->maxLength(160))->columnSpan(2),
+                                TextInput::make('year')->label('Year of passing')->numeric()->minValue(1900)->maxValue(2100),
+                            ]),
+                    ]),
                     Tab::make(__('Footer'))->key('footer')->icon(Heroicon::OutlinedBars3BottomLeft)->schema([
                         Fields::translatable(Textarea::make('footer_about')->label('About text')->rows(3)->maxLength(400)),
                         Fields::translatable(TextInput::make('copyright')->maxLength(160)),

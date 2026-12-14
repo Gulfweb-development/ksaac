@@ -42,3 +42,9 @@
 /* "100+" rather than "+100" */
 .count.plus::before{content:none}
 .count.plus::after{content:counter(n) "+"}
+
+/* About pages: biography bullets and link-card arrows on the left side */
+.bio li{padding-right:0;padding-left:18px}
+.bio li::before{right:auto;left:0}
+.about-link .go svg{transform:scaleX(-1)}
+.about-link:hover .go{transform:translateX(4px)}

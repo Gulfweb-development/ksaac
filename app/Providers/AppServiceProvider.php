@@ -13,6 +13,7 @@ use Filament\Actions\Exports\ExportColumn;
 use Filament\Actions\Exports\Models\Export;
 use Filament\Forms\Components\Field;
 use Filament\Schemas\Components\Tabs\Tab;
+use Filament\Support\Facades\FilamentTimezone;
 use Filament\Tables\Columns\Column;
 use Filament\Tables\Filters\BaseFilter;
 use Filament\Tables\Table;
@@ -46,6 +47,9 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Gate::policy(Activity::class, ActivityPolicy::class);
+
+        // Admins work in Kuwait time; values are still stored in UTC (app.timezone).
+        FilamentTimezone::set('Asia/Kuwait');
 
         // A field filled in only one language (e.g. Arabic-only names) shows that language instead of nothing.
         Translatable::fallback(fallbackAny: true);

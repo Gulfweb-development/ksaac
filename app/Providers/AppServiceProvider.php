@@ -12,6 +12,7 @@ use BezhanSalleh\LanguageSwitch\LanguageSwitch;
 use Filament\Actions\Exports\ExportColumn;
 use Filament\Actions\Exports\Models\Export;
 use Filament\Forms\Components\Field;
+use Filament\Forms\Components\FileUpload;
 use Filament\Schemas\Components\Tabs\Tab;
 use Filament\Support\Facades\FilamentTimezone;
 use Filament\Tables\Columns\Column;
@@ -62,6 +63,11 @@ class AppServiceProvider extends ServiceProvider
 
         Field::configureUsing(function (Field $field): void {
             $field->translateLabel();
+        });
+
+        // Multi-file uploads (galleries, story pages) show as a grid of cards instead of full-width rows.
+        FileUpload::configureUsing(function (FileUpload $upload): void {
+            $upload->panelLayout(fn (FileUpload $component): ?string => $component->isMultiple() ? 'grid' : null);
         });
 
         BaseFilter::configureUsing(function (BaseFilter $filter): void {

@@ -7800,16 +7800,16 @@
         },
         {
             "name": "shoaib06/filament-version-footer",
-            "version": "v1.0.0",
+            "version": "v1.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/shoaib06/filament-version-footer.git",
-                "reference": "91237fe64ccbf022b0bc46d21bbc9dab6050298f"
+                "reference": "71add1ad5bb7016ce7fb1d04f40a42a2caec8b22"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/shoaib06/filament-version-footer/zipball/91237fe64ccbf022b0bc46d21bbc9dab6050298f",
-                "reference": "91237fe64ccbf022b0bc46d21bbc9dab6050298f",
+                "url": "https://api.github.com/repos/shoaib06/filament-version-footer/zipball/71add1ad5bb7016ce7fb1d04f40a42a2caec8b22",
+                "reference": "71add1ad5bb7016ce7fb1d04f40a42a2caec8b22",
                 "shasum": ""
             },
             "require": {
@@ -7860,7 +7860,7 @@
                 "issues": "https://github.com/shoaib06/filament-version-footer/issues",
                 "source": "https://github.com/shoaib06/filament-version-footer"
             },
-            "time": "2026-12-13T13:55:45+00:00"
+            "time": "2026-12-15T09:34:20+00:00"
         },
         {
             "name": "spatie/image",

@@ -107,7 +107,7 @@ Admin already has most resources (Filament): HeroSlide, Stat, Publication, News,
 Content gaps, not code; review with the client once inner pages exist:
 - Imported news have no publish date or summary (cards show no date/excerpt). The admin form requires a publish date, so editors must set one before they can save an imported news item.
 - Conferences have no venue.
-- About page (admin page `about`) holds a one-line placeholder: paste the design/imported text, set its meta description (subtitle) and image; then unpublish or delete the imported `about-1`, `about-3`, `about-4` pages.
+- ✅ About page (admin page `about`): `KsaacContentSeeder::aboutPage()` fills the design text (AR + EN translation), subtitle and photo where still placeholder/empty, and unpublishes the imported `about-1`, `about-3`, `about-4`. Re-running `import:live ksaac` republishes those three; run the seeder after any import. Client to review the English text.
 - Most imported records are Arabic only; English pages fall back to the Arabic text.
 - Stat "years of service" is a fixed number in admin → update yearly, or make it computed.
 

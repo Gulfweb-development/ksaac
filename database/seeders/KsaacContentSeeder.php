@@ -7,6 +7,7 @@ use App\Enums\SocialPlatform;
 use App\Models\BoardMember;
 use App\Models\HeroSlide;
 use App\Models\MenuItem;
+use App\Models\Page;
 use App\Models\Partner;
 use App\Models\SocialLink;
 use App\Models\Stat;
@@ -45,6 +46,40 @@ class KsaacContentSeeder extends Seeder
         $this->socialLinks();
         $this->homepageImages();
         $this->boardMembers();
+        $this->aboutPage();
+    }
+
+    /**
+     * Admin page "about": the design's intro text, subtitle and photo, each only where still empty or the old one-line placeholder.
+     * Unpublishes the imported old-site pages (about-1 board, about-3 intro, about-4 assembly) now covered by /about, /board, /assembly.
+     */
+    private function aboutPage(): void
+    {
+        $page = Page::firstOrNew(['site' => Site::Ksaac, 'slug' => 'about']);
+        $placeholder = ['', '<p>تأسست الجمعية عام 1980 كجمعية نفع عام.</p>'];
+
+        if (! $page->exists) {
+            $page->fill(['title' => ['ar' => 'عن الجمعية', 'en' => 'About the Society'], 'is_published' => true]);
+        }
+        if (in_array(trim((string) $page->getTranslation('content', 'ar', false)), $placeholder, true)) {
+            $page->content = [
+                'ar' => '<p>أنشئت الجمعية الكويتية لتقدم الطفولة العربية عام 1980م كجمعية من جمعيات النفع العام، تهدف إلى تقدم المعارف الخاصة بتطوير الطفولة المبكرة والتربية في العالم العربي، والمساعدة على تطوير أبحاث علمية جديدة مناسبة عن هذه المرحلة، إضافة إلى المواد التحليلية والتشخيصية والتقنية، في محاولة منها لإضاءة الجوانب التي لم تتناولها المؤسسات الحكومية أو التعليمية في التربية المعاصرة.</p><p>أسّس الجمعية عشرون مؤسساً في ديسمبر 1980.</p>',
+                'en' => '<p>The Kuwait Society for the Advancement of Arab Children was established in 1980 as a public-benefit society. It aims to advance knowledge on early childhood development and education in the Arab world and to help develop new scientific research on this stage, along with analytical, diagnostic and technical materials, in an effort to shed light on aspects that government and educational institutions have not addressed in contemporary education.</p><p>The Society was founded by twenty founding members in December 1980.</p>',
+            ];
+        }
+        if (! $page->getTranslation('meta_description', 'ar', false)) {
+            $page->meta_description = [
+                'ar' => 'جمعية نفع عام تعمل منذ عام 1980 على تقدم المعارف الخاصة بتطوير الطفولة المبكرة والتربية في العالم العربي.',
+                'en' => 'A public-benefit society working since 1980 to advance knowledge on early childhood development and education in the Arab world.',
+            ];
+        }
+        $page->save();
+
+        if (! $page->getFirstMedia('featured')) {
+            $page->addMedia(database_path('seeders/assets/hero/board-members.jpg'))->preservingOriginal()->toMediaCollection('featured');
+        }
+
+        Page::where('site', Site::Ksaac)->whereIn('slug', ['about-1', 'about-3', 'about-4'])->update(['is_published' => false]);
     }
 
     /** English key → ['ar' => …, 'en' => …] from the JSON lang files. */

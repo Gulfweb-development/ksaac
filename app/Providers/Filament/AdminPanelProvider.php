@@ -73,6 +73,8 @@ class AdminPanelProvider extends PanelProvider
                 VersionFooterPlugin::make(),
             ])
             ->renderHook(PanelsRenderHook::AUTH_LOGIN_FORM_BEFORE, fn (): string => view('components/developer-login')->render())
+            // Float the version-footer pills in the bottom corner instead of sitting in the page flow.
+            ->renderHook(PanelsRenderHook::HEAD_END, fn (): string => '<style>.fvf{position:fixed;bottom:1rem;inset-inline-end:1rem;z-index:30;padding:0}</style>')
             ->authMiddleware([
                 Authenticate::class,
             ]);

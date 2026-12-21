@@ -21,6 +21,9 @@ class SeoHealth extends Widget
 
     private const LIMIT = 8;
 
+    // Hidden from the dashboard; flip back to true to show it again.
+    protected static bool $isDiscovered = false;
+
     protected static ?int $sort = 9;
 
     protected int|string|array $columnSpan = 'full';

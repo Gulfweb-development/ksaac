@@ -46,7 +46,8 @@ test('admin dump imports issues, articles, editorial bodies and pages, and re-ru
         ->and($article->issue_id)->toBe($issue->id)
         ->and($article->getTranslations('title'))->toBe(['ar' => 'تأثير الإنفوجرافيك', 'en' => 'The Impact of Infographics'])
         ->and($article->authors)->toBe([['name' => ['ar' => 'أ.د. عمار صفر', 'en' => 'Prof. Ammar Safar']], ['name' => ['ar' => 'حوراء صفر', 'en' => 'Ms. Hawraa Safar']]])
-        ->and([$article->page_from, $article->page_to])->toBe([57, null])
+        // The old range 38–10 ends before it starts; only the start page is kept.
+        ->and([$article->page_from, $article->page_to])->toBe([38, null])
         ->and($article->getTranslation('abstract', 'ar'))->toContain('ملخص البحث')
         ->and(Article::firstWhere('slug', 'article-591')->language)->toBe('en')
         ->and(Article::firstWhere('slug', 'article-591')->page_to)->toBeNull()
@@ -64,9 +65,11 @@ test('admin dump imports issues, articles, editorial bodies and pages, and re-ru
         ->and($late->deceased_on->toDateString())->toBe('2014-12-03')
         ->and(Page::where('site', Site::Jac)->where('slug', 'contact')->first()->getTranslation('content', 'en'))->toContain('Kuwait')
         ->and(Page::where('site', Site::Jac)->where('slug', 'publishing-rules')->first()->getTranslation('content', 'en'))->toContain('General rules')
+        ->and(Page::where('site', Site::Jac)->where('slug', 'publishing-rules')->first()->getTranslation('content', 'ar'))->toContain('href="mailto:info@jac-kw.org"')
         // The English call-for-papers body is the Arabic text again, so it is left out.
         ->and(Page::where('site', Site::Jac)->where('slug', 'call-for-papers')->first()->getTranslations('content'))->not->toHaveKey('en')
         ->and(JournalNews::firstWhere('slug', 'news-8')->getTranslation('excerpt', 'en'))->toBe('Summary')
+        ->and(JournalNews::firstWhere('slug', 'news-8')->published_at->toDateString())->toBe('2018-10-24')
         ->and(HeroSlide::sole()->site)->toBe(Site::Jac)
         ->and(HeroSlide::sole()->is_active)->toBeFalse()
         ->and(NewsletterSubscriber::pluck('email')->all())->toBe(['reader@gmail.com']);
@@ -111,4 +114,8 @@ test('legacy text parsers', function (string $method, array $args, mixed $expect
     ['monthYear', ['12 / 2001'], '2001-12-01'],
     ['authors', ['د. علي', 'Dr. Ali, Dr. Omar'], [['name' => ['ar' => 'د. علي', 'en' => 'Dr. Ali, Dr. Omar']]]],
     ['authors', ['', ''], null],
+    ['authors', ['أ.د/ الغالى احرشاو - د/ هشام الخباش', 'Prof . Dr.\ El-Ghaly Ahrshau - Dr.\ Hesham El-Khabash'], [['name' => ['ar' => 'أ.د/ الغالى احرشاو', 'en' => 'Prof . Dr. El-Ghaly Ahrshau']], ['name' => ['ar' => 'د/ هشام الخباش', 'en' => 'Dr. Hesham El-Khabash']]]],
+    ['authors', ['علي، عمر', 'Ali and Omar'], [['name' => ['ar' => 'علي', 'en' => 'Ali']], ['name' => ['ar' => 'عمر', 'en' => 'Omar']]]],
+    ['authors', ['كارولين ادواردز – ليلا جاندينى', 'Caoline Edwards -Lila Gandiny'], [['name' => ['ar' => 'كارولين ادواردز', 'en' => 'Caoline Edwards']], ['name' => ['ar' => 'ليلا جاندينى', 'en' => 'Lila Gandiny']]]],
+    ['authors', ['الحبيب زين الدين و عبد الإله مرتبط', 'Ahmad Al-Ali & Omar'], [['name' => ['ar' => 'الحبيب زين الدين', 'en' => 'Ahmad Al-Ali']], ['name' => ['ar' => 'عبد الإله مرتبط', 'en' => 'Omar']]]],
 ]);

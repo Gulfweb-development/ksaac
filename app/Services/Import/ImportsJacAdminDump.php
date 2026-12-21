@@ -137,8 +137,9 @@ trait ImportsJacAdminDump
                 'title' => self::both($titleAr, HtmlPage::clean($f['txt_name_en'])),
                 'authors' => self::authors($f['txt_auter_ar'], $f['txt_auter_en']),
                 // The old admin holds 0 or negative typos (-35) where no page was entered.
-                'page_from' => max(0, (int) $f['asp_from']) ?: null,
-                'page_to' => max(0, (int) $f['asp_to']) ?: null,
+                'page_from' => $from = max(0, (int) $f['asp_from']) ?: null,
+                // 13 old ranges end before they start (38–10); keep the start page only.
+                'page_to' => ($to = max(0, (int) $f['asp_to'])) > ($from ?? 0) ? $to : null,
                 'is_published' => true,
                 'sort' => $sort[$issueId] = ($sort[$issueId] ?? 0) + 1,
             ]);
@@ -211,6 +212,8 @@ trait ImportsJacAdminDump
             self::setTranslations($news, 'excerpt', self::both(HtmlPage::clean($row['f']['txt_desc_ar']), HtmlPage::clean($row['f']['txt_desc_en'])));
             // The crawl copied the Arabic body into both languages.
             self::setTranslations($news, 'body', self::both($news->getTranslation('body', 'ar', false), $this->rich($row['f']['desc_en'] ?? null, $this->base())));
+            // No date field in the old admin; take the first date written in the text.
+            $news->published_at ??= self::arabicDate(strip_tags($news->getTranslation('title', 'ar', false).' '.$row['f']['txt_desc_ar'].' '.$news->getTranslation('body', 'ar', false)));
             $news->save();
             $this->attachOnce($news, 'image', $row['f']['_imgs'][0] ?? null);
             $this->count('news (admin)');
@@ -241,7 +244,9 @@ trait ImportsJacAdminDump
         foreach ($this->dump('newsletter')['rows'] ?? [] as [$date, $email]) {
             $email = mb_strtolower(trim($email));
 
-            if (Spam::email($email)) {
+            // The journal's own mailboxes signed up while testing the form.
+            if (Spam::email($email) || str_ends_with($email, '@jac-kw.org')) {
+                NewsletterSubscriber::where(['site' => Site::Jac, 'email' => $email])->delete();
                 $this->count('newsletter skipped');
 
                 continue;
@@ -342,13 +347,17 @@ trait ImportsJacAdminDump
     }
 
     /**
-     * One author per name, split on Arabic and Latin commas; English names pair up only when the counts match.
+     * One author per name, split on commas, "&", "and" or " - "; English names pair up only when the counts match.
      *
      * @return list<array{name: array<string, string>}>|null
      */
     public static function authors(?string $ar, ?string $en): ?array
     {
-        $split = fn (?string $s) => array_values(array_filter(array_map(HtmlPage::clean(...), preg_split('/\s*[،,]\s*/u', (string) $s))));
+        // Separators seen in the old data: "،", ",", "&", "–", " - ", " -Dr.", " and ", " و "; a lone "أ" (title) is dropped.
+        $split = fn (?string $s) => array_values(array_filter(
+            array_map(HtmlPage::clean(...), preg_split('/\s*[،,&–—]\s*|\s+-\s*|\s+(?:and|و)\s+/u', str_replace('\\', '', (string) $s))),
+            fn ($part) => mb_strlen((string) $part) > 2,
+        ));
         [$ar, $en] = [$split($ar), $split($en)];
 
         if (count($ar) !== count($en)) {

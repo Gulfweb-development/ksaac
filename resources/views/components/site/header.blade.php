@@ -10,7 +10,7 @@
 <header class="hdr">
     <div class="wrap hdr-in">
         <a href="{{ localized_url() }}" aria-label="{{ __('Kuwait Society for the Advancement of Arab Children — Home') }}" style="display:flex;align-items:center;flex:none">
-            <img src="{{ $ksaac->logo ? Storage::url($ksaac->logo) : Vite::asset('resources/images/site/logo/ksaac-logo.png') }}" alt="{{ __('KSAAC logo') }}" style="height:60px;width:auto;display:block" width="243" height="120">
+            <img src="{{ $ksaac->logo ? Storage::url($ksaac->logo) : Vite::asset('resources/images/site/logo/ksaac-logo.png') }}" alt="{{ __('KSAAC logo') }}" style="height:72px;width:auto;display:block" width="520" height="244">
         </a>
         <nav class="nav" aria-label="{{ __('Main menu') }}">
             @foreach ($menu as $item)

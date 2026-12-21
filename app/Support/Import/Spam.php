@@ -3,7 +3,7 @@
 namespace App\Support\Import;
 
 /**
- * Bot signups in the old ksaac.org forms (newsletter, book orders), recognised by the patterns seen in the 2026 dump.
+ * Bot signups in the old ksaac.org and jac-kw.org forms (newsletter, book orders), recognised by the patterns seen in the 2026 dumps.
  * shortcut: tuned to that data only; rules are guesses, so a few real rows may drop and a few bots may pass.
  */
 final class Spam
@@ -11,9 +11,9 @@ final class Spam
     /** Throwaway and form-tester domains that sent signups to the old site. */
     private const DOMAINS = [
         'automisly.org', 'checkform.email', 'chitthi.in', 'checkyourform.xyz', 'euploading.com', 'example.com', 'fextemp.com', 'fldubai.com',
-        'forms-checker.online', 'garden31.ru', 'gmailwe.com', 'immenseignite.info', 'mailbox.in.ua', 'maxxspace.com', 'merepost.com',
+        'forms-checker.online', 'garden31.ru', 'gmailwe.com', 'immenseignite.info', 'mailbox.in.ua', 'maxeza.click', 'maxxspace.com', 'merepost.com',
         'monochord.xyz', 'omggreatfoods.com', 'phtunneler.com', 'piasn.com', 'purline.top', 'pxodc.com', 'rottack.autos', 'rpdbk.com',
-        'setxko.com', 'testform.xyz', 'wheelry.boats',
+        'setxko.com', 'silesia.life', 'suttal.com', 'synaxarion.asia', 'testform.xyz', 'twitch.work', 'wheelry.boats', 'eewmaop.com',
     ];
 
     public static function email(?string $email): bool

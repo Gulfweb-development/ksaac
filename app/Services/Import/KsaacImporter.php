@@ -12,7 +12,6 @@ use App\Models\Publication;
 use App\Models\PublicationCategory;
 use App\Support\Import\HtmlPage;
 use DOMElement;
-use Illuminate\Support\Carbon;
 
 /**
  * Imports ksaac.org: news, publications (by category, with cover and PDF), projects, kids' stories,
@@ -22,11 +21,6 @@ use Illuminate\Support\Carbon;
 class KsaacImporter extends Importer
 {
     use ImportsKsaacAdminDump;
-
-    private const MONTHS = [
-        'يناير' => 1, 'فبراير' => 2, 'مارس' => 3, 'أبريل' => 4, 'ابريل' => 4, 'مايو' => 5, 'يونيو' => 6, 'يوليو' => 7,
-        'أغسطس' => 8, 'اغسطس' => 8, 'سبتمبر' => 9, 'أكتوبر' => 10, 'اكتوبر' => 10, 'نوفمبر' => 11, 'ديسمبر' => 12,
-    ];
 
     protected function base(): string
     {
@@ -288,17 +282,5 @@ class KsaacImporter extends Importer
             ->unique()
             ->values()
             ->all();
-    }
-
-    /** First "24 أكتوبر 2018"-style date in the text. */
-    private static function arabicDate(string $text): ?Carbon
-    {
-        $months = implode('|', array_keys(self::MONTHS));
-
-        if (preg_match('/(\d{1,2})\s*('.$months.')\s*(\d{4})/u', $text, $m)) {
-            return Carbon::create((int) $m[3], self::MONTHS[$m[2]], (int) $m[1]);
-        }
-
-        return null;
     }
 }

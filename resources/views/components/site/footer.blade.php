@@ -3,7 +3,7 @@
     <div class="wrap">
         <div class="foot-grid">
             <div>
-                <img src="{{ $ksaac->logo ? Storage::url($ksaac->logo) : Vite::asset('resources/images/site/logo/ksaac-logo.png') }}" alt="{{ __('KSAAC logo') }}" style="height:64px;width:auto;display:block" width="243" height="120" loading="lazy">
+                <img src="{{ $ksaac->logo ? Storage::url($ksaac->logo) : Vite::asset('resources/images/site/logo/ksaac-logo.png') }}" alt="{{ __('KSAAC logo') }}" style="height:64px;width:auto;display:block" width="520" height="244" loading="lazy">
                 <p class="foot-desc" style="font-size:15px;color:#33506D;margin-top:18px;max-width:340px">{{ localized_value($ksaac->footer_about) }}</p>
                 <x-site.social style="margin-top:20px" />
             </div>

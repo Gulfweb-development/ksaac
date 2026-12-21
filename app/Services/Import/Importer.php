@@ -5,6 +5,7 @@ namespace App\Services\Import;
 use App\Support\Import\ContentCleaner;
 use App\Support\Import\HtmlPage;
 use Closure;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
 use Spatie\MediaLibrary\HasMedia;
 use Throwable;
@@ -14,6 +15,11 @@ abstract class Importer
 {
     /** Counts per content type, printed by the command. */
     public array $counts = [];
+
+    protected const MONTHS = [
+        'يناير' => 1, 'فبراير' => 2, 'مارس' => 3, 'أبريل' => 4, 'ابريل' => 4, 'مايو' => 5, 'يونيو' => 6, 'يوليو' => 7,
+        'أغسطس' => 8, 'اغسطس' => 8, 'سبتمبر' => 9, 'أكتوبر' => 10, 'اكتوبر' => 10, 'نوفمبر' => 11, 'ديسمبر' => 12,
+    ];
 
     public bool $withPdfs = false;
 
@@ -150,6 +156,18 @@ abstract class Importer
         } catch (Throwable $e) {
             $this->client->problems[] = "Could not attach {$url} as {$collection}: {$e->getMessage()}";
         }
+    }
+
+    /** First "24 أكتوبر 2018"-style date in the text. */
+    protected static function arabicDate(string $text): ?Carbon
+    {
+        $months = implode('|', array_keys(self::MONTHS));
+
+        if (preg_match('/(\d{1,2})\s*('.$months.')\s*(\d{4})/u', $text, $m)) {
+            return Carbon::create((int) $m[3], self::MONTHS[$m[2]], (int) $m[1]);
+        }
+
+        return null;
     }
 
     protected static function isDocument(string $url): bool

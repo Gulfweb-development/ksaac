@@ -22,6 +22,8 @@ class ProjectsTable
             ->columns([
                 Columns::image(),
                 Columns::translatable('title'),
+                TextColumn::make('category.name')->label('Category')->badge()->color('gray')->toggleable(),
+                TextColumn::make('views')->numeric()->sortable()->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('started_on')->label('Start date')->date()->sortable(),
                 Columns::toggle('is_featured', 'Featured'),
                 Columns::toggle('is_published', 'Published'),

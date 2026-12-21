@@ -26,6 +26,7 @@ class PublicationsTable
                 Columns::translatable('title')->description(fn ($record) => $record->author),
                 TextColumn::make('category.name')->label('Category')->badge()->color('gray'),
                 TextColumn::make('year')->sortable(),
+                TextColumn::make('views')->numeric()->sortable()->toggleable(isToggledHiddenByDefault: true),
                 Columns::toggle('is_featured', 'Featured'),
                 Columns::toggle('is_published', 'Published'),
                 Columns::seoScore(),

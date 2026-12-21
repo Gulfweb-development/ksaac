@@ -22,6 +22,8 @@ class HeroSlideForm
                     Select::make('site')->options(Site::class)->default(Site::Ksaac)->required(),
                     Fields::image(label: __('Cover image'))->required()
                         ->helperText(__('Shown on its own, or before the video loads.')),
+                    Fields::image('image_en', __('English image (optional)'))
+                        ->helperText(__('Only for images with text in them; empty = the cover image in both languages.')),
                     SpatieMediaLibraryFileUpload::make('video')
                         ->label(__('Background video (optional)'))
                         ->collection('video')

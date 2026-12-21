@@ -22,12 +22,15 @@ class Publication extends Model implements HasMedia
     /** Columns the public search box looks in (HasSiteSearch). */
     protected array $searchable = ['title', 'author'];
 
-    protected $fillable = ['publication_category_id', 'title', 'slug', 'author', 'year', 'description', 'purchase_url', 'price', 'cover_color', 'is_featured', 'is_published'];
+    protected $fillable = ['publication_category_id', 'title', 'slug', 'author', 'year', 'pages', 'description', 'purchase_url', 'price', 'cover_color', 'is_featured', 'is_published', 'requires_login', 'sort', 'views'];
 
     protected function casts(): array
     {
         return [
             'year' => 'integer',
+            'pages' => 'integer',
+            'requires_login' => 'boolean',
+            'views' => 'integer',
             'price' => 'decimal:3',
             'is_featured' => 'boolean',
             'is_published' => 'boolean',

@@ -14,6 +14,7 @@ class PublicationCategoryForm
             ->components([
                 Section::make()->columnSpanFull()->columns(2)->schema([
                     ...Fields::titleAndSlug('name'),
+                    Fields::image(),
                 ]),
             ]);
     }

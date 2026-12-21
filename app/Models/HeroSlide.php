@@ -35,6 +35,8 @@ class HeroSlide extends Model implements HasMedia
     public function registerMediaCollections(): void
     {
         $this->addMediaCollection('image')->singleFile();
+        // English version of an image with text baked in (legacy ksaac.org slides).
+        $this->addMediaCollection('image_en')->singleFile();
         $this->addMediaCollection('video')->singleFile();
     }
 }

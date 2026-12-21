@@ -20,10 +20,13 @@ class ApplyRedirects
         }
 
         $site = Visitor::site($request);
+        $path = Redirect::normalize($request->path());
         $redirect = Redirect::query()
             ->where('is_active', true)
-            ->where('from_path', Redirect::normalize($request->path()))
+            // A rule with the query string ("…aspx?id=124") wins over the bare path.
+            ->whereIn('from_path', array_filter([$request->getQueryString() ? Redirect::normalize($request->path().'?'.$request->getQueryString()) : null, $path]))
             ->where(fn ($q) => $q->where('site', $site)->orWhereNull('site'))
+            ->orderByRaw('length(from_path) desc')
             ->orderByRaw('site is null') // a site-specific rule wins over an "all sites" one
             ->first();
 

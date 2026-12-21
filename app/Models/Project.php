@@ -8,6 +8,7 @@ use App\Models\Concerns\HasTranslatableFields;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 
@@ -20,7 +21,7 @@ class Project extends Model implements HasMedia
     /** Columns the public search box looks in (HasSiteSearch). */
     protected array $searchable = ['title', 'summary'];
 
-    protected $fillable = ['title', 'slug', 'summary', 'body', 'started_on', 'is_featured', 'is_published'];
+    protected $fillable = ['project_category_id', 'title', 'slug', 'summary', 'body', 'started_on', 'is_featured', 'is_published', 'sort', 'views'];
 
     protected function casts(): array
     {
@@ -28,6 +29,7 @@ class Project extends Model implements HasMedia
             'started_on' => 'date',
             'is_featured' => 'boolean',
             'is_published' => 'boolean',
+            'views' => 'integer',
         ];
     }
 
@@ -45,5 +47,10 @@ class Project extends Model implements HasMedia
     public function registerMediaCollections(): void
     {
         $this->addMediaCollection('image')->singleFile();
+    }
+
+    public function category(): BelongsTo
+    {
+        return $this->belongsTo(ProjectCategory::class, 'project_category_id');
     }
 }

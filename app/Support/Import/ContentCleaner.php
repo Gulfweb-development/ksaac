@@ -106,7 +106,7 @@ class ContentCleaner
         }
 
         $url = $page->absolute($el->getAttribute($attribute));
-        $isDocument = $tag === 'img' || preg_match('~\.(pdf|docx?|xlsx?|pptx?|jpe?g|png|gif|webp)(\?|$)~i', (string) $url);
+        $isDocument = $tag === 'img' || preg_match('~\.(pdf|docx?|xlsx?|pptx?|jpe?g|png|gif|webp|tiff?)(\?|$)~i', (string) $url);
         $local = ($url && $isDocument && $this->localize) ? ($this->localize)($url) : $url;
 
         if ($local === null) {

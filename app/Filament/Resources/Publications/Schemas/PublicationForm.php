@@ -30,10 +30,12 @@ class PublicationForm
                         Section::make(__('Publishing'))->schema([
                             Select::make('publication_category_id')->label('Category')->relationship('category', 'slug')->getOptionLabelFromRecordUsing(fn ($record) => $record->name)->preload(),
                             TextInput::make('year')->numeric()->minValue(1980)->maxValue(now()->year + 1),
+                            TextInput::make('pages')->numeric()->minValue(1)->maxValue(65535),
                             TextInput::make('purchase_url')->label('Purchase link')->helperText(__('Optional external shop link. Empty = the website purchase form.'))->url()->maxLength(255),
                             TextInput::make('price')->label('Price (KD)')->numeric()->minValue(0)->maxValue(99999)->step(0.001)->helperText(__('Optional. Shown on the book page and the purchase form.')),
                             Toggle::make('is_published')->label('Published'),
                             Toggle::make('is_featured')->label('Feature on homepage'),
+                            Toggle::make('requires_login')->label('Private')->helperText(__('Marked private on the old site. Not enforced yet.')),
                             Fields::image('cover', __('Cover')),
                             ColorPicker::make('cover_color')->label('Cover background')->helperText(__('Shown behind the cover. Empty = automatic.')),
                             Fields::pdf(),

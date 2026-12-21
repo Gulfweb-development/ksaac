@@ -1,0 +1,203 @@
+{
+ "pub_cats": [
+  {
+   "id": "2",
+   "txt_name_ar": "مشروع الدراسات",
+   "txt_name_en": "Studies project",
+   "txt_sort": "1",
+   "_imgs": [
+    "images/830.png"
+   ]
+  }
+ ],
+ "publications": [
+  {
+   "id": "124",
+   "cat": "2",
+   "txt_name_ar": "كتاب خاص",
+   "txt_name_en": "كتاب خاص",
+   "txt_auter_ar": "المؤلف: د. بدر العمر",
+   "txt_auter_en": "Dr. Badr Al-Omar",
+   "asp_from": "28",
+   "txt_year": "1985",
+   "txt_price": "2 د.ك كويتيا أو ما يعادله",
+   "txt_sort": "3",
+   "CheckBox1": true,
+   "_imgs": [
+    "images/833.jpg"
+   ],
+   "_files": [
+    "images/831.pdf"
+   ]
+  }
+ ],
+ "project_cats": [
+  {
+   "id": "6",
+   "txt_name_ar": "مشروع وكسلر",
+   "txt_name_en": "مشروع وكسلر",
+   "txt_sort": "2"
+  }
+ ],
+ "projects": [
+  {
+   "id": "9",
+   "cat": "6",
+   "txt_name_ar": "مشروع مقياس وكسلر",
+   "txt_name_en": "",
+   "txt_sort": "4",
+   "_imgs": [
+    "images/643.jpg"
+   ]
+  }
+ ],
+ "news": [
+  {
+   "id": "8",
+   "txt_name_ar": "ملتقى الطفولة",
+   "txt_name_en": "",
+   "txt_desc_ar": "أقيم الملتقى يوم 24 أكتوبر 2018 في الكويت",
+   "txt_desc_en": "",
+   "txt_sort": "1",
+   "_imgs": [
+    "images/1238.jpg"
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "10",
+   "txt_name_ar": "مؤتمر ثاني",
+   "txt_name_en": "Second conference",
+   "_imgs": []
+  },
+  {
+   "id": "2",
+   "txt_name_ar": " مؤتمر أول",
+   "txt_name_en": "",
+   "_imgs": []
+  }
+ ],
+ "stories": [
+  {
+   "id": "4",
+   "txt_name_ar": "جدتى دلال والالعاب",
+   "txt_sort": "4"
+  }
+ ],
+ "sliders": [
+  {
+   "id": "1",
+   "_imgs": [
+    "images/1271.png",
+    "images/1272.png"
+   ]
+  }
+ ],
+ "about_items": [
+  {
+   "id": "4",
+   "cat": "1",
+   "txt_name_ar": "الدكتور / بدر عثمان مال الله - أمين السر",
+   "txt_sort": "4"
+  },
+  {
+   "id": "9",
+   "cat": "1",
+   "txt_name_ar": "فيصل المطوع - عضو المجلس",
+   "txt_sort": "5"
+  },
+  {
+   "id": "3",
+   "cat": "3",
+   "txt_name_ar": "الجمعية",
+   "txt_sort": "0"
+  }
+ ],
+ "sub_details": [
+  {
+   "id": "55",
+   "f": {
+    "DataList1_Register_DateLabel_0": "08/12/2026",
+    "DataList1_Register_Type_NameLabel_0": "كتاب خاص",
+    "DataList1_Register_NameLabel_0": "mHDIavcFexJweNwXDmIXzz",
+    "DataList1_Register_PhoneLabel_0": "1",
+    "DataList1_Register_AddressLabel_0": "x",
+    "DataList1_Register_EmailLabel_0": "m.e.h.orot.ol.u.32@gmail.com",
+    "DataList1_Register_EmailLabel0_0": "x"
+   }
+  },
+  {
+   "id": "3",
+   "f": {
+    "DataList1_Register_DateLabel_0": "12/04/2015",
+    "DataList1_Register_Type_NameLabel_0": "كتاب خاص",
+    "DataList1_Register_NameLabel_0": "مساعد الفارس",
+    "DataList1_Register_PhoneLabel_0": "00966555",
+    "DataList1_Register_AddressLabel_0": "الرياض",
+    "DataList1_Register_EmailLabel_0": "MSA@GMAIL.COM",
+    "DataList1_Register_EmailLabel0_0": "تم التحويل"
+   }
+  },
+  {
+   "id": "5",
+   "f": {
+    "DataList1_Register_DateLabel_0": "14/05/2015",
+    "DataList1_Register_Type_NameLabel_0": "كتاب خاص",
+    "DataList1_Register_NameLabel_0": "",
+    "DataList1_Register_EmailLabel_0": ""
+   }
+  }
+ ],
+ "emails": [
+  [
+   "12/16/2026",
+   "yqnzzxwh@checkform.email"
+  ],
+  [
+   "7/2/2014",
+   "Reader@Gmail.com"
+  ]
+ ],
+ "library": [
+  [
+   "عنوان الموضوع",
+   "إسم المؤلف",
+   "عنوان الكتاب",
+   ""
+  ],
+  [
+   "الطفولة في العالم",
+   "طارق نصر",
+   "وضع الأطفال في العالم",
+   "حذف"
+  ],
+  [
+   "الموسيقى",
+   "",
+   "رواد الموسيقى",
+   "حذف"
+  ]
+ ],
+ "stats_pub_totals": [
+  [
+   "كتاب خاص",
+   "8129"
+  ]
+ ],
+ "stats_proj_totals": [
+  [
+   "مشروع مقياس وكسلر",
+   "6146"
+  ]
+ ],
+ "story_images": [
+  {
+   "story": "4",
+   "rows": [
+    "images/738.jpg",
+    "images/739.jpg"
+   ]
+  }
+ ]
+}

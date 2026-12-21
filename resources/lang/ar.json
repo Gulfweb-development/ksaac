@@ -1002,5 +1002,15 @@
     "Our address": "العنوان",
     "Years :from–:to": "السنوات من :from إلى :to",
     "Filtered by: :filters": "مصفّاة حسب: :filters",
-    "Remove filters": "إزالة التصفية"
+    "Remove filters": "إزالة التصفية",
+    "Project Category": "تصنيف المشروع",
+    "Project Categories": "تصنيفات المشاريع",
+    "Library Item": "كتاب المكتبة",
+    "Library Items": "مكتبة الجمعية",
+    "Private": "خاص",
+    "Marked private on the old site. Not enforced yet.": "كان خاصًا في الموقع القديم. لا يُطبَّق بعد.",
+    "English image (optional)": "الصورة الإنجليزية (اختياري)",
+    "Only for images with text in them; empty = the cover image in both languages.": "للصور التي تحتوي على نص فقط؛ إذا تُركت فارغة تُستخدم صورة الغلاف في اللغتين.",
+    "Catalogue number": "رقم التصنيف",
+    "ISBN": "ردمك"
 }

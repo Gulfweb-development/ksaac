@@ -254,6 +254,16 @@ test('redirects apply before a 404, count hits and prefer the site-specific rule
         ->and($rule->last_hit_at)->not->toBeNull();
 });
 
+test('redirects match old addresses by their query string before the bare path', function () {
+    Redirect::create(['from_path' => 'Publication_Details.aspx?id=124', 'to_url' => '/publications/publication-124']);
+    Redirect::create(['from_path' => '/publication_details.aspx', 'to_url' => '/publications']);
+
+    expect(Redirect::first()->from_path)->toBe('/publication_details.aspx?id=124');
+
+    $this->get('/Publication_Details.aspx?id=124')->assertRedirect(seoBase().'/publications/publication-124');
+    $this->get('/Publication_Details.aspx?id=999')->assertRedirect(seoBase().'/publications');
+});
+
 test('redirects manager creates rules and rejects duplicates', function () {
     $this->actingAs(superAdmin(), 'admin');
 

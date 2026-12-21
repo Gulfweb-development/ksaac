@@ -20,12 +20,16 @@ class Redirect extends Model
         ];
     }
 
-    /** "/Old-Page/" and "old-page" are the same path: leading slash, no trailing slash, lower case. */
+    /**
+     * "/Old-Page/" and "old-page" are the same path: leading slash, no trailing slash, lower case.
+     * A query string is kept (old ASP.NET addresses like "Publication_Details.aspx?id=124" differ only by it).
+     */
     public static function normalize(string $path): string
     {
+        $query = parse_url($path, PHP_URL_QUERY);
         $path = parse_url($path, PHP_URL_PATH) ?: '/';
 
-        return '/'.mb_strtolower(trim(rawurldecode($path), '/'));
+        return '/'.mb_strtolower(trim(rawurldecode($path), '/')).($query ? '?'.mb_strtolower(rawurldecode($query)) : '');
     }
 
     protected static function booted(): void

@@ -229,6 +229,35 @@ test('journal settings save bank accounts', function () {
         ->and(setting('jac.bank_accounts.0.account_number'))->toBe('123');
 });
 
+test('journal settings save the home page copy', function () {
+    Livewire::test(JacSite::class)
+        ->fillForm([
+            'home_about_title' => ['ar' => 'عنوان جديد', 'en' => 'New title'],
+            'home_about_aims' => ['ar' => "هدف\nهدف آخر", 'en' => "Aim\nAnother aim"],
+            'home_researchers_video_url' => '',
+            'home_board_intro' => ['ar' => 'مقدمة', 'en' => 'Intro'],
+        ])
+        ->call('save')
+        ->assertHasNoErrors();
+
+    $settings = app(JacSettings::class)->refresh();
+    expect($settings->home_about_title['en'])->toBe('New title')
+        ->and($settings->home_about_aims['ar'])->toBe("هدف\nهدف آخر")
+        ->and($settings->home_researchers_video_url)->toBeNull()
+        ->and($settings->home_board_intro['ar'])->toBe('مقدمة');
+});
+
+test('the JAC seeder adds the design menu once', function () {
+    $this->seed(Database\Seeders\JacContentSeeder::class);
+    $this->seed(Database\Seeders\JacContentSeeder::class);
+
+    $top = Models\MenuItem::where('site', Site::Jac)->whereNull('parent_id')->orderBy('sort')->get();
+    expect($top)->toHaveCount(7)
+        ->and($top[1]->getTranslation('label', 'en'))->toBe('About')
+        ->and($top[1]->children->pluck('icon')->all())->toBe(['info', 'users', 'doc'])
+        ->and(Models\MenuItem::where('site', Site::Jac)->count())->toBe(15);
+});
+
 test('every journal exporter renders a pdf', function (string $exporter, Closure $make) {
     $make();
 

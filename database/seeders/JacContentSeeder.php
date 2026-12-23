@@ -6,12 +6,13 @@ use App\Enums\Site;
 use App\Enums\SocialPlatform;
 use App\Models\HeroSlide;
 use App\Models\Issue;
+use App\Models\MenuItem;
 use App\Models\SocialLink;
 use App\Models\Video;
 use Illuminate\Database\Seeder;
 
 /**
- * Starter content for the jac-kw.org home page, taken from the approved JAC design.
+ * Starter content for jac-kw.org (header menu, home page), taken from the approved JAC design.
  * Each step only fills what is still empty, so it is safe to re-run and never overrides editors.
  * php artisan db:seed --class=JacContentSeeder
  */
@@ -23,6 +24,8 @@ class JacContentSeeder extends Seeder
         if (! HeroSlide::where('site', Site::Jac)->where('is_active', true)->exists()) {
             HeroSlide::where('site', Site::Jac)->update(['is_active' => true]);
         }
+
+        $this->menu();
 
         if (! SocialLink::where('site', Site::Jac)->exists()) {
             $links = [
@@ -62,6 +65,42 @@ class JacContentSeeder extends Seeder
             if (blank($issue->getTranslation('theme', 'ar', false))) {
                 [$ar, $en] = $themes[$issue->number];
                 $issue->update(['theme' => ['ar' => $ar, 'en' => $en]]);
+            }
+        }
+    }
+
+    /** The design's header menu: top items, dropdown headings (no link) and their links. The site renders two levels. */
+    private function menu(): void
+    {
+        if (MenuItem::where('site', Site::Jac)->exists()) {
+            return;
+        }
+
+        $menu = [
+            ['الرئيسية', 'Home', '/'],
+            ['عن المجلة', 'About', null, [
+                ['عن المجلة', 'About the Journal', '/about', 'info'],
+                ['هيئة التحرير', 'Editorial Board', '/board', 'users'],
+                ['قواعد النشر', 'Publishing Rules', '/rules', 'doc'],
+            ]],
+            ['الأعداد', 'Issues', null, [
+                ['العدد الحالي', 'Current Issue', '/current-issue', 'book'],
+                ['أعداد المجلة', 'Journal Issues', '/issues', 'books'],
+            ]],
+            ['للباحثين', 'Researchers', null, [
+                ['إرسال بحث للنشر', 'Submit Research for Publication', '/submit', 'send'],
+                ['متابعة البحوث', 'Track Research', '/track', 'search'],
+                ['قواعد النشر', 'Publishing Rules', '/rules', 'doc'],
+            ]],
+            ['الأخبار والفعاليات', 'News & Events', '/news'],
+            ['الاشتراك', 'Subscription', '/subscribe'],
+            ['اتصل بنا', 'Contact Us', '/contact'],
+        ];
+
+        foreach ($menu as $i => $top) {
+            $parent = MenuItem::create(['site' => Site::Jac, 'label' => ['ar' => $top[0], 'en' => $top[1]], 'url' => $top[2], 'sort' => $i + 1]);
+            foreach ($top[3] ?? [] as $j => [$ar, $en, $url, $icon]) {
+                MenuItem::create(['site' => Site::Jac, 'parent_id' => $parent->id, 'label' => ['ar' => $ar, 'en' => $en], 'url' => $url, 'icon' => $icon, 'sort' => $j + 1]);
             }
         }
     }

@@ -38,6 +38,31 @@ class JacSettings extends Settings
     // Each account: currency, account_number, swift, iban.
     public array $bank_accounts;
 
+    // Home page copy (bilingual). Aims: one per line. Image: public-disk path, empty = design cover.
+    public array $home_about_kicker;
+
+    public array $home_about_title;
+
+    public array $home_about_body;
+
+    public array $home_about_aims;
+
+    public array $home_about_badge;
+
+    public array $home_about_sponsor;
+
+    public ?string $home_about_image;
+
+    public array $home_researchers_kicker;
+
+    public array $home_researchers_title;
+
+    public array $home_researchers_body;
+
+    public ?string $home_researchers_video_url;
+
+    public array $home_board_intro;
+
     public static function group(): string
     {
         return 'jac';

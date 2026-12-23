@@ -13,6 +13,7 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Pages\SettingsPage;
+use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Tabs;
 use Filament\Schemas\Components\Tabs\Tab;
 use Filament\Schemas\Components\Text;
@@ -62,6 +63,26 @@ class JacSite extends SettingsPage
                         TextInput::make('email')->email()->maxLength(255),
                         Fields::translatable(Textarea::make('address')->rows(2)->maxLength(300)),
                         Fields::translatable(TextInput::make('po_box')->label('P.O. Box')->maxLength(120)),
+                    ]),
+                    Tab::make(__('Home page'))->key('home')->icon(Heroicon::OutlinedHome)->schema([
+                        Section::make(__('About block'))->columns(2)->schema([
+                            Fields::translatable(TextInput::make('home_about_kicker')->label('Small heading')->maxLength(80)),
+                            Fields::translatable(TextInput::make('home_about_title')->label('Title')->maxLength(160)),
+                            Fields::translatable(Textarea::make('home_about_body')->label('Text')->rows(5)->maxLength(1500)),
+                            Fields::translatable(Textarea::make('home_about_aims')->label('Aims')->rows(6)->maxLength(1500)->helperText(__('One aim per line.'))),
+                            Fields::translatable(TextInput::make('home_about_badge')->label('Badge text')->maxLength(120)),
+                            Fields::translatable(TextInput::make('home_about_sponsor')->label('Badge sponsor (bold)')->maxLength(120)),
+                            FileUpload::make('home_about_image')->label('Cover picture')->image()->directory('settings')->helperText(__('Empty = the journal cover from the design.')),
+                        ]),
+                        Section::make(__('Researchers band'))->columns(2)->schema([
+                            Fields::translatable(TextInput::make('home_researchers_kicker')->label('Small heading')->maxLength(80)),
+                            Fields::translatable(TextInput::make('home_researchers_title')->label('Title')->maxLength(160)),
+                            Fields::translatable(Textarea::make('home_researchers_body')->label('Text')->rows(3)->maxLength(600)),
+                            TextInput::make('home_researchers_video_url')->label('“How to submit” video link')->url()->maxLength(255)->helperText(__('Empty hides the video button.')),
+                        ]),
+                        Section::make(__('Editorial board'))->schema([
+                            Fields::translatable(Textarea::make('home_board_intro')->label('Intro text')->rows(2)->maxLength(400)),
+                        ]),
                     ]),
                     Tab::make(__('Mobile app'))->key('app')->icon(Heroicon::OutlinedDevicePhoneMobile)->columns(2)->schema([
                         TextInput::make('ios_app_url')->label('App Store link')->url()->maxLength(255),

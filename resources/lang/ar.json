@@ -1012,5 +1012,19 @@
     "English image (optional)": "الصورة الإنجليزية (اختياري)",
     "Only for images with text in them; empty = the cover image in both languages.": "للصور التي تحتوي على نص فقط؛ إذا تُركت فارغة تُستخدم صورة الغلاف في اللغتين.",
     "Catalogue number": "رقم التصنيف",
-    "ISBN": "ردمك"
+    "ISBN": "ردمك",
+    "Home page": "الصفحة الرئيسية",
+    "Aims": "الأهداف",
+    "One aim per line.": "هدف واحد في كل سطر.",
+    "Badge text": "نص الشارة",
+    "Badge sponsor (bold)": "الجهة الداعمة في الشارة (بخط عريض)",
+    "Cover picture": "صورة الغلاف",
+    "Empty = the journal cover from the design.": "فارغ = غلاف المجلة من التصميم.",
+    "Researchers band": "شريط الباحثين",
+    "“How to submit” video link": "رابط فيديو «طريقة الإرسال»",
+    "Empty hides the video button.": "اتركه فارغاً لإخفاء زر الفيديو.",
+    "Optional icon for links inside a dropdown.": "أيقونة اختيارية للروابط داخل القائمة المنسدلة.",
+    "Document": "مستند",
+    "Books": "كتب",
+    "Send": "إرسال"
 }

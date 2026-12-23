@@ -57,6 +57,9 @@ class SubmissionInfolist
                         TextEntry::make('researcher.name')->label('Name'),
                         TextEntry::make('researcher.email')->label('Email')->copyable(),
                         TextEntry::make('researcher.mobile')->label('Mobile')->placeholder('—'),
+                        TextEntry::make('researcher.academic_title')->label('Academic title')->placeholder('—'),
+                        TextEntry::make('researcher.affiliation')->label('Affiliation')->placeholder('—'),
+                        TextEntry::make('researcher.country')->label('Country')->placeholder('—'),
                         TextEntry::make('language')->label('Paper language')->formatStateUsing(fn ($state) => config("app.locale_labels.$state", $state)),
                     ]),
                     Section::make(__('Publication and reward'))

@@ -72,7 +72,7 @@ class JacContentSeeder extends Seeder
     }
 
     /**
-     * The imported About and Publishing rules pages are old-site layout tables (everything bold, broken image links).
+     * The imported About, Publishing rules and Call for papers pages are old-site layout tables (everything bold, broken image links).
      * Replace them with the design's cleaned-up text (same content, AR + EN) while they are still that imported markup.
      */
     private function pages(): void
@@ -80,6 +80,8 @@ class JacContentSeeder extends Seeder
         $pages = [
             'about' => ['about', null],
             'publishing-rules' => ['rules', ['ar' => 'الشروط والمعايير المعتمدة لقبول البحوث والدراسات والتقارير للنشر في المجلة.', 'en' => 'The conditions and standards for accepting research, studies and reports for publication in the journal.']],
+            // The submit page lists this page's numbered themes as the form's theme choices.
+            'call-for-papers' => ['submit', ['ar' => 'دعوة إلى الباحثين العرب للمشاركة في مجلة الطفولة العربية بثوبها الجديد.', 'en' => 'An invitation to Arab researchers to contribute to the renewed Journal of Arab Children.']],
         ];
 
         foreach ($pages as $slug => [$file, $lead]) {

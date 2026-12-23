@@ -27,6 +27,9 @@ class User extends Authenticatable implements HasMedia
         'name',
         'email',
         'mobile',
+        'academic_title',
+        'affiliation',
+        'country',
         'password',
     ];
 

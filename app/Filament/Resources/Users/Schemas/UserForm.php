@@ -21,6 +21,9 @@ class UserForm
                 TextInput::make('mobile')
                     ->tel()
                     ->unique(ignoreRecord: true),
+                TextInput::make('academic_title')->label('Academic title')->maxLength(120),
+                TextInput::make('affiliation')->label('Affiliation')->maxLength(255),
+                TextInput::make('country')->label('Country')->maxLength(120),
                 TextInput::make('password')
                     ->password()
                     ->revealable()

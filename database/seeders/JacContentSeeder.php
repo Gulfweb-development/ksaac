@@ -7,6 +7,7 @@ use App\Enums\SocialPlatform;
 use App\Models\HeroSlide;
 use App\Models\Issue;
 use App\Models\MenuItem;
+use App\Models\Page;
 use App\Models\SocialLink;
 use App\Models\Video;
 use Illuminate\Database\Seeder;
@@ -26,6 +27,7 @@ class JacContentSeeder extends Seeder
         }
 
         $this->menu();
+        $this->pages();
 
         if (! SocialLink::where('site', Site::Jac)->exists()) {
             $links = [
@@ -66,6 +68,31 @@ class JacContentSeeder extends Seeder
                 [$ar, $en] = $themes[$issue->number];
                 $issue->update(['theme' => ['ar' => $ar, 'en' => $en]]);
             }
+        }
+    }
+
+    /**
+     * The imported About and Publishing rules pages are old-site layout tables (everything bold, broken image links).
+     * Replace them with the design's cleaned-up text (same content, AR + EN) while they are still that imported markup.
+     */
+    private function pages(): void
+    {
+        $pages = [
+            'about' => ['about', null],
+            'publishing-rules' => ['rules', ['ar' => 'الشروط والمعايير المعتمدة لقبول البحوث والدراسات والتقارير للنشر في المجلة.', 'en' => 'The conditions and standards for accepting research, studies and reports for publication in the journal.']],
+        ];
+
+        foreach ($pages as $slug => [$file, $lead]) {
+            $page = Page::where('site', Site::Jac)->where('slug', $slug)->first();
+            if (! $page || ! str_contains((string) $page->getTranslation('content', 'ar', false), '<table')) {
+                continue;
+            }
+
+            $content = fn (string $locale) => file_get_contents(__DIR__."/assets/jac/$file.$locale.html");
+            $page->update(array_filter([
+                'content' => ['ar' => $content('ar'), 'en' => $content('en')],
+                'meta_description' => blank($page->getTranslations('meta_description')) ? $lead : null,
+            ]));
         }
     }
 

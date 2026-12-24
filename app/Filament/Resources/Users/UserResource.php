@@ -26,6 +26,17 @@ class UserResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'name';
 
+    /** Researchers waiting for approval, so editors notice new registrations. */
+    public static function getNavigationBadge(): ?string
+    {
+        return ($count = User::whereNull('approved_at')->count()) ? (string) $count : null;
+    }
+
+    public static function getNavigationBadgeColor(): ?string
+    {
+        return 'warning';
+    }
+
     public static function form(Schema $schema): Schema
     {
         return UserForm::configure($schema);

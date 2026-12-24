@@ -3,6 +3,7 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Notifications\AccountApproved;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -11,6 +12,7 @@ use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
+use Throwable;
 
 // !IMPORTANT : This is a base user model. It is not for direct use.
 class User extends Authenticatable implements HasMedia
@@ -52,8 +54,32 @@ class User extends Authenticatable implements HasMedia
     {
         return [
             'email_verified_at' => 'datetime',
+            'approved_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    protected static function booted(): void
+    {
+        // Accounts made here (admin, imports) are trusted; only JAC self-registrations wait for approval.
+        static::creating(fn (User $user) => $user->approved_at ??= now());
+    }
+
+    /** Approve a researcher who registered on the JAC site and email them in the language they registered in. */
+    public function approve(): void
+    {
+        if ($this->approved_at) {
+            return;
+        }
+
+        $this->forceFill(['approved_at' => now()])->save();
+
+        try {
+            $this->notify((new AccountApproved)->locale($this->locale ?: 'ar'));
+        } catch (Throwable $e) {
+            // The approval stands even if the mail server is down.
+            report($e);
+        }
     }
 
     public function getImageUrlAttribute(): string

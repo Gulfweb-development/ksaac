@@ -6,6 +6,8 @@ use App\Filament\Resources\Users\Pages\EditUser;
 use App\Filament\Resources\Users\Pages\ListUsers;
 use App\Models\Admin;
 use App\Models\User;
+use App\Notifications\AccountApproved;
+use Illuminate\Support\Facades\Notification;
 use Filament\Auth\Pages\Login;
 use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -127,6 +129,37 @@ test('the users table lists and searches users', function () {
         ->searchTable($users->first()->email)
         ->assertCanSeeTableRecords($users->take(1))
         ->assertCanNotSeeTableRecords($users->skip(1));
+});
+
+test('editors approve researchers who registered on the journal site', function () {
+    Notification::fake();
+    $this->actingAs(superAdmin(), 'admin');
+    $pending = User::factory()->create();
+    $pending->forceFill(['approved_at' => null, 'locale' => 'en'])->save();
+    $approved = User::factory()->create();
+
+    expect($approved->approved_at)->not->toBeNull(); // made here, so trusted
+
+    Livewire::test(ListUsers::class)
+        ->assertTableActionHidden('approve', $approved)
+        ->filterTable('approved', false)
+        ->assertCanSeeTableRecords([$pending])
+        ->assertCanNotSeeTableRecords([$approved])
+        ->callTableAction('approve', $pending);
+
+    expect($pending->refresh()->approved_at)->not->toBeNull();
+    Notification::assertSentTo($pending, AccountApproved::class, fn ($n, $channels, $user, $locale) => $locale === 'en');
+});
+
+test('approving twice sends one email', function () {
+    Notification::fake();
+    $user = User::factory()->create();
+    $user->forceFill(['approved_at' => null])->save();
+
+    $user->approve();
+    $user->approve();
+
+    Notification::assertSentToTimes($user, AccountApproved::class, 1);
 });
 
 test('super admins can create an admin with a role', function () {

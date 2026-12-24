@@ -4,6 +4,7 @@ namespace App\Notifications;
 
 use App\Filament\Resources\MyReviews\MyReviewResource;
 use App\Models\SubmissionReview;
+use App\Support\MailBrand;
 use Filament\Actions\Action;
 use Filament\Notifications\Notification as FilamentNotification;
 use Illuminate\Bus\Queueable;
@@ -26,7 +27,7 @@ class ReviewInvitation extends Notification
     {
         $submission = $this->review->submission;
 
-        return (new MailMessage)
+        return (new MailMessage)->markdown('notifications::email', ['brand' => MailBrand::JAC])
             ->subject(__('Review invitation: :reference', ['reference' => $submission->reference]))
             ->greeting(__('Dear :name,', ['name' => $notifiable->name]))
             ->line(__('The Journal of Arab Children invites you to review the following manuscript:'))

@@ -4,6 +4,7 @@ namespace App\Notifications;
 
 use App\Enums\SubmissionStatus;
 use App\Models\Submission;
+use App\Support\MailBrand;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
@@ -35,7 +36,7 @@ class SubmissionUpdate extends Notification
             SubmissionStatus::Withdrawn => __('Your submission has been withdrawn.'),
         };
 
-        return (new MailMessage)
+        return (new MailMessage)->markdown('notifications::email', ['brand' => MailBrand::JAC])
             ->subject(__('Your submission :reference: :status', ['reference' => $s->reference, 'status' => $s->status->getLabel()]))
             ->greeting(__('Dear :name,', ['name' => $notifiable->name ?? __('researcher')]))
             ->line('“'.$s->title.'”')

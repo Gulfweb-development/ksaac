@@ -1028,5 +1028,18 @@
     "Books": "كتب",
     "Send": "إرسال",
     "Academic title": "اللقب العلمي",
-    "Country": "الدولة"
+    "Country": "الدولة",
+    "Account": "الحساب",
+    "Awaiting approval": "بانتظار الاعتماد",
+    "The researcher can then submit research and gets an email saying so.": "سيتمكن الباحث بعدها من إرسال بحوثه وتصله رسالة بذلك.",
+    "Account approved": "تم اعتماد الحساب",
+    "Accounts approved": "تم اعتماد الحسابات",
+    "Your Journal of Arab Children account is approved": "تم اعتماد حسابك في مجلة الطفولة العربية",
+    "The journal has approved your researcher account. You can now submit research for publication and follow its review.": "اعتمدت المجلة حسابك كباحث. يمكنك الآن إرسال بحوثك للنشر ومتابعة تحكيمها.",
+    "Submit your research": "أرسل بحثك",
+    "Hello!": "مرحباً!",
+    "Whoops!": "عذراً!",
+    "Regards,": "مع التحية،",
+    "All rights reserved.": "جميع الحقوق محفوظة.",
+    "If you're having trouble clicking the \":actionText\" button, copy and paste the URL below\ninto your web browser:": "إن واجهت مشكلة في الضغط على زر «:actionText»، انسخ الرابط أدناه والصقه في متصفحك:"
 }

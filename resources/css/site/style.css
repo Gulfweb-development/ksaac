@@ -341,3 +341,4 @@ a{color:#1B5FAA;text-decoration:none}a:hover{color:#0F2A4A}
 .nav-open .nav a{padding:12px 14px}
 .nav-open .dd-menu{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;padding:0 12px 0 0;min-width:0}
 .hdr-in{position:relative}
+.img-missing{object-fit:contain !important;padding:18%;box-sizing:border-box;background:#E8F2FA;opacity:.85}

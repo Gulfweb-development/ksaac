@@ -9,7 +9,7 @@
     "isEntry": true
   },
   "resources/css/site-ar.css": {
-    "file": "assets/site-ar-DMAkMwo2.css",
+    "file": "assets/site-ar-CAfchkmJ.css",
     "name": "site-ar",
     "names": [
       "site-ar.css"
@@ -18,7 +18,7 @@
     "isEntry": true
   },
   "resources/css/site-en.css": {
-    "file": "assets/site-en-Ba7hflNy.css",
+    "file": "assets/site-en-CWyn3CmL.css",
     "name": "site-en",
     "names": [
       "site-en.css"
@@ -509,9 +509,12 @@
     "isEntry": true
   },
   "resources/js/site.js": {
-    "file": "assets/site-rt-qmv5g.js",
+    "file": "assets/site-jn7cPFVL.js",
     "name": "site",
     "src": "resources/js/site.js",
-    "isEntry": true
+    "isEntry": true,
+    "assets": [
+      "assets/ksaac-logo-DMKxyBLn.png"
+    ]
   }
 }

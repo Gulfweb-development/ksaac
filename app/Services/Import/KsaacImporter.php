@@ -12,7 +12,6 @@ use App\Models\Publication;
 use App\Models\PublicationCategory;
 use App\Support\Import\HtmlPage;
 use DOMElement;
-use Illuminate\Support\Carbon;
 
 /**
  * Imports ksaac.org: news, publications (by category, with cover and PDF), projects, kids' stories,
@@ -21,10 +20,7 @@ use Illuminate\Support\Carbon;
  */
 class KsaacImporter extends Importer
 {
-    private const MONTHS = [
-        'يناير' => 1, 'فبراير' => 2, 'مارس' => 3, 'أبريل' => 4, 'ابريل' => 4, 'مايو' => 5, 'يونيو' => 6, 'يوليو' => 7,
-        'أغسطس' => 8, 'اغسطس' => 8, 'سبتمبر' => 9, 'أكتوبر' => 10, 'اكتوبر' => 10, 'نوفمبر' => 11, 'ديسمبر' => 12,
-    ];
+    use ImportsKsaacAdminDump;
 
     protected function base(): string
     {
@@ -40,6 +36,8 @@ class KsaacImporter extends Importer
             'stories' => fn () => $this->stories(),
             'conferences' => fn () => $this->conferences(),
             'pages' => fn () => $this->pages(),
+            // From the old admin dump; runs after the crawl because it updates the same records.
+            ...$this->adminSteps(),
         ];
     }
 
@@ -180,7 +178,8 @@ class KsaacImporter extends Importer
             $story->fill(['title' => ['ar' => $ar['title']], 'is_published' => true, 'sort' => $i + 1])->save();
 
             $this->attach($story, 'cover', $ar['images'][0] ?? null);
-            foreach ($ar['images'] as $image) {
+            // The first picture is the cover, not a page.
+            foreach (array_slice($ar['images'], 1) as $image) {
                 $this->attach($story, 'pages', $image);
             }
 
@@ -258,7 +257,7 @@ class KsaacImporter extends Importer
         foreach ($page->all('.//img', $section) as $img) {
             $src = $page->absolute($img->getAttribute('src'));
 
-            if ($src && ! preg_match('~pdf\.jpg|logo|icon~i', $src)) {
+            if ($src && ! preg_match('~pdf\.jpg|logo|icon|DXR\.axd~i', $src)) {
                 $images[] = $src;
             }
 
@@ -283,17 +282,5 @@ class KsaacImporter extends Importer
             ->unique()
             ->values()
             ->all();
-    }
-
-    /** First "24 أكتوبر 2018"-style date in the text. */
-    private static function arabicDate(string $text): ?Carbon
-    {
-        $months = implode('|', array_keys(self::MONTHS));
-
-        if (preg_match('/(\d{1,2})\s*('.$months.')\s*(\d{4})/u', $text, $m)) {
-            return Carbon::create((int) $m[3], self::MONTHS[$m[2]], (int) $m[1]);
-        }
-
-        return null;
     }
 }

@@ -148,7 +148,7 @@ class SeoTags
         if ($crumbs) {
             $graph[] = [
                 '@type' => 'BreadcrumbList',
-                'itemListElement' => collect([$this->siteName() => Seo::baseUrl($this->site).'/'] + $crumbs)
+                'itemListElement' => collect([$this->siteName() => Seo::localeUrl($this->site, '', $this->locale)] + $crumbs)
                     ->map(fn ($url, $name) => ['name' => $name, 'item' => $url])
                     ->values()
                     ->map(fn ($crumb, $i) => ['@type' => 'ListItem', 'position' => $i + 1] + $crumb)
@@ -241,9 +241,8 @@ class SeoTags
             return Seo::url($this->model, $locale);
         }
 
-        $url = url()->current();
-
-        return $locale ? $url.'?lang='.$locale : $url;
+        // Public site pages carry the language in the path (/ = ar, /en/... = en); x-default is Arabic.
+        return alternate_locale_url($locale ?? 'ar');
     }
 
     private function seo(string $field): ?string

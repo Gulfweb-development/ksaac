@@ -5,6 +5,7 @@ use App\Enums\Site;
 use App\Enums\SubscriptionPlan;
 use App\Enums\SubscriptionRegion;
 use App\Filament\Exports;
+use App\Filament\Pages\JacHomepage;
 use App\Filament\Pages\JacSite;
 use App\Filament\Resources\Articles\Pages\CreateArticle;
 use App\Filament\Resources\Articles\Pages\ListArticles;
@@ -55,6 +56,7 @@ test('every journal screen opens', function (string $uri) {
     $this->get("/admin/$uri")->assertOk();
 })->with([
     'website settings' => 'jac/site-settings',
+    'homepage' => 'jac/homepage',
     'volumes' => 'volumes', 'create volume' => 'volumes/create',
     'issues' => 'issues', 'create issue' => 'issues/create',
     'articles' => 'articles', 'create article' => 'articles/create',
@@ -227,6 +229,68 @@ test('journal settings save bank accounts', function () {
 
     expect(app(JacSettings::class)->refresh()->bank_accounts)->toHaveCount(1)
         ->and(setting('jac.bank_accounts.0.account_number'))->toBe('123');
+});
+
+test('the journal homepage saves its copy and section order without touching other settings', function () {
+    $sections = collect(app(JacSettings::class)->home_sections)->keyBy('key');
+    $board = ['visible' => true, 'subtitle' => ['ar' => 'مقدمة', 'en' => 'Intro']] + $sections['board'];
+    $videos = ['visible' => false] + $sections['videos'];
+    $order = [$board, $videos, ...$sections->except(['board', 'videos'])->values()];
+
+    Livewire::test(JacHomepage::class)
+        ->fillForm([
+            'home_sections' => $order,
+            'home_about_title' => ['ar' => 'عنوان جديد', 'en' => 'New title'],
+            'home_about_aims' => ['ar' => "هدف\nهدف آخر", 'en' => "Aim\nAnother aim"],
+            'home_researchers_video_url' => '',
+        ])
+        ->call('save')
+        ->assertHasNoErrors();
+
+    $settings = app(JacSettings::class)->refresh();
+    expect($settings->home_about_title['en'])->toBe('New title')
+        ->and($settings->home_about_aims['ar'])->toBe("هدف\nهدف آخر")
+        ->and($settings->home_researchers_video_url)->toBeNull()
+        ->and(collect($settings->home_sections)->pluck('key')->take(2)->all())->toBe(['board', 'videos'])
+        ->and($settings->home_sections[0]['subtitle']['ar'])->toBe('مقدمة')
+        ->and($settings->home_sections[1]['visible'])->toBeFalse()
+        // Saved by the other settings page; this one must leave it alone.
+        ->and($settings->footer_columns)->toHaveCount(2);
+});
+
+test('journal settings save the header, footer and sidebars', function () {
+    Livewire::test(JacSite::class)
+        ->fillForm([
+            'website_url' => 'https://jac.example.org',
+            'header_cta_label' => ['ar' => 'أرسل', 'en' => 'Send'],
+            'footer_columns' => [['title' => ['ar' => 'روابط', 'en' => 'Links'], 'links' => [['label' => ['ar' => 'عن', 'en' => 'About'], 'url' => '/about']]]],
+            'sidebars.news' => ['researchers'],
+        ])
+        ->call('save')
+        ->assertHasNoErrors();
+
+    $settings = app(JacSettings::class)->refresh();
+    expect($settings->websiteUrl())->toBe('https://jac.example.org')
+        ->and($settings->header_cta_label['en'])->toBe('Send')
+        ->and($settings->footer_columns)->toHaveCount(1)
+        ->and($settings->sidebars['news'])->toBe(['researchers'])
+        ->and($settings->sidebars['submit'])->toBe(['correspondence', 'video', 'useful_links'])
+        ->and($settings->home_about_title)->not->toBeEmpty();
+});
+
+test('the JAC group links to the journal website', function () {
+    $this->get('/admin')->assertSee(app(JacSettings::class)->websiteUrl(), false);
+});
+
+test('the JAC seeder adds the design menu once', function () {
+    $this->seed(Database\Seeders\JacContentSeeder::class);
+    $this->seed(Database\Seeders\JacContentSeeder::class);
+
+    $top = Models\MenuItem::where('site', Site::Jac)->whereNull('parent_id')->orderBy('sort')->get();
+    expect($top)->toHaveCount(7)
+        ->and($top[1]->getTranslation('label', 'en'))->toBe('About')
+        ->and($top[1]->children->pluck('icon')->all())->toBe(['info', 'users', 'doc'])
+        ->and(Models\MenuItem::where('site', Site::Jac)->count())->toBe(15);
 });
 
 test('every journal exporter renders a pdf', function (string $exporter, Closure $make) {

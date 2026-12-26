@@ -60,6 +60,28 @@ test('the design seeder fills starter content once', function () {
         ->and(Models\Partner::first()->getFirstMedia('logo'))->not->toBeNull();
 });
 
+test('the design seeder fills the about page placeholder and hides the imported about pages', function () {
+    Storage::fake('public');
+    $about = Models\Page::create(['site' => Site::Ksaac, 'slug' => 'about', 'title' => ['ar' => 'نبذة'], 'content' => ['ar' => '<p>تأسست الجمعية عام 1980 كجمعية نفع عام.</p>'], 'is_published' => true]);
+    $edited = Models\Page::create(['site' => Site::Jac, 'slug' => 'about', 'title' => ['ar' => 'عن المجلة'], 'content' => ['ar' => '<p>نص</p>'], 'is_published' => true]);
+    $imported = Models\Page::create(['site' => Site::Ksaac, 'slug' => 'about-3', 'title' => ['ar' => 'عن الجمعية'], 'is_published' => true]);
+
+    $this->seed(KsaacContentSeeder::class);
+    $about->refresh();
+
+    expect($about->getTranslation('content', 'en'))->toContain('established in 1980')
+        ->and($about->getTranslation('meta_description', 'ar'))->toContain('جمعية نفع عام')
+        ->and($about->getFirstMedia('featured'))->not->toBeNull()
+        ->and($imported->refresh()->is_published)->toBeFalse()
+        ->and($edited->refresh()->getTranslation('content', 'ar'))->toBe('<p>نص</p>');
+
+    $about->update(['content' => ['ar' => '<p>نص المحرر</p>']]);
+    $this->seed(KsaacContentSeeder::class);
+
+    expect($about->refresh()->getTranslation('content', 'ar'))->toBe('<p>نص المحرر</p>')
+        ->and($about->getMedia('featured'))->toHaveCount(1);
+});
+
 test('menu parent choices stop at two levels and stay within the site', function () {
     $top = Models\MenuItem::create(['site' => Site::Ksaac, 'label' => ['ar' => 'عن', 'en' => 'About']]);
     $column = Models\MenuItem::create(['site' => Site::Ksaac, 'parent_id' => $top->id, 'label' => ['ar' => 'الجمعية', 'en' => 'Society']]);
@@ -109,6 +131,16 @@ test('publications save with a category and filter by year', function () {
         ->assertCanNotSeeTableRecords([$old]);
 });
 
+test('homepage settings show only the heading fields each section uses', function () {
+    $this->get('/admin/ksaac/homepage')->assertOk()
+        ->assertSee(['Manage hero slides', 'Manage statistics', 'Manage projects']);
+
+    expect(HomepageSettings::usesField('hero', 'title'))->toBeFalse()
+        ->and(HomepageSettings::usesField('project', 'kicker'))->toBeTrue()
+        ->and(HomepageSettings::usesField('project', 'title'))->toBeFalse()
+        ->and(array_keys(HomepageSettings::SECTION_FIELDS))->toBe(HomepageSettings::SECTIONS);
+});
+
 test('homepage settings save section visibility and order', function () {
     $component = Livewire::test(Homepage::class);
     $sections = $component->get('data.sections');
@@ -123,7 +155,7 @@ test('homepage settings save section visibility and order', function () {
 
     $saved = app(HomepageSettings::class)->refresh()->sections;
 
-    expect($saved[0]['key'])->toBe('newsletter')
+    expect($saved[0]['key'])->toBe('partners')
         ->and(collect($saved)->firstWhere('key', 'hero')['visible'])->toBeFalse()
         ->and($saved)->toHaveCount(count(HomepageSettings::SECTIONS));
 });

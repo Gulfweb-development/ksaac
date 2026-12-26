@@ -67,7 +67,7 @@ class HtmlPage
             return null;
         }
 
-        if (preg_match('~^https?://~i', $href)) {
+        if (preg_match('~^(https?://|mailto:|tel:)~i', $href)) {
             return $href;
         }
 

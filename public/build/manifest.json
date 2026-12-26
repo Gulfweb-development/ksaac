@@ -1,0 +1,517 @@
+{
+  "resources/css/app.css": {
+    "file": "assets/app-CuRTDKx6.css",
+    "name": "app",
+    "names": [
+      "app.css"
+    ],
+    "src": "resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/css/site-ar.css": {
+    "file": "assets/site-ar-DMAkMwo2.css",
+    "name": "site-ar",
+    "names": [
+      "site-ar.css"
+    ],
+    "src": "resources/css/site-ar.css",
+    "isEntry": true
+  },
+  "resources/css/site-en.css": {
+    "file": "assets/site-en-Ba7hflNy.css",
+    "name": "site-en",
+    "names": [
+      "site-en.css"
+    ],
+    "src": "resources/css/site-en.css",
+    "isEntry": true
+  },
+  "resources/images/site/board/board-abdullatif-al-hamad.jpg": {
+    "file": "assets/board-abdullatif-al-hamad-qnS2UmE5.jpg",
+    "src": "resources/images/site/board/board-abdullatif-al-hamad.jpg"
+  },
+  "resources/images/site/board/board-ali-al-jaafer.jpg": {
+    "file": "assets/board-ali-al-jaafer-CzyEOGGx.jpg",
+    "src": "resources/images/site/board/board-ali-al-jaafer.jpg"
+  },
+  "resources/images/site/board/board-bader-malallah.jpg": {
+    "file": "assets/board-bader-malallah-D4aWLAEb.jpg",
+    "src": "resources/images/site/board/board-bader-malallah.jpg"
+  },
+  "resources/images/site/board/board-dirar-al-ghanem.jpg": {
+    "file": "assets/board-dirar-al-ghanem-Dfk4Hwye.jpg",
+    "src": "resources/images/site/board/board-dirar-al-ghanem.jpg"
+  },
+  "resources/images/site/board/board-faisal-al-mutawa.jpg": {
+    "file": "assets/board-faisal-al-mutawa-cyjaXXBt.jpg",
+    "src": "resources/images/site/board/board-faisal-al-mutawa.jpg"
+  },
+  "resources/images/site/board/board-hassan-al-ebraheem.jpg": {
+    "file": "assets/board-hassan-al-ebraheem-x6R-i4Au.jpg",
+    "src": "resources/images/site/board/board-hassan-al-ebraheem.jpg"
+  },
+  "resources/images/site/board/board-qutaiba-al-ghanem.jpg": {
+    "file": "assets/board-qutaiba-al-ghanem-BLggRqWJ.jpg",
+    "src": "resources/images/site/board/board-qutaiba-al-ghanem.jpg"
+  },
+  "resources/images/site/books/first-three-years.jpg": {
+    "file": "assets/first-three-years-DdgZMJCf.jpg",
+    "src": "resources/images/site/books/first-three-years.jpg"
+  },
+  "resources/images/site/books/gifted-child.jpg": {
+    "file": "assets/gifted-child-DdTaBDp5.jpg",
+    "src": "resources/images/site/books/gifted-child.jpg"
+  },
+  "resources/images/site/books/happy-event.jpg": {
+    "file": "assets/happy-event-DN-s_yIN.jpg",
+    "src": "resources/images/site/books/happy-event.jpg"
+  },
+  "resources/images/site/books/image-justice.jpg": {
+    "file": "assets/image-justice-DaGVCnny.jpg",
+    "src": "resources/images/site/books/image-justice.jpg"
+  },
+  "resources/images/site/books/measurement-evaluation.png": {
+    "file": "assets/measurement-evaluation-RwCyMkFV.png",
+    "src": "resources/images/site/books/measurement-evaluation.png"
+  },
+  "resources/images/site/books/palestinian-child.jpg": {
+    "file": "assets/palestinian-child-DgOsU2fn.jpg",
+    "src": "resources/images/site/books/palestinian-child.jpg"
+  },
+  "resources/images/site/books/play-adjustment.png": {
+    "file": "assets/play-adjustment-q0cnpRNh.png",
+    "src": "resources/images/site/books/play-adjustment.png"
+  },
+  "resources/images/site/books/war-to-peace.jpg": {
+    "file": "assets/war-to-peace-DGTlPseb.jpg",
+    "src": "resources/images/site/books/war-to-peace.jpg"
+  },
+  "resources/images/site/hero/board-members.jpg": {
+    "file": "assets/board-members-BB2udyeh.jpg",
+    "src": "resources/images/site/hero/board-members.jpg"
+  },
+  "resources/images/site/hero/conference-group.jpg": {
+    "file": "assets/conference-group-DVwPg6JX.jpg",
+    "src": "resources/images/site/hero/conference-group.jpg"
+  },
+  "resources/images/site/hero/honoring-ceremony.jpg": {
+    "file": "assets/honoring-ceremony-MyvPfjDx.jpg",
+    "src": "resources/images/site/hero/honoring-ceremony.jpg"
+  },
+  "resources/images/site/journal/arab-childhood-journal.webp": {
+    "file": "assets/arab-childhood-journal-B30inmzM.webp",
+    "src": "resources/images/site/journal/arab-childhood-journal.webp"
+  },
+  "resources/images/site/logo/ksaac-logo.png": {
+    "file": "assets/ksaac-logo-DMKxyBLn.png",
+    "src": "resources/images/site/logo/ksaac-logo.png"
+  },
+  "resources/images/site/news/emir-honors-2017.jpg": {
+    "file": "assets/emir-honors-2017-C1ij7lE-.jpg",
+    "src": "resources/images/site/news/emir-honors-2017.jpg"
+  },
+  "resources/images/site/news/emir-meeting-2014.png": {
+    "file": "assets/emir-meeting-2014-BjwSmDRL.png",
+    "src": "resources/images/site/news/emir-meeting-2014.png"
+  },
+  "resources/images/site/news/shamaa-honoring-2024.jpg": {
+    "file": "assets/shamaa-honoring-2024-CCPT8nkc.jpg",
+    "src": "resources/images/site/news/shamaa-honoring-2024.jpg"
+  },
+  "resources/images/site/news/sharjah-publishers-2024.jpg": {
+    "file": "assets/sharjah-publishers-2024-DK60d2SK.jpg",
+    "src": "resources/images/site/news/sharjah-publishers-2024.jpg"
+  },
+  "resources/images/site/partners/ibby.png": {
+    "file": "assets/ibby-Dqcyan1s.png",
+    "src": "resources/images/site/partners/ibby.png"
+  },
+  "resources/images/site/partners/ipa.png": {
+    "file": "assets/ipa-Cy3KM-A3.png",
+    "src": "resources/images/site/partners/ipa.png"
+  },
+  "resources/images/site/partners/jac.png": {
+    "file": "assets/jac-L3vuO-on.png",
+    "src": "resources/images/site/partners/jac.png"
+  },
+  "resources/images/site/partners/ku.png": {
+    "file": "assets/ku-BQ-Asmr0.png",
+    "src": "resources/images/site/partners/ku.png"
+  },
+  "resources/images/site/partners/moe.png": {
+    "file": "assets/moe-BYlNDAcw.png",
+    "src": "resources/images/site/partners/moe.png"
+  },
+  "resources/images/site/partners/reggio.png": {
+    "file": "assets/reggio-B4QXt9GL.png",
+    "src": "resources/images/site/partners/reggio.png"
+  },
+  "resources/images/site/partners/sba.png": {
+    "file": "assets/sba-BCAdsSG_.png",
+    "src": "resources/images/site/partners/sba.png"
+  },
+  "resources/images/site/partners/shamaa.png": {
+    "file": "assets/shamaa-CtLjBlwJ.png",
+    "src": "resources/images/site/partners/shamaa.png"
+  },
+  "resources/images/site/projects/project-10.jpg": {
+    "file": "assets/project-10-B1nC_Qta.jpg",
+    "src": "resources/images/site/projects/project-10.jpg"
+  },
+  "resources/images/site/projects/project-6.jpg": {
+    "file": "assets/project-6-BGaHlEKh.jpg",
+    "src": "resources/images/site/projects/project-6.jpg"
+  },
+  "resources/images/site/projects/project-7.jpg": {
+    "file": "assets/project-7-DvfZunOG.jpg",
+    "src": "resources/images/site/projects/project-7.jpg"
+  },
+  "resources/images/site/projects/project-8.jpg": {
+    "file": "assets/project-8-ddEzjIJ6.jpg",
+    "src": "resources/images/site/projects/project-8.jpg"
+  },
+  "resources/images/site/projects/project-9.jpg": {
+    "file": "assets/project-9-CH4j4QuW.jpg",
+    "src": "resources/images/site/projects/project-9.jpg"
+  },
+  "resources/images/site/stories/grandma-dalal.png": {
+    "file": "assets/grandma-dalal-BmXnwTVj.png",
+    "src": "resources/images/site/stories/grandma-dalal.png"
+  },
+  "resources/images/site/stories/grandma-dalal/page-01.jpg": {
+    "file": "assets/page-01-Cmo9muhf.jpg",
+    "src": "resources/images/site/stories/grandma-dalal/page-01.jpg"
+  },
+  "resources/images/site/stories/grandma-dalal/page-02.jpg": {
+    "file": "assets/page-02-UGS383Eg.jpg",
+    "src": "resources/images/site/stories/grandma-dalal/page-02.jpg"
+  },
+  "resources/images/site/stories/grandma-dalal/page-03.jpg": {
+    "file": "assets/page-03-CzpaNDOd.jpg",
+    "src": "resources/images/site/stories/grandma-dalal/page-03.jpg"
+  },
+  "resources/images/site/stories/grandma-dalal/page-04.jpg": {
+    "file": "assets/page-04-D02O9abX.jpg",
+    "src": "resources/images/site/stories/grandma-dalal/page-04.jpg"
+  },
+  "resources/images/site/stories/grandma-dalal/page-05.jpg": {
+    "file": "assets/page-05-DX4xNlCG.jpg",
+    "src": "resources/images/site/stories/grandma-dalal/page-05.jpg"
+  },
+  "resources/images/site/stories/grandma-dalal/page-06.jpg": {
+    "file": "assets/page-06-DaE-E31o.jpg",
+    "src": "resources/images/site/stories/grandma-dalal/page-06.jpg"
+  },
+  "resources/images/site/stories/grandma-dalal/page-07.jpg": {
+    "file": "assets/page-07-BEK1iVAl.jpg",
+    "src": "resources/images/site/stories/grandma-dalal/page-07.jpg"
+  },
+  "resources/images/site/stories/grandma-dalal/page-08.jpg": {
+    "file": "assets/page-08-BED8u1XI.jpg",
+    "src": "resources/images/site/stories/grandma-dalal/page-08.jpg"
+  },
+  "resources/images/site/stories/grandma-dalal/page-09.jpg": {
+    "file": "assets/page-09-MhB3j_nQ.jpg",
+    "src": "resources/images/site/stories/grandma-dalal/page-09.jpg"
+  },
+  "resources/images/site/stories/grandma-dalal/page-10.jpg": {
+    "file": "assets/page-10-CkmXz1le.jpg",
+    "src": "resources/images/site/stories/grandma-dalal/page-10.jpg"
+  },
+  "resources/images/site/stories/grandma-dalal/page-11.jpg": {
+    "file": "assets/page-11-WYSRUWmo.jpg",
+    "src": "resources/images/site/stories/grandma-dalal/page-11.jpg"
+  },
+  "resources/images/site/stories/grandma-dalal/page-12.jpg": {
+    "file": "assets/page-12-NchFKrSx.jpg",
+    "src": "resources/images/site/stories/grandma-dalal/page-12.jpg"
+  },
+  "resources/images/site/stories/grandma-dalal/page-13.jpg": {
+    "file": "assets/page-13-Admj1cVp.jpg",
+    "src": "resources/images/site/stories/grandma-dalal/page-13.jpg"
+  },
+  "resources/images/site/stories/grandma-dalal/page-14.jpg": {
+    "file": "assets/page-14-tPUiQqDX.jpg",
+    "src": "resources/images/site/stories/grandma-dalal/page-14.jpg"
+  },
+  "resources/images/site/stories/grandma-dalal/page-15.jpg": {
+    "file": "assets/page-15-B_-23Ifw.jpg",
+    "src": "resources/images/site/stories/grandma-dalal/page-15.jpg"
+  },
+  "resources/images/site/stories/grandma-dalal/page-16.jpg": {
+    "file": "assets/page-16-7C59J8gg.jpg",
+    "src": "resources/images/site/stories/grandma-dalal/page-16.jpg"
+  },
+  "resources/images/site/stories/grandma-dalal/page-17.jpg": {
+    "file": "assets/page-17-DrHNRR6c.jpg",
+    "src": "resources/images/site/stories/grandma-dalal/page-17.jpg"
+  },
+  "resources/images/site/stories/grandma-dalal/page-18.jpg": {
+    "file": "assets/page-18-Cz6M4wBh.jpg",
+    "src": "resources/images/site/stories/grandma-dalal/page-18.jpg"
+  },
+  "resources/images/site/stories/grandma-dalal/page-19.jpg": {
+    "file": "assets/page-19-D2nHc0ks.jpg",
+    "src": "resources/images/site/stories/grandma-dalal/page-19.jpg"
+  },
+  "resources/images/site/stories/grandma-dalal/page-20.jpg": {
+    "file": "assets/page-20-Mx-9KFn3.jpg",
+    "src": "resources/images/site/stories/grandma-dalal/page-20.jpg"
+  },
+  "resources/images/site/stories/grandma-dalal/page-21.jpg": {
+    "file": "assets/page-21-BAsode4Q.jpg",
+    "src": "resources/images/site/stories/grandma-dalal/page-21.jpg"
+  },
+  "resources/images/site/stories/grandma-dalal/page-22.jpg": {
+    "file": "assets/page-22-cQYB3d38.jpg",
+    "src": "resources/images/site/stories/grandma-dalal/page-22.jpg"
+  },
+  "resources/images/site/stories/grandma-dalal/page-23.jpg": {
+    "file": "assets/page-23-BFYG9CyR.jpg",
+    "src": "resources/images/site/stories/grandma-dalal/page-23.jpg"
+  },
+  "resources/images/site/stories/grandma-dalal/page-24.jpg": {
+    "file": "assets/page-24-nD7J8T1T.jpg",
+    "src": "resources/images/site/stories/grandma-dalal/page-24.jpg"
+  },
+  "resources/images/site/stories/grandma-dalal/page-25.jpg": {
+    "file": "assets/page-25-CHdSIB4v.jpg",
+    "src": "resources/images/site/stories/grandma-dalal/page-25.jpg"
+  },
+  "resources/images/site/stories/grandma-dalal/page-26.jpg": {
+    "file": "assets/page-26-BhmKNPZ0.jpg",
+    "src": "resources/images/site/stories/grandma-dalal/page-26.jpg"
+  },
+  "resources/images/site/stories/grandma-dalal/page-27.jpg": {
+    "file": "assets/page-27-cBMKuJ6p.jpg",
+    "src": "resources/images/site/stories/grandma-dalal/page-27.jpg"
+  },
+  "resources/images/site/stories/grandma-dalal/page-28.jpg": {
+    "file": "assets/page-28-CLwAOXBB.jpg",
+    "src": "resources/images/site/stories/grandma-dalal/page-28.jpg"
+  },
+  "resources/images/site/stories/grandma-dalal/page-29.jpg": {
+    "file": "assets/page-29-BRSlzDWw.jpg",
+    "src": "resources/images/site/stories/grandma-dalal/page-29.jpg"
+  },
+  "resources/images/site/stories/grandma-dalal/page-30.jpg": {
+    "file": "assets/page-30-DaQVzPqz.jpg",
+    "src": "resources/images/site/stories/grandma-dalal/page-30.jpg"
+  },
+  "resources/images/site/stories/grandpa-saleh.png": {
+    "file": "assets/grandpa-saleh-DQ7rj0sJ.png",
+    "src": "resources/images/site/stories/grandpa-saleh.png"
+  },
+  "resources/images/site/stories/grandpa-saleh/page-01.jpg": {
+    "file": "assets/page-01-DWIh3Xvv.jpg",
+    "src": "resources/images/site/stories/grandpa-saleh/page-01.jpg"
+  },
+  "resources/images/site/stories/grandpa-saleh/page-02.jpg": {
+    "file": "assets/page-02-D-n1apE6.jpg",
+    "src": "resources/images/site/stories/grandpa-saleh/page-02.jpg"
+  },
+  "resources/images/site/stories/grandpa-saleh/page-03.jpg": {
+    "file": "assets/page-03-07x1y0F8.jpg",
+    "src": "resources/images/site/stories/grandpa-saleh/page-03.jpg"
+  },
+  "resources/images/site/stories/grandpa-saleh/page-04.jpg": {
+    "file": "assets/page-04-BoCN4VPc.jpg",
+    "src": "resources/images/site/stories/grandpa-saleh/page-04.jpg"
+  },
+  "resources/images/site/stories/grandpa-saleh/page-05.jpg": {
+    "file": "assets/page-05-D6AlfL3O.jpg",
+    "src": "resources/images/site/stories/grandpa-saleh/page-05.jpg"
+  },
+  "resources/images/site/stories/grandpa-saleh/page-06.jpg": {
+    "file": "assets/page-06-1vkPMqGq.jpg",
+    "src": "resources/images/site/stories/grandpa-saleh/page-06.jpg"
+  },
+  "resources/images/site/stories/grandpa-saleh/page-07.jpg": {
+    "file": "assets/page-07-C7HnI5HL.jpg",
+    "src": "resources/images/site/stories/grandpa-saleh/page-07.jpg"
+  },
+  "resources/images/site/stories/grandpa-saleh/page-08.jpg": {
+    "file": "assets/page-08-dVQZnoUG.jpg",
+    "src": "resources/images/site/stories/grandpa-saleh/page-08.jpg"
+  },
+  "resources/images/site/stories/grandpa-saleh/page-09.jpg": {
+    "file": "assets/page-09-D9P5-6Ws.jpg",
+    "src": "resources/images/site/stories/grandpa-saleh/page-09.jpg"
+  },
+  "resources/images/site/stories/grandpa-saleh/page-10.jpg": {
+    "file": "assets/page-10-sx2QNtLj.jpg",
+    "src": "resources/images/site/stories/grandpa-saleh/page-10.jpg"
+  },
+  "resources/images/site/stories/grandpa-saleh/page-11.jpg": {
+    "file": "assets/page-11-VJ8zhdQy.jpg",
+    "src": "resources/images/site/stories/grandpa-saleh/page-11.jpg"
+  },
+  "resources/images/site/stories/grandpa-saleh/page-12.jpg": {
+    "file": "assets/page-12-Cp379kEk.jpg",
+    "src": "resources/images/site/stories/grandpa-saleh/page-12.jpg"
+  },
+  "resources/images/site/stories/grandpa-saleh/page-13.jpg": {
+    "file": "assets/page-13-coyPqe9i.jpg",
+    "src": "resources/images/site/stories/grandpa-saleh/page-13.jpg"
+  },
+  "resources/images/site/stories/grandpa-saleh/page-14.jpg": {
+    "file": "assets/page-14-C5H8FL9Z.jpg",
+    "src": "resources/images/site/stories/grandpa-saleh/page-14.jpg"
+  },
+  "resources/images/site/stories/grandpa-saleh/page-15.jpg": {
+    "file": "assets/page-15-BQlwxBKV.jpg",
+    "src": "resources/images/site/stories/grandpa-saleh/page-15.jpg"
+  },
+  "resources/images/site/stories/grandpa-saleh/page-16.jpg": {
+    "file": "assets/page-16-C1OY9Pi5.jpg",
+    "src": "resources/images/site/stories/grandpa-saleh/page-16.jpg"
+  },
+  "resources/images/site/stories/grandpa-saleh/page-17.jpg": {
+    "file": "assets/page-17-BMJgAt80.jpg",
+    "src": "resources/images/site/stories/grandpa-saleh/page-17.jpg"
+  },
+  "resources/images/site/stories/grandpa-saleh/page-18.jpg": {
+    "file": "assets/page-18-DF6fvDR2.jpg",
+    "src": "resources/images/site/stories/grandpa-saleh/page-18.jpg"
+  },
+  "resources/images/site/stories/grandpa-saleh/page-19.jpg": {
+    "file": "assets/page-19-CWYawsOA.jpg",
+    "src": "resources/images/site/stories/grandpa-saleh/page-19.jpg"
+  },
+  "resources/images/site/stories/hendooma.png": {
+    "file": "assets/hendooma-DtZumKjZ.png",
+    "src": "resources/images/site/stories/hendooma.png"
+  },
+  "resources/images/site/stories/hendooma/page-01.jpg": {
+    "file": "assets/page-01-C9_BMGre.jpg",
+    "src": "resources/images/site/stories/hendooma/page-01.jpg"
+  },
+  "resources/images/site/stories/hendooma/page-02.jpg": {
+    "file": "assets/page-02-TRQemw8C.jpg",
+    "src": "resources/images/site/stories/hendooma/page-02.jpg"
+  },
+  "resources/images/site/stories/hendooma/page-03.jpg": {
+    "file": "assets/page-03-CzdqH3TR.jpg",
+    "src": "resources/images/site/stories/hendooma/page-03.jpg"
+  },
+  "resources/images/site/stories/hendooma/page-04.jpg": {
+    "file": "assets/page-04-CNWE5l0Y.jpg",
+    "src": "resources/images/site/stories/hendooma/page-04.jpg"
+  },
+  "resources/images/site/stories/hendooma/page-05.jpg": {
+    "file": "assets/page-05-oy2B3l6_.jpg",
+    "src": "resources/images/site/stories/hendooma/page-05.jpg"
+  },
+  "resources/images/site/stories/hendooma/page-06.jpg": {
+    "file": "assets/page-06-CTPID4tf.jpg",
+    "src": "resources/images/site/stories/hendooma/page-06.jpg"
+  },
+  "resources/images/site/stories/hendooma/page-07.jpg": {
+    "file": "assets/page-07-CwMWWSYl.jpg",
+    "src": "resources/images/site/stories/hendooma/page-07.jpg"
+  },
+  "resources/images/site/stories/hendooma/page-08.jpg": {
+    "file": "assets/page-08-C_RXofKd.jpg",
+    "src": "resources/images/site/stories/hendooma/page-08.jpg"
+  },
+  "resources/images/site/stories/hendooma/page-09.jpg": {
+    "file": "assets/page-09-D596AoFd.jpg",
+    "src": "resources/images/site/stories/hendooma/page-09.jpg"
+  },
+  "resources/images/site/stories/hendooma/page-10.jpg": {
+    "file": "assets/page-10-BfhwHVN8.jpg",
+    "src": "resources/images/site/stories/hendooma/page-10.jpg"
+  },
+  "resources/images/site/stories/hendooma/page-11.jpg": {
+    "file": "assets/page-11-BkYbkVOe.jpg",
+    "src": "resources/images/site/stories/hendooma/page-11.jpg"
+  },
+  "resources/images/site/stories/hendooma/page-12.jpg": {
+    "file": "assets/page-12--QcMcdYT.jpg",
+    "src": "resources/images/site/stories/hendooma/page-12.jpg"
+  },
+  "resources/images/site/stories/hendooma/page-13.jpg": {
+    "file": "assets/page-13-CAwuso4y.jpg",
+    "src": "resources/images/site/stories/hendooma/page-13.jpg"
+  },
+  "resources/images/site/stories/hendooma/page-14.jpg": {
+    "file": "assets/page-14-BriyQRWh.jpg",
+    "src": "resources/images/site/stories/hendooma/page-14.jpg"
+  },
+  "resources/images/site/stories/hendooma/page-15.jpg": {
+    "file": "assets/page-15-DaXmK70X.jpg",
+    "src": "resources/images/site/stories/hendooma/page-15.jpg"
+  },
+  "resources/images/site/stories/hendooma/page-16.jpg": {
+    "file": "assets/page-16-D7myuiNp.jpg",
+    "src": "resources/images/site/stories/hendooma/page-16.jpg"
+  },
+  "resources/images/site/stories/hendooma/page-17.jpg": {
+    "file": "assets/page-17-CJFt6t8M.jpg",
+    "src": "resources/images/site/stories/hendooma/page-17.jpg"
+  },
+  "resources/images/site/stories/hendooma/page-18.jpg": {
+    "file": "assets/page-18-Dy2aDDWY.jpg",
+    "src": "resources/images/site/stories/hendooma/page-18.jpg"
+  },
+  "resources/images/site/stories/hendooma/page-19.jpg": {
+    "file": "assets/page-19-CVwnfmRV.jpg",
+    "src": "resources/images/site/stories/hendooma/page-19.jpg"
+  },
+  "resources/images/site/stories/hendooma/page-20.jpg": {
+    "file": "assets/page-20-DxUA2_T7.jpg",
+    "src": "resources/images/site/stories/hendooma/page-20.jpg"
+  },
+  "resources/images/site/stories/hendooma/page-21.jpg": {
+    "file": "assets/page-21-CLbe6BgD.jpg",
+    "src": "resources/images/site/stories/hendooma/page-21.jpg"
+  },
+  "resources/images/site/stories/hendooma/page-22.jpg": {
+    "file": "assets/page-22-DcwWImKV.jpg",
+    "src": "resources/images/site/stories/hendooma/page-22.jpg"
+  },
+  "resources/images/site/stories/hendooma/page-23.jpg": {
+    "file": "assets/page-23-CabESEl0.jpg",
+    "src": "resources/images/site/stories/hendooma/page-23.jpg"
+  },
+  "resources/images/site/stories/hendooma/page-24.jpg": {
+    "file": "assets/page-24-Cmn_TcNV.jpg",
+    "src": "resources/images/site/stories/hendooma/page-24.jpg"
+  },
+  "resources/images/site/stories/hendooma/page-25.jpg": {
+    "file": "assets/page-25-seMFtbG4.jpg",
+    "src": "resources/images/site/stories/hendooma/page-25.jpg"
+  },
+  "resources/images/site/stories/hendooma/page-26.jpg": {
+    "file": "assets/page-26-BPneRWMH.jpg",
+    "src": "resources/images/site/stories/hendooma/page-26.jpg"
+  },
+  "resources/images/site/stories/hendooma/page-27.jpg": {
+    "file": "assets/page-27-e_LsivYu.jpg",
+    "src": "resources/images/site/stories/hendooma/page-27.jpg"
+  },
+  "resources/images/site/stories/hendooma/page-28.jpg": {
+    "file": "assets/page-28-DDifhKyF.jpg",
+    "src": "resources/images/site/stories/hendooma/page-28.jpg"
+  },
+  "resources/images/site/stories/hendooma/page-29.jpg": {
+    "file": "assets/page-29-C8jqR4xN.jpg",
+    "src": "resources/images/site/stories/hendooma/page-29.jpg"
+  },
+  "resources/images/site/stories/hendooma/page-30.jpg": {
+    "file": "assets/page-30-7JIhJZHM.jpg",
+    "src": "resources/images/site/stories/hendooma/page-30.jpg"
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-BvRk9kiK.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true
+  },
+  "resources/js/site.js": {
+    "file": "assets/site-rt-qmv5g.js",
+    "name": "site",
+    "src": "resources/js/site.js",
+    "isEntry": true
+  }
+}

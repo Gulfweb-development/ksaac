@@ -23,7 +23,8 @@ class EditorRolesSeeder extends Seeder
             'Page', 'MenuItem', 'SocialLink', 'NewsletterSubscriber', 'ContactMessage',
         ],
         'journal_editor' => [
-            'JacSite', 'HeroSlide', 'Award', 'Volume', 'Issue', 'Article', 'EditorialMember', 'JournalNews', 'Video', 'SubscriptionPrice',
+            // User: approving researchers who register on the journal site.
+            'JacSite', 'JacHomepage', 'User', 'HeroSlide', 'Award', 'Volume', 'Issue', 'Article', 'EditorialMember', 'JournalNews', 'Video', 'SubscriptionPrice',
             'Subscription', 'Submission', 'SubmissionReview', 'Page',
         ],
     ];

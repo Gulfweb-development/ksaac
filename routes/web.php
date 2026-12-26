@@ -1,26 +1,17 @@
 <?php
 
 use App\Http\Controllers\DownloadController;
-use App\Http\Controllers\ImageController;
 use App\Http\Controllers\SeoController;
+use App\Http\Middleware\SetSiteLocale;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-})->name('home');
-
-Route::get('/{locale}', function ($locale) {
-    if (in_array($locale, config('app.supported_locales'))) {
-        session(['locale' => $locale]);
-
-        return redirect()->back();
-    }
-})->name('lang.switch')
-    ->where('locale', implode('|', config('app.supported_locales')));
-
-Route::get('storage/.cache/{imgPath}', [ImageController::class, 'manipulation'])
-    ->where('imgPath', '.*')
-    ->name('image.manipulation');
+// Public site: Arabic at /, English under /en. Page routes live in routes/site.php.
+foreach (['ar' => '', 'en' => 'en'] as $locale => $prefix) {
+    Route::prefix($prefix)
+        ->middleware(SetSiteLocale::class.':'.$locale)
+        ->name($locale === 'en' ? 'en.' : '')
+        ->group(base_path('routes/site.php'));
+}
 
 Route::get('download/{media:uuid}', DownloadController::class)->name('download');
 

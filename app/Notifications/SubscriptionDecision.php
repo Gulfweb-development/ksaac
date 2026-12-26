@@ -4,6 +4,7 @@ namespace App\Notifications;
 
 use App\Enums\SubscriptionStatus;
 use App\Models\Subscription;
+use App\Support\MailBrand;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
@@ -23,7 +24,7 @@ class SubscriptionDecision extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         $s = $this->subscription;
-        $mail = (new MailMessage)->greeting(__('Dear :name,', ['name' => $s->name]))->salutation(__('Journal of Arab Children'));
+        $mail = (new MailMessage)->markdown('notifications::email', ['brand' => MailBrand::JAC])->greeting(__('Dear :name,', ['name' => $s->name]))->salutation(__('Journal of Arab Children'));
 
         if ($s->status === SubscriptionStatus::Rejected) {
             return $mail

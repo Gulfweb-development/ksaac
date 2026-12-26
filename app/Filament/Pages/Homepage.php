@@ -3,10 +3,14 @@
 namespace App\Filament\Pages;
 
 use App\Enums\NavigationGroup;
+use App\Filament\Resources\HeroSlides\HeroSlideResource;
+use App\Filament\Resources\Projects\ProjectResource;
+use App\Filament\Resources\Stats\StatResource;
 use App\Filament\Support\Fields;
 use App\Settings\HomepageSettings;
 use BackedEnum;
 use BezhanSalleh\FilamentShield\Traits\HasPageShield;
+use Filament\Actions\Action;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Repeater;
@@ -14,8 +18,10 @@ use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Pages\SettingsPage;
+use Filament\Schemas\Components\Callout;
 use Filament\Schemas\Components\Tabs;
 use Filament\Schemas\Components\Tabs\Tab;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Contracts\Support\Htmlable;
@@ -79,6 +85,16 @@ class Homepage extends SettingsPage
         };
     }
 
+    /** Info box for a section whose content lives on another admin screen. */
+    private static function managedElsewhere(string $key, string $text, string $url, string $label): Callout
+    {
+        return Callout::make($text)
+            ->icon(Heroicon::OutlinedInformationCircle)
+            ->color('info')
+            ->footerActions([Action::make("manage_$key")->label($label)->url($url)->link()])
+            ->visible(fn (Get $get) => $get('key') === $key);
+    }
+
     public function form(Schema $schema): Schema
     {
         return $schema
@@ -97,9 +113,16 @@ class Homepage extends SettingsPage
                             ->schema([
                                 Hidden::make('key'),
                                 Toggle::make('visible')->label('Show on homepage')->live(),
-                                Fields::translatable(TextInput::make('kicker')->label('Small heading')->maxLength(120)),
-                                Fields::translatable(TextInput::make('title')->label('Heading')->maxLength(160)),
-                                Fields::translatable(Textarea::make('subtitle')->label('Intro text')->rows(2)->maxLength(300)),
+                                self::managedElsewhere('hero', __('Slide text and images are managed in Hero slides.'), HeroSlideResource::getUrl(), __('Manage hero slides')),
+                                self::managedElsewhere('stats', __('Numbers and labels are managed in Statistics.'), StatResource::getUrl(), __('Manage statistics')),
+                                self::managedElsewhere('project', __('The heading and text come from the featured (or latest) project.'), ProjectResource::getUrl(), __('Manage projects')),
+                                Fields::translatable(TextInput::make('kicker')->label('Small heading')->maxLength(120))
+                                    ->visible(fn (Get $get) => HomepageSettings::usesField($get('key'), 'kicker')),
+                                Fields::translatable(TextInput::make('title')->label('Heading')->maxLength(160))
+                                    ->visible(fn (Get $get) => HomepageSettings::usesField($get('key'), 'title')),
+                                Fields::translatable(Textarea::make('subtitle')->label('Intro text')->rows(2)->maxLength(300)
+                                    ->helperText(fn (Get $get) => $get('key') === 'journal' ? __('Shown as a small note under the topic tags.') : null))
+                                    ->visible(fn (Get $get) => HomepageSettings::usesField($get('key'), 'subtitle')),
                             ]),
                     ]),
                     Tab::make('About block')->icon(Heroicon::OutlinedInformationCircle)->schema([

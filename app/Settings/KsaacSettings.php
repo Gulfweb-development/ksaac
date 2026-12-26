@@ -29,6 +29,21 @@ class KsaacSettings extends Settings
 
     public array $copyright;
 
+    /** Purchase page bank transfer box. */
+    public array $bank_holder;
+
+    public array $bank_name;
+
+    public ?string $bank_swift;
+
+    // List of ['currency' => ['ar' => …, 'en' => …], 'account_number' => …, 'iban' => …]. Plain comment: the settings package parses @var tags.
+    public array $bank_accounts;
+
+    // General Assembly page. Members: ['title' => [ar, en], 'name' => [ar, en]]; deceased: ['name' => [ar, en], 'year' => …].
+    public array $assembly_members;
+
+    public array $assembly_deceased;
+
     public static function group(): string
     {
         return 'ksaac';

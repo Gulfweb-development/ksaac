@@ -44,4 +44,27 @@ class HomepageSettings extends Settings
 
     /** Section keys the front end knows how to render, in default order. */
     public const SECTIONS = ['hero', 'stats', 'about', 'news', 'publications', 'journal', 'conferences', 'project', 'kids', 'partners', 'newsletter'];
+
+    /**
+     * Heading fields (kicker, title, subtitle) each section shows on the front end; the admin form shows only these.
+     * Hero and stats text comes from their own screens; the project banner uses the project's own title.
+     */
+    public const SECTION_FIELDS = [
+        'hero' => [],
+        'stats' => [],
+        'about' => ['kicker', 'title'],
+        'news' => ['kicker', 'title', 'subtitle'],
+        'publications' => ['kicker', 'title', 'subtitle'],
+        'journal' => ['kicker', 'title', 'subtitle'],
+        'conferences' => ['kicker', 'title', 'subtitle'],
+        'project' => ['kicker'],
+        'kids' => ['kicker', 'title', 'subtitle'],
+        'partners' => ['kicker', 'title', 'subtitle'],
+        'newsletter' => ['title', 'subtitle'],
+    ];
+
+    public static function usesField(?string $section, string $field): bool
+    {
+        return in_array($field, self::SECTION_FIELDS[$section] ?? [], true);
+    }
 }

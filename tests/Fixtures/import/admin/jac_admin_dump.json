@@ -1,0 +1,35 @@
+{
+ "volumes": [
+  {"id": "29", "label": "المجلد السابع والعشرون", "f": {"txt_name_ar": "المجلد السابع والعشرون", "txt_name_en": "Volume no. 27", "txt_sort": "27"}}
+ ],
+ "issues": [
+  {"cat": "29", "id": "120", "label": "العدد المائة وخمسة", "f": {"txt_name_ar": "العدد المائة وخمسة", "txt_name_en": "105", "txt_sort": "105", "cmb_year": "ديسمبر ٢٠٢٥", "cmb_year_en": "December 2025", "_files": []}},
+  {"cat": "29", "id": "121", "label": "العدد المائة وخمسة", "f": {"txt_name_ar": "العدد المائة وخمسة", "txt_name_en": "105", "txt_sort": "105", "cmb_year": "ديسمبر ٢٠٢٥", "cmb_year_en": "Sept. 2025", "_files": ["images/1650.pdf", "images/1651.jpg", "images/1652.pdf"]}}
+ ],
+ "articles": [
+  {"vol": "29", "issue": "121", "issueLabel": "العدد المائة وخمسة", "id": "590", "f": {"asp_from": "38", "asp_to": "10", "txt_auter_ar": "أ.د. عمار صفر، حوراء صفر", "txt_auter_en": "Prof. Ammar Safar & Ms. Hawraa Safar", "txt_name_ar": "تأثير الإنفوجرافيك", "txt_name_en": "The Impact of Infographics", "desc_ar": "<p>ملخص البحث</p>", "desc_en": "", "_files": ["images/1655.pdf"]}},
+  {"vol": "29", "issue": "121", "issueLabel": "العدد المائة وخمسة", "id": "591", "f": {"asp_from": "", "asp_to": "-35", "txt_auter_ar": "", "txt_auter_en": "Dr. Jane Roe", "txt_name_ar": "Reading Habits", "txt_name_en": "Reading Habits", "_files": []}}
+ ],
+ "org_members": [
+  {"cat": "3", "id": "1", "f": {"txt_name_ar": "د. حسن الابراهيم - رئيس هيئة التحرير", "txt_name_en": "Dr.\\ Hassan Al-Ebraheem - Chairman", "txt_sort": "1", "desc_ar": "--", "_files": []}},
+  {"cat": "2", "id": "2", "f": {"txt_name_ar": "أ.د. حامد عمار ***  انتقل الى رحمة الله تعالى بتاريخ 2014/12/3", "txt_name_en": "Prof . Dr.\\ Hamed Amar", "txt_sort": "1", "desc_ar": "-", "_files": []}}
+ ],
+ "section_details": [
+  {"cat": "2", "id": "2", "f": {"txt_sort": "1", "desc_ar": "<p>قواعد عامة <a href=\"mailto:info@jac-kw.org\">info@jac-kw.org</a></p>", "desc_en": "<p>General rules</p>", "_files": []}}
+ ],
+ "single_Add_About": {"desc_ar": "<p>عن المجلة</p>", "desc_en": "<p>About the journal</p>", "_imgs": []},
+ "single_Add_Send_Research": {"desc_ar": "<p>أرسل بحثك</p>", "desc_en": "<p>أرسل بحثك</p>", "_imgs": []},
+ "single_Add_Contact": {"desc_ar": "<p>الكويت</p>", "desc_en": "<p>Kuwait</p>", "_imgs": []},
+ "news": [
+  {"id": "8", "f": {"txt_name_ar": "ملتقى الطفولة", "txt_name_en": "Childhood forum", "txt_desc_ar": "أقيم يوم 24 أكتوبر 2018", "txt_desc_en": "Summary", "txt_sort": "4", "desc_ar": "<p>نص</p>", "desc_en": "<p>Text</p>", "_imgs": ["images/1087.jpg", "images/1088.jpg"]}}
+ ],
+ "sliders": [
+  {"id": "1", "f": {"_imgs": ["images/1094.jpg", "images/1095.jpg"]}}
+ ],
+ "newsletter": {"head": ["date", "email"], "rows": [["12/8/2026", "m.e.h.orot.ol.u.32@gmail.com"], ["3/5/2015", "Reader@Gmail.com"], ["4/1/2016", "admin@jac-kw.org"], ["5/1/2026", "qrpdjk.djmjdq@silesia.life"]]},
+ "research": [
+  {"id": "70443", "f": {"Searcher_Name": "باحثة تجريبية", "Dt": "03/12/2026", "Tel": "0096500000000", "Email": "author@example.org", "Degree": "دكتوراه", "Address": "الكويت", "Research_Title": "أغاني الأطفال المصورة", "Research_Desc": "تتناول الدراسة الأغاني", "Bank_Account": "IBAN KW00TEST0000000000000000", "HyperLink1": "images/1687.docx", "revisions": [], "account": "70443", "has_password": false, "dt1": "", "dt2": "", "dt3": "", "dt4": "", "dt5": "", "dt6": "", "dt7": "", "dt8": "", "dt9": "", "dt10": "", "dt11": "", "dt12": "", "dt13": "", "dt14": "", "dt15": ""}},
+  {"id": "2", "f": {"Searcher_Name": "Test Author", "Dt": "06/06/2014", "Tel": "", "Email": "Author@Example.org", "Degree": "", "Address": "", "Research_Title": "Early childhood", "Research_Desc": "Study", "Bank_Account": "", "HyperLink1": "images/468.gif", "revisions": [{"file": "images/472.gif", "at": "6/6/2014 3:32:53 PM"}], "account": "2", "has_password": true, "dt1": "6/6/2014", "dt2": "6/6/2014", "dt3": "", "dt4": "6/6/2014", "dt5": "6/6/2014", "dt6": "البحث صالح للنشر", "dt7": "", "dt8": "", "dt9": "", "dt10": "", "dt11": "6/12/2014", "dt12": "", "dt13": "", "dt14": "", "dt15": ""}},
+  {"id": "3", "f": {"Searcher_Name": "Old Author", "Dt": "01/02/2016", "Tel": "", "Email": "not-an-email", "Degree": "", "Address": "", "Research_Title": "Play", "Research_Desc": "", "Bank_Account": "", "HyperLink1": "images/500.doc", "revisions": [], "account": "3", "has_password": false, "dt1": "", "dt2": "", "dt3": "", "dt4": "", "dt5": "", "dt6": "", "dt7": "", "dt8": "", "dt9": "", "dt10": "", "dt11": "", "dt12": "", "dt13": "", "dt14": "", "dt15": ""}}
+ ]
+}

@@ -5,11 +5,13 @@ namespace App\Providers\Filament;
 use AchyutN\FilamentLogViewer\FilamentLogViewer;
 use App\Enums\NavigationGroup;
 use App\Filament\Pages\Dashboard;
+use App\Settings\JacSettings;
 use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
+use Filament\Navigation\NavigationItem;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
@@ -48,6 +50,20 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\\Filament\\Widgets')
             // Account card dropped: it sat between the analytics filters and KPIs; sign-out lives in the user menu.
+            ->navigationItems([
+                NavigationItem::make('Website')
+                    ->label(fn (): string => __('View website'))
+                    ->url(fn (): string => route('home'), shouldOpenInNewTab: true)
+                    ->icon('heroicon-o-arrow-top-right-on-square')
+                    ->group(NavigationGroup::Ksaac)
+                    ->sort(PHP_INT_MAX),
+                NavigationItem::make('JacWebsite')
+                    ->label(fn (): string => __('View website'))
+                    ->url(fn (): string => app(JacSettings::class)->websiteUrl(), shouldOpenInNewTab: true)
+                    ->icon('heroicon-o-arrow-top-right-on-square')
+                    ->group(NavigationGroup::Jac)
+                    ->sort(PHP_INT_MAX),
+            ])
             ->globalSearch(false)
             ->databaseNotifications()
             ->sidebarCollapsibleOnDesktop()
@@ -70,10 +86,9 @@ class AdminPanelProvider extends PanelProvider
                 FilamentLoggerPlugin::make(),
                 FilamentLogViewer::make()->navigationGroup(NavigationGroup::Settings),
                 SpatieTranslatablePlugin::make()->persist(),
-                VersionFooterPlugin::make(),
+                VersionFooterPlugin::make()->floating(),
             ])
-            ->renderHook(PanelsRenderHook::AUTH_LOGIN_FORM_BEFORE, fn (): string => view('components/developer-login')->render())
-            ->authMiddleware([
+            ->renderHook(PanelsRenderHook::AUTH_LOGIN_FORM_BEFORE, fn (): string => view('components/developer-login')->render())->authMiddleware([
                 Authenticate::class,
             ]);
     }

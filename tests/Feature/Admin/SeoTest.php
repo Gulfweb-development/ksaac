@@ -9,6 +9,7 @@ use App\Filament\Resources\News\Pages\ListNews;
 use App\Filament\Resources\Redirects\Pages\ManageRedirects;
 use App\Filament\Widgets\SeoHealth;
 use App\Models\Article;
+use App\Models\Conference;
 use App\Models\Issue;
 use App\Models\News;
 use App\Models\Page;
@@ -131,8 +132,10 @@ test('seo component prints meta, hreflang, open graph and json-ld', function () 
         ->toContain('<title>Board meeting on early childhood | KSAAC</title>')
         ->toContain('<meta name="description" content="Custom description">')
         ->toContain('<meta name="robots" content="nofollow">')
-        ->toContain('hreflang="ar" href="'.seoBase().'/news/board-meeting?lang=ar"')
-        ->toContain('hreflang="x-default"')
+        ->toContain('hreflang="ar" href="'.seoBase().'/news/board-meeting"')
+        ->toContain('hreflang="en" href="'.seoBase().'/en/news/board-meeting"')
+        ->toContain('hreflang="x-default" href="'.seoBase().'/news/board-meeting"')
+        ->toContain('<link rel="canonical" href="'.seoBase().'/en/news/board-meeting">')
         ->toContain('property="og:title"')
         ->toContain('"@type":"NewsArticle"')
         ->toContain('"@type":"Organization"')
@@ -174,6 +177,9 @@ test('sitemap lists published, indexable content for the requested site only', f
     $hidden->seo()->create(['noindex' => true]);
     seoNews(['slug' => 'draft-news', 'is_published' => false]);
     Page::create(['site' => Site::Ksaac, 'title' => ['ar' => 'من نحن', 'en' => 'About'], 'slug' => 'about', 'is_published' => true]);
+    // Imported page with no public route: left out of the sitemap.
+    Page::create(['site' => Site::Ksaac, 'title' => ['ar' => 'قديم'], 'slug' => 'about-3', 'is_published' => true]);
+    Conference::create(['title' => ['ar' => 'مؤتمر'], 'slug' => 'forum', 'is_published' => true]);
     Page::create(['site' => Site::Jac, 'title' => ['ar' => 'عن المجلة', 'en' => 'About JAC'], 'slug' => 'about-jac', 'is_published' => true]);
     Video::create(['title' => ['ar' => 'فيديو', 'en' => 'Video'], 'youtube_url' => 'https://youtu.be/dQw4w9WgXcQ', 'is_active' => true]);
 
@@ -182,7 +188,12 @@ test('sitemap lists published, indexable content for the requested site only', f
         ->assertHeader('Content-Type', 'application/xml; charset=UTF-8')
         ->assertSee('<loc>'.seoBase().'/news/board-meeting</loc>', false)
         ->assertSee(seoBase().'/about', false)
-        ->assertSee('hreflang="ar"', false)
+        ->assertSee('hreflang="ar" href="'.seoBase().'/news/board-meeting"', false)
+        ->assertSee('hreflang="en" href="'.seoBase().'/en/news/board-meeting"', false)
+        ->assertSee('hreflang="en" href="'.seoBase().'/en"', false)
+        ->assertSee('<loc>'.seoBase().'/events/forum</loc>', false)
+        ->assertDontSee('?lang=', false)
+        ->assertDontSee('about-3')
         ->assertDontSee('hidden-news')
         ->assertDontSee('draft-news')
         ->assertDontSee('about-jac')
@@ -241,6 +252,16 @@ test('redirects apply before a 404, count hits and prefer the site-specific rule
     expect($rule->from_path)->toBe('/old-page')
         ->and($rule->hits)->toBe(1)
         ->and($rule->last_hit_at)->not->toBeNull();
+});
+
+test('redirects match old addresses by their query string before the bare path', function () {
+    Redirect::create(['from_path' => 'Publication_Details.aspx?id=124', 'to_url' => '/publications/publication-124']);
+    Redirect::create(['from_path' => '/publication_details.aspx', 'to_url' => '/publications']);
+
+    expect(Redirect::first()->from_path)->toBe('/publication_details.aspx?id=124');
+
+    $this->get('/Publication_Details.aspx?id=124')->assertRedirect(seoBase().'/publications/publication-124');
+    $this->get('/Publication_Details.aspx?id=999')->assertRedirect(seoBase().'/publications');
 });
 
 test('redirects manager creates rules and rejects duplicates', function () {

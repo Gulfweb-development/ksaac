@@ -15,7 +15,7 @@ class MenuItem extends Model
 
     public array $translatable = ['label', 'badge'];
 
-    protected $fillable = ['site', 'parent_id', 'label', 'url', 'badge', 'open_in_new_tab', 'is_active', 'sort'];
+    protected $fillable = ['site', 'parent_id', 'label', 'url', 'badge', 'icon', 'open_in_new_tab', 'is_active', 'sort'];
 
     protected function casts(): array
     {

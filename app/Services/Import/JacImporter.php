@@ -11,11 +11,13 @@ use App\Support\Import\ArabicNumber;
 use App\Support\Import\HtmlPage;
 
 /**
- * Imports jac-kw.org: volumes and issues (cover, optional full PDF), news, and the content pages.
- * The old site has no per-issue article lists, so articles are not imported.
+ * Imports jac-kw.org: volumes and issues (cover, optional full PDF), news, and the content pages from the public site,
+ * then articles, editorial bodies, sliders, newsletter and research submissions from the old admin dump.
  */
 class JacImporter extends Importer
 {
+    use ImportsJacAdminDump;
+
     protected function base(): string
     {
         return 'https://www.jac-kw.org';
@@ -27,6 +29,8 @@ class JacImporter extends Importer
             'issues' => fn () => $this->issues(),
             'news' => fn () => $this->news(),
             'pages' => fn () => $this->pages(),
+            // From the old admin dump; runs after the crawl because it updates the same records.
+            ...$this->adminSteps(),
         ];
     }
 

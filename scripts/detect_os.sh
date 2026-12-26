@@ -15,7 +15,7 @@ case "$OS_TYPE" in
 esac
 
 if [ -f ".env" ]; then
-    if grep -q "^APP_ENV=production" .env; then
+    if grep -qE "^APP_ENV=[\"']?production" .env; then
         IS_PRODUCTION=true
         IS_LOCAL=false
     else
@@ -29,7 +29,7 @@ fi
 
 # --- Detect Environment ---
 if [ -f ".env" ]; then
-    ENVIRONMENT=$(grep "^APP_ENV=" .env | cut -d '=' -f2)
+    ENVIRONMENT=$(grep "^APP_ENV=" .env | cut -d "=" -f2 | tr -d "\"'")
 else
     ENVIRONMENT="local"
 fi

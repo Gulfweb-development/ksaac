@@ -10,3 +10,6 @@ if $IS_PRODUCTION; then
     run_php artisan optimize
     run_php artisan filament:optimize
 fi
+
+# Workers pick up the new code on their next job.
+run_php artisan queue:restart

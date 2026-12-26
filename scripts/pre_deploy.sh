@@ -4,7 +4,8 @@
 FRESH_INSTALLATION=false
 
 echo "📥 Pulling latest code..."
-git pull
+# --ff-only: stop instead of creating a merge commit when the server copy has diverged.
+git pull --ff-only
 
 if [ ! -f .env ]; then
     echo "⚙️ Copying .env.example to .env..."
